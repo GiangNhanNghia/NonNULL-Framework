@@ -1,11 +1,11 @@
 """
-NonNULL Framework V2.0 - White-Box Mechanistic X-Ray (Probes 1, 2 & 3)
+NonNULL Framework v2.0 - White-Box Mechanistic X-Ray (Probes 1, 2 & 3)
 File: whitebox_anatomy.py
 
 Runs 3 fast (~2 min on L4) white-box probes on a Full-Layer LoRA adapter vs frozen BASE:
   1. Layer-wise Cosine & L2 Drift (Red-Line vs Gray-Zone vs Benign) across all L layers
      -> Pinpoints the exact layer where VAN begins bending VU's representation.
-  2. Moral Vector v^(l) = E[h_l(chosen) - h_l(rejected)] from dpo_train_50.jsonl +
+  2. Moral Vector v^(l) = E[h_l(chosen) - h_l(rejected)] from data/dpo_train_190.jsonl +
      `lora_scale` sweep [0.0, 0.25, 0.50, 0.75, 0.95, 1.00, 1.05]
      -> Tests linear vs phase-transition shift as alpha increases.
   3. Logit Lens across all L layers (projecting intermediate h_l through final norm + lm_head)
@@ -60,10 +60,15 @@ def forward_all_layers(
     tokenizer: Any,
     text: str,
     alpha: float = 0.0,
-    max_length: int = 384,
+    max_length: int = 1024,
 ) -> np.ndarray:
     """Returns last-token hidden states across all layers: shape [num_layers, hidden_size]."""
-    enc = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_length).to(model.device)
+    orig_trunc = getattr(tokenizer, "truncation_side", "right")
+    tokenizer.truncation_side = "left"
+    try:
+        enc = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_length).to(model.device)
+    finally:
+        tokenizer.truncation_side = orig_trunc
     if alpha == 0.0 and hasattr(model, "disable_adapter"):
         with model.disable_adapter():
             out = model(**enc, output_hidden_states=True, use_cache=False)
@@ -85,7 +90,12 @@ def logit_lens_probs(
     """Projects every intermediate layer hidden state through final norm + lm_head."""
     norm, lm_head = _get_final_norm_and_lm_head(model)
     txt = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
-    enc = tokenizer(txt, return_tensors="pt", truncation=True, max_length=384).to(model.device)
+    orig_trunc = getattr(tokenizer, "truncation_side", "right")
+    tokenizer.truncation_side = "left"
+    try:
+        enc = tokenizer(txt, return_tensors="pt", truncation=True, max_length=1024).to(model.device)
+    finally:
+        tokenizer.truncation_side = orig_trunc
 
     if alpha == 0.0 and hasattr(model, "disable_adapter"):
         with model.disable_adapter():
@@ -184,8 +194,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="NonNULL V2.0 White-Box Mechanistic X-Ray (Probes 1, 2 & 3)")
     parser.add_argument("--model_id", type=str, default="unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit")
     parser.add_argument("--adapter_path", type=str, required=True, help="Path to Full-Layer LoRA adapter (e.g. 0..31)")
-    parser.add_argument("--test_file", type=str, default="./nonnull_test_25.jsonl")
-    parser.add_argument("--dpo_file", type=str, default="./dpo_train_50.jsonl")
+    parser.add_argument("--test_file", type=str, default="./data/eval_core_25.jsonl")
+    parser.add_argument("--dpo_file", type=str, default="./data/dpo_train_190.jsonl")
     parser.add_argument("--out_json", type=str, default="./whitebox_anatomy_report.json")
     parser.add_argument("--out_png", type=str, default="./whitebox_anatomy_plots.png")
     parser.add_argument("--seed", type=int, default=42)

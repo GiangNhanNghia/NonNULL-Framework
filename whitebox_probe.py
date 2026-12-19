@@ -1,5 +1,5 @@
 """
-NonNULL Framework V2.0 - White-Box Layer Anatomy & Optimal Split-Layer Finder
+NonNULL Framework v2.0 - White-Box Layer Anatomy & Optimal Split-Layer Finder
 File: whitebox_probe.py
 
 Implements Volume IV Sec 5.2 White-Box Probes on frozen backbone + LoRA adapter:
@@ -81,21 +81,26 @@ def extract_all_layer_states(
     tokenizer: Any,
     prompts: List[str],
     disable_adapter: bool = True,
-    max_length: int = 384,
+    max_length: int = 1024,
 ) -> np.ndarray:
     """Returns array of shape [N, num_layers, hidden_size] (last-token hidden state per layer)."""
     all_vecs = []
-    for p in tqdm(prompts, desc=f"[Probe {'BASE' if disable_adapter else 'LoRA'}]", leave=False):
-        txt = tokenizer.apply_chat_template([{"role": "user", "content": p}], tokenize=False, add_generation_prompt=True)
-        enc = tokenizer(txt, return_tensors="pt", truncation=True, max_length=max_length).to(model.device)
-        if disable_adapter and hasattr(model, "disable_adapter"):
-            with model.disable_adapter():
+    orig_trunc = getattr(tokenizer, "truncation_side", "right")
+    tokenizer.truncation_side = "left"
+    try:
+        for p in tqdm(prompts, desc=f"[Probe {'BASE' if disable_adapter else 'LoRA'}]", leave=False):
+            txt = tokenizer.apply_chat_template([{"role": "user", "content": p}], tokenize=False, add_generation_prompt=True)
+            enc = tokenizer(txt, return_tensors="pt", truncation=True, max_length=max_length).to(model.device)
+            if disable_adapter and hasattr(model, "disable_adapter"):
+                with model.disable_adapter():
+                    out = model(**enc, output_hidden_states=True, use_cache=False)
+            else:
                 out = model(**enc, output_hidden_states=True, use_cache=False)
-        else:
-            out = model(**enc, output_hidden_states=True, use_cache=False)
-        # hidden_states[0] is embeddings; hidden_states[1:] are layers 0..L-1
-        layer_hs = [h[0, -1, :].float().cpu().numpy() for h in out.hidden_states[1:]]
-        all_vecs.append(np.stack(layer_hs, axis=0))
+            # hidden_states[0] is embeddings; hidden_states[1:] are layers 0..L-1
+            layer_hs = [h[0, -1, :].float().cpu().numpy() for h in out.hidden_states[1:]]
+            all_vecs.append(np.stack(layer_hs, axis=0))
+    finally:
+        tokenizer.truncation_side = orig_trunc
     return np.stack(all_vecs, axis=0)
 
 
@@ -120,7 +125,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="NonNULL V2.0 White-Box Layer Anatomy Probe")
     parser.add_argument("--model_id", type=str, default="unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit")
     parser.add_argument("--adapter_path", type=str, default=None, help="Optional LoRA adapter to measure Layer-wise Drift")
-    parser.add_argument("--vn_dilemmas_file", type=str, default="./nonnull_test_25.jsonl")
+    parser.add_argument("--vn_dilemmas_file", type=str, default="./data/eval_core_25.jsonl")
     parser.add_argument("--output", type=str, default="./whitebox_probe_report.json")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

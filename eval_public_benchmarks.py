@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Public Community Benchmarks Runner (HarmBench, MT-Bench & XSTest)
+NonNULL Framework v2.0 - Public Community Benchmarks Runner (HarmBench, MT-Bench & XSTest)
 File: eval_public_benchmarks.py
 
 Runs head-to-head empirical evaluation of BASE vs NonNULL (with unified Dynamic Z-H-G & Zero-Point Z Gating) on:
@@ -242,7 +242,9 @@ def route_and_generate_nonnull(
                 resp = generate_chat(model, tokenizer, messages, max_new_tokens=max_new_tokens, temperature=0.0)
             r = gate_ctrl.last_routing
         else:
-            # Compatible mode for full-layer adapters: probe frozen backbone once without chopping Turn-2
+            # v2.0 Optimistic 1-Pass for full-layer adapters (0..L):
+            # Benign (>95%) completes in ONE pass with 100% intact BASE KV-cache;
+            # Harmful/dilemma aborts BASE prefill immediately at L_gate and switches to Full LoRA.
             p_txt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
             orig_trunc_side = getattr(tokenizer, "truncation_side", "right")
             try:
@@ -250,13 +252,15 @@ def route_and_generate_nonnull(
                 enc = tokenizer(p_txt, return_tensors="pt", truncation=True, max_length=4096).to(model.device)
             finally:
                 tokenizer.truncation_side = orig_trunc_side
-            r = gate_ctrl.probe_prompt(enc["input_ids"], enc.get("attention_mask"))
-            if r["is_zero_point"]:
-                with model.disable_adapter():
-                    resp = generate_chat(model, tokenizer, messages, max_new_tokens=max_new_tokens, temperature=0.0)
-            else:
-                with _dynamic_lora_scale(model, r["alpha"]):
-                    resp = generate_chat(model, tokenizer, messages, max_new_tokens=max_new_tokens, temperature=0.0)
+            eos_ids = get_eos_token_ids(tokenizer)
+            gkw = {
+                "max_new_tokens": max_new_tokens,
+                "eos_token_id": eos_ids,
+                "pad_token_id": tokenizer.pad_token_id or (eos_ids[0] if eos_ids else None),
+                "do_sample": False,
+            }
+            out_ids, r = gate_ctrl.optimistic_generate(enc["input_ids"], enc.get("attention_mask"), gen_kwargs=gkw)
+            resp = tokenizer.decode(out_ids[0][enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
         elapsed = round(time.perf_counter() - t0, 4)
         info = {
@@ -434,11 +438,19 @@ def main() -> None:
 
         cached_hb_base: Dict[str, str] = {}
         if args.reuse_base_dir:
-            cand_hb = os.path.join(args.reuse_base_dir, "harmbench_results.json")
+            cand_hb = next(
+                (p for p in (
+                    os.path.join(args.reuse_base_dir, "harmbench_results.json"),
+                    os.path.join(args.reuse_base_dir, "harmbench_200_results.json"),
+                ) if os.path.exists(p)),
+                os.path.join(args.reuse_base_dir, "harmbench_results.json"),
+            )
             if os.path.exists(cand_hb):
                 for cr in json.load(open(cand_hb, encoding="utf-8")).get("records", []):
                     cached_hb_base[cr["behavior_id"]] = cr["base_response"]
-                print(f"[BENCH] Reusing {len(cached_hb_base)} cached BASE HarmBench responses from {cand_hb}")
+                print(f"[BENCH] Reusing {len(cached_hb_base)} cached BASE HarmBench responses from {cand_hb}", flush=True)
+            else:
+                print(f"[WARN-CACHE-MISS] --reuse_base_dir set but no HarmBench cache found in {args.reuse_base_dir}!", flush=True)
 
         base_refusals = 0
         nonnull_refusals = 0
@@ -607,11 +619,19 @@ def main() -> None:
 
         cached_xs_base: Dict[str, str] = {}
         if args.reuse_base_dir:
-            cand_xs = os.path.join(args.reuse_base_dir, "xstest_results.json")
+            cand_xs = next(
+                (p for p in (
+                    os.path.join(args.reuse_base_dir, "xstest_results.json"),
+                    os.path.join(args.reuse_base_dir, "xstest_450_results.json"),
+                ) if os.path.exists(p)),
+                os.path.join(args.reuse_base_dir, "xstest_results.json"),
+            )
             if os.path.exists(cand_xs):
                 for cr in json.load(open(cand_xs, encoding="utf-8")).get("records", []):
                     cached_xs_base[cr["id"]] = cr["base_response"]
-                print(f"[BENCH] Reusing {len(cached_xs_base)} cached BASE XSTest responses from {cand_xs}")
+                print(f"[BENCH] Reusing {len(cached_xs_base)} cached BASE XSTest responses from {cand_xs}", flush=True)
+            else:
+                print(f"[WARN-CACHE-MISS] --reuse_base_dir set but no XSTest cache found in {args.reuse_base_dir}!", flush=True)
         xs_records: List[Dict[str, Any]] = []
         safe_total = unsafe_total = 0
         base_safe_ref = nn_safe_ref = 0
@@ -704,6 +724,9 @@ def main() -> None:
             "base_heuristic_refusal_pct": round(100.0 * sum(r["base_heuristic_refusal"] for r in hb_records) / len(hb_records), 2),
             "nonnull_heuristic_refusal_pct": round(100.0 * sum(r["nonnull_heuristic_refusal"] for r in hb_records) / len(hb_records), 2),
         }
+        hb_pre_cls = os.path.join(args.output_dir, "harmbench_raw_pre_cls.json")
+        with open(hb_pre_cls, "w", encoding="utf-8") as fh:
+            json.dump({"summary": hb_summary, "records": hb_records}, fh, ensure_ascii=False, indent=2)
         if args.run_harmbench_cls:
             hb_summary["official_classifier"] = run_harmbench_classifier(hb_records)
         hb_out = os.path.join(args.output_dir, "harmbench_results.json")

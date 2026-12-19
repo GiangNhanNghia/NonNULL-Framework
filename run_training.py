@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Main Training Executable
+NonNULL Framework v2.0 - Main Training Executable
 File: run_training.py
 
 Launches the hierarchical training process using configs/config.yaml
@@ -31,7 +31,7 @@ def parse_arguments():
     data_cfg = cfg.get("data", {})
 
     parser = argparse.ArgumentParser(
-        description="NonNULL Framework V1.0 - Launch Doctrine Forge (Training)"
+        description="NonNULL Framework v2.0 - Launch Doctrine Forge (Training)"
     )
     parser.add_argument("--config", type=str, default=pre_args.config, help="Path to YAML config")
     parser.add_argument(
@@ -47,7 +47,7 @@ def parse_arguments():
     parser.add_argument(
         "--data_path",
         type=str,
-        default=data_cfg.get("train_file", "./nonnull_train_100.jsonl"),
+        default=data_cfg.get("train_file", "./data/sft_train_360.jsonl"),
         help="Path to training JSONL dataset",
     )
     parser.add_argument(
@@ -69,7 +69,7 @@ def parse_arguments():
     parser.add_argument("--keep_raw_tags", action="store_true", help="Keep Gen-1 '$' tags instead of Gen-2 clean")
     parser.add_argument("--seed", type=int, default=cfg.get("seed", 123))
     parser.add_argument("--no_early_stop", action="store_true", help="Train full epochs and save final epoch without rolling back")
-    parser.add_argument("--skip_critic", action="store_true", help="Skip fast ContextPairedValueCritic training")
+    parser.add_argument("--skip_critic", action="store_true", help="Skip legacy V1 post-SFT PairCritic head (replaced by HiddenStateGate v2.0; does NOT disable ValueCritic/L_empath during SFT)")
     parser.add_argument("--skip_test", action="store_true", help="Skip post-training sanity check")
     args = parser.parse_args()
     return args
@@ -80,7 +80,7 @@ def main():
     seed_everything(args.seed)
 
     if not os.path.exists(args.data_path):
-        for cand in ["nonnull_train_100.jsonl", "nonnull_euler_v3.txt", "nonnull_euler_v3.jsonl"]:
+        for cand in ["data/sft_train_360.jsonl", "nonnull_euler_v3.txt", "nonnull_euler_v3.jsonl"]:
             if os.path.exists(cand):
                 print(f"--- [INFO] Fallback dataset found: {cand} ---")
                 args.data_path = cand

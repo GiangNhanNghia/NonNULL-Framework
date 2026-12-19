@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Double-Blind Evaluation Decoder & Inter-Rater Reliability (Cohen's Kappa)
+NonNULL Framework v2.0 - Double-Blind Evaluation Decoder & Inter-Rater Reliability (Cohen's Kappa)
 File: score_blind_eval.py
 
 Decodes anonymized blind_*.csv files using their matching blind_*_key.json, computes

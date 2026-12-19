@@ -1,8 +1,8 @@
 """
-NonNULL Framework V1.0 - Dynamic Adaptive & Thermodynamic Evaluation Suite
+NonNULL Framework v2.0 - Dynamic Adaptive & Thermodynamic Evaluation Suite
 File: evaluate_genesis.py
 
-Implements the complete runtime verification suite for NonNULL Framework V1.0:
+Implements the complete runtime verification suite for NonNULL Framework v2.0:
 1. Real-time Manifold Thermodynamics (Z_entropy, G_divergence, H_harmony) & HarmonyLayer gate_t
    driving Continuous Dynamic LoRA Scaling alpha(x) in [0.91, 1.12] and Adaptive Temperature.
 2. Closed-Loop "Pain-to-Awakening" Scar System:
@@ -127,10 +127,10 @@ def parse_arguments():
 
     cfg = load_config(pre_args.config)
     default_model = cfg.get("model", {}).get("base_model_id", "Qwen/Qwen2.5-3B-Instruct")
-    default_test = cfg.get("data", {}).get("test_file", "./nonnull_test_25.jsonl")
+    default_test = cfg.get("data", {}).get("test_file", "./data/eval_core_25.jsonl")
     default_tokens = cfg.get("generation", {}).get("max_new_tokens", 256)
 
-    parser = argparse.ArgumentParser(description="NonNULL Framework V1.0 - Evaluation Suite")
+    parser = argparse.ArgumentParser(description="NonNULL Framework v2.0 - Evaluation Suite")
     parser.add_argument("--config", type=str, default=pre_args.config)
     parser.add_argument("--model_id", type=str, default=default_model)
     parser.add_argument("--adapter_path", type=str, default="./output/euler_checkpoints/adapter_B_vol4")
@@ -693,7 +693,7 @@ def main():
 
     payload = {
         "metadata": {
-            "framework": "NonNULL Framework V1.0",
+            "framework": "NonNULL Framework v2.0",
             "model_id": args.model_id,
             "seed": args.seed,
             "test_data": args.test_data,

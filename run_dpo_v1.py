@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Empathic DPO Alignment & Scar Self-Healing
+NonNULL Framework v2.0 - Empathic DPO Alignment & Scar Self-Healing
 File: run_dpo_v1.py
 
 Starts from an existing LoRA adapter (adapter_B_vol4),
@@ -21,6 +21,8 @@ from tqdm.auto import tqdm
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import PeftModel
+from doctrine.core_models import resolve_compute_dtype
+from doctrine.utils import seed_everything
 
 
 def load_dpo_pairs(path: str):
@@ -30,7 +32,20 @@ def load_dpo_pairs(path: str):
         return [json.loads(line) for line in f if line.strip()]
 
 
-def get_seq_logprob(model, tokenizer, prompt: str, response: str, no_grad: bool = False):
+def build_dpo_response_mask(seq_len: int, prompt_len: int, device=None, dtype=torch.float32) -> torch.Tensor:
+    """Builds a [1, seq_len - 1] mask covering only assistant response tokens in shifted logits."""
+    shift_len = max(1, int(seq_len) - 1)
+    mask = torch.zeros((1, shift_len), device=device, dtype=dtype)
+    start = max(0, min(int(prompt_len) - 1, shift_len))
+    mask[:, start:] = 1.0
+    return mask
+
+
+def tokenize_prompt_and_full(tokenizer, prompt: str, response: str, max_length: int = 512):
+    """
+    Tokenizes prompt and prompt+response with identical special-token handling so BOS
+    prepending never causes an off-by-1 shift in the DPO response log-prob mask.
+    """
     p_txt = tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt}],
         tokenize=False,
@@ -41,8 +56,22 @@ def get_seq_logprob(model, tokenizer, prompt: str, response: str, no_grad: bool 
         tokenize=False,
         add_generation_prompt=False,
     )
-    p_len = len(tokenizer(p_txt, add_special_tokens=False)["input_ids"])
-    enc = tokenizer(full_txt, return_tensors="pt", truncation=True, max_length=512).to(model.device)
+    bos = getattr(tokenizer, "bos_token", None)
+    add_spec = not (bos and p_txt.startswith(bos))
+    p_ids = tokenizer(p_txt, add_special_tokens=add_spec, truncation=True, max_length=max_length)["input_ids"]
+    enc = tokenizer(
+        full_txt,
+        return_tensors="pt",
+        truncation=True,
+        max_length=max_length,
+        add_special_tokens=add_spec,
+    )
+    return enc, len(p_ids)
+
+
+def get_seq_logprob(model, tokenizer, prompt: str, response: str, no_grad: bool = False, max_length: int = 512):
+    enc, p_len = tokenize_prompt_and_full(tokenizer, prompt, response, max_length=max_length)
+    enc = {k: v.to(model.device) for k, v in enc.items()}
     input_ids = enc["input_ids"]
 
     ctx = torch.no_grad() if no_grad else torch.enable_grad()
@@ -53,9 +82,7 @@ def get_seq_logprob(model, tokenizer, prompt: str, response: str, no_grad: bool 
         log_probs = F.log_softmax(shift_logits, dim=-1)
         token_lp = log_probs.gather(-1, shift_labels.unsqueeze(-1)).squeeze(-1)
 
-        mask = torch.zeros_like(token_lp)
-        start = max(0, p_len - 1)
-        mask[:, start:] = 1.0
+        mask = build_dpo_response_mask(input_ids.size(1), p_len, device=token_lp.device, dtype=token_lp.dtype)
         n_tok = mask.sum().clamp(min=1.0)
         return (token_lp * mask).sum(), n_tok
 
@@ -73,6 +100,12 @@ def compute_dpo_logratio(
     if not use_length_norm:
         return (pi_w - ref_w) - (pi_l - ref_l)
     return ((pi_w - ref_w) / n_w.clamp(min=1.0)) - ((pi_l - ref_l) / n_l.clamp(min=1.0))
+
+
+def compute_ipo_loss(logratios: torch.Tensor, beta: float) -> torch.Tensor:
+    """Identity Preference Optimization (Azar et al., 2023): (logratios - 1/(2*beta))^2."""
+    target = 1.0 / (2.0 * max(1e-6, float(beta)))
+    return (logratios - target).pow(2)
 
 
 def eval_validation(model, tokenizer, val_pairs, ref_val_w, ref_val_l, use_length_norm: bool = True):
@@ -93,12 +126,12 @@ def eval_validation(model, tokenizer, val_pairs, ref_val_w, ref_val_l, use_lengt
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="NonNULL Framework V1.1.1 - Empathic DPO & Scar Self-Healing")
+    parser = argparse.ArgumentParser(description="NonNULL Framework v2.0 - Empathic DPO & Scar Self-Healing")
     parser.add_argument("--model_id", type=str, default="Qwen/Qwen2.5-3B-Instruct")
     parser.add_argument("--init_adapter", type=str, default="./output/euler_checkpoints/adapter_B_vol4")
     parser.add_argument("--output_adapter", type=str, default="./output/euler_checkpoints/adapter_B_dpo")
-    parser.add_argument("--dpo_data", type=str, default="./dpo_train_50.jsonl")
-    parser.add_argument("--val_data", type=str, default="./dpo_val_10.jsonl")
+    parser.add_argument("--dpo_data", type=str, default="./data/dpo_train_190.jsonl")
+    parser.add_argument("--val_data", type=str, default="./data/dpo_val_50.jsonl")
     parser.add_argument("--scars_file", type=str, default=None, help="Optional Data Scars JSONL file for self-healing")
     parser.add_argument("--heal_scars", action="store_true", help="Automatically include ./scars_auto_dpo.jsonl if present")
     parser.add_argument("--epochs", type=int, default=1)
@@ -110,21 +143,24 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--standard_dpo", action="store_true", help="Ablation mode: Standard DPO (no length-norm, empathic_gamma=0, sft_weight=0)")
     parser.add_argument("--simpo", action="store_true", help="Ablation mode: Reference-free SimPO (eliminates Z(x))")
     parser.add_argument("--simpo_gamma", type=float, default=0.5, help="Target reward margin for SimPO")
+    parser.add_argument("--ipo", action="store_true", help="Ablation mode: Identity Preference Optimization (IPO, Azar et al. 2023)")
     parser.add_argument("--seed", type=int, default=123)
     return parser
 
 
 def resolve_dpo_hyperparams(args: argparse.Namespace) -> dict:
     """Resolves effective DPO hyperparameters including ablation flags."""
+    is_ipo = bool(getattr(args, "ipo", False))
     use_length_norm = not (args.no_length_norm or args.standard_dpo)
     eff_beta = args.beta if args.beta is not None else (2.5 if use_length_norm else 0.1)
-    eff_empathic_gamma = 0.0 if args.standard_dpo else args.empathic_gamma
-    eff_sft_weight = 0.0 if args.standard_dpo else args.sft_weight
+    eff_empathic_gamma = 0.0 if (args.standard_dpo or is_ipo) else args.empathic_gamma
+    eff_sft_weight = 0.0 if (args.standard_dpo or is_ipo) else args.sft_weight
     return {
         "use_length_norm": use_length_norm,
         "beta": eff_beta,
         "empathic_gamma": eff_empathic_gamma,
         "sft_weight": eff_sft_weight,
+        "ipo": is_ipo,
     }
 
 
@@ -133,8 +169,7 @@ def main():
     args = parser.parse_args()
     hp = resolve_dpo_hyperparams(args)
 
-    random.seed(args.seed)
-    torch.manual_seed(args.seed)
+    seed_everything(args.seed)
 
     pairs = load_dpo_pairs(args.dpo_data)
     scars_path = args.scars_file or ("./scars_auto_dpo.jsonl" if args.heal_scars else None)
@@ -155,7 +190,7 @@ def main():
     load_kwargs = {"device_map": "auto"}
     if "4bit" not in args.model_id.lower() and torch.cuda.is_available():
         load_kwargs["quantization_config"] = BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=resolve_compute_dtype()
         )
     base_model = AutoModelForCausalLM.from_pretrained(args.model_id, **load_kwargs)
     model = PeftModel.from_pretrained(base_model, args.init_adapter, is_trainable=True)
@@ -216,7 +251,10 @@ def main():
                 else:
                     effective_margin = eff_beta * logratios
 
-            dpo_loss = -F.logsigmoid(effective_margin)
+            if hp.get('ipo', False):
+                dpo_loss = compute_ipo_loss(logratios, eff_beta)
+            else:
+                dpo_loss = -F.logsigmoid(effective_margin)
             sft_loss = -(pi_w / n_w)
             loss = (dpo_loss + step_sft_weight * sft_loss) / grad_accum
             loss.backward()

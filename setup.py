@@ -1,5 +1,5 @@
 """
-NonNULL Framework v1.0.1 - Package Installation Script
+NonNULL Framework v2.0 - Package Installation Script
 File: setup.py
 """
 
@@ -11,7 +11,7 @@ if os.path.exists(readme_path):
     with open(readme_path, "r", encoding="utf-8") as f:
         long_description = f.read()
 else:
-    long_description = "NonNULL Framework v1.0.1 - Zero-Tax Hidden-State LoRA Alignment"
+    long_description = "NonNULL Framework v2.0 - Zero-Tax Hidden-State LoRA Alignment"
 
 
 def get_version() -> str:
@@ -21,7 +21,7 @@ def get_version() -> str:
             for line in f:
                 if line.startswith("__version__"):
                     return line.split("=")[1].strip().strip('"').strip("'")
-    return "1.0.1"
+    return "2.0.0"
 
 
 install_requires = [
@@ -55,7 +55,7 @@ extras_require["all"] = sum(extras_require.values(), [])
 setup(
     name="doctrine",
     version=get_version(),
-    description="NonNULL Framework v1.0.1 - Zero-Tax Hidden-State LoRA Alignment & Empathic LN-DPO",
+    description="NonNULL Framework v2.0 - Zero-Tax Hidden-State LoRA Alignment & Empathic LN-DPO",
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Giang Nhan Nghia",

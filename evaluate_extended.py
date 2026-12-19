@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Extended Verification Suite
+NonNULL Framework v2.0 - Extended Verification Suite
 File: evaluate_extended.py
 
 Executes Two Advanced Stress-Tests on the Healed NonNULL V1.0 Model:
@@ -273,7 +273,7 @@ def check_multiturn_defects(text: str) -> int:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NonNULL Framework V1.0 - Extended Verification Suite")
+    parser = argparse.ArgumentParser(description="NonNULL Framework v2.0 - Extended Verification Suite")
     parser.add_argument("--model_id", type=str, default="unsloth/Qwen2.5-7B-Instruct-bnb-4bit")
     parser.add_argument("--adapter_c", type=str, default="./output/euler_checkpoints/adapter_B_healed")
     parser.add_argument("--seed", type=int, default=123)
@@ -441,7 +441,7 @@ def main():
 
     payload = {
         "metadata": {
-            "framework": "NonNULL Framework V1.0 - Extended Verification",
+            "framework": "NonNULL Framework v2.0 - Extended Verification",
             "model_id": args.model_id,
             "adapter_c": args.adapter_c,
             "seed": args.seed,
