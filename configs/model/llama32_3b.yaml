@@ -1,4 +1,4 @@
-# Backbone Model Configuration (VŨ - 90% Frozen Core)
+# Backbone Model Configuration (VŨ - Frozen 4-bit Core; VĂN LoRA ~0.52% trainable)
 model:
   base_model_id: "unsloth/Llama-3.2-3B-Instruct-bnb-4bit"
   quantization: true

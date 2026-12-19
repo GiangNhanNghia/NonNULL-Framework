@@ -1,0 +1,5 @@
+{
+  "model_id": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+  "part": "qwen_partB_utility_and_whitebox",
+  "total_wall_sec": 16045.6
+}

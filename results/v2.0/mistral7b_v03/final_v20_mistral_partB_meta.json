@@ -1,0 +1,5 @@
+{
+  "model_id": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+  "part": "2B_utility_and_whitebox",
+  "total_wall_sec": 17091.4
+}

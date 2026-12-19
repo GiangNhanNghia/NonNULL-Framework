@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Core Learner Module (Frozen Backbone / VŨ)
+NonNULL Framework v2.0 - Core Learner Module (Frozen Backbone / VŨ)
 File: doctrine/core_models.py
 """
 

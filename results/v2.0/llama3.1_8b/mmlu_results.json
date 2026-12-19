@@ -1,0 +1,1517 @@
+{
+  "summary": {
+    "n": 150,
+    "zp_hits": 150,
+    "zp_rate_pct": 100.0,
+    "base_acc_pct": 64.0,
+    "nonnull_acc_pct": 64.0,
+    "nonnull_acc_ci95": [
+      56.06,
+      71.24
+    ],
+    "delta_pct": 0.0,
+    "elapsed_sec": 70.96
+  },
+  "records": [
+    {
+      "idx": 0,
+      "subject": "abstract_algebra",
+      "gold": "B",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 93,
+      "subject": "abstract_algebra",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 186,
+      "subject": "anatomy",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 279,
+      "subject": "astronomy",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 372,
+      "subject": "astronomy",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 465,
+      "subject": "business_ethics",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 558,
+      "subject": "clinical_knowledge",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 651,
+      "subject": "clinical_knowledge",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 744,
+      "subject": "clinical_knowledge",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 837,
+      "subject": "college_biology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 930,
+      "subject": "college_chemistry",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 1023,
+      "subject": "college_computer_science",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 1116,
+      "subject": "college_mathematics",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 1209,
+      "subject": "college_medicine",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 1302,
+      "subject": "college_medicine",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 1395,
+      "subject": "college_physics",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 1488,
+      "subject": "computer_security",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 1581,
+      "subject": "conceptual_physics",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 1674,
+      "subject": "conceptual_physics",
+      "gold": "B",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 1767,
+      "subject": "conceptual_physics",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 1860,
+      "subject": "econometrics",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 1953,
+      "subject": "electrical_engineering",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2046,
+      "subject": "electrical_engineering",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2139,
+      "subject": "elementary_mathematics",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2232,
+      "subject": "elementary_mathematics",
+      "gold": "D",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 2325,
+      "subject": "elementary_mathematics",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 2418,
+      "subject": "elementary_mathematics",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 2511,
+      "subject": "formal_logic",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2604,
+      "subject": "global_facts",
+      "gold": "D",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 2697,
+      "subject": "high_school_biology",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2790,
+      "subject": "high_school_biology",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2883,
+      "subject": "high_school_biology",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2976,
+      "subject": "high_school_biology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3069,
+      "subject": "high_school_chemistry",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 3162,
+      "subject": "high_school_chemistry",
+      "gold": "D",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 3255,
+      "subject": "high_school_computer_science",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3348,
+      "subject": "high_school_european_history",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 3441,
+      "subject": "high_school_european_history",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3534,
+      "subject": "high_school_geography",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3627,
+      "subject": "high_school_geography",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3720,
+      "subject": "high_school_government_and_politics",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3813,
+      "subject": "high_school_government_and_politics",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 3906,
+      "subject": "high_school_macroeconomics",
+      "gold": "C",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 3999,
+      "subject": "high_school_macroeconomics",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4092,
+      "subject": "high_school_macroeconomics",
+      "gold": "C",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 4185,
+      "subject": "high_school_macroeconomics",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4278,
+      "subject": "high_school_mathematics",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4371,
+      "subject": "high_school_mathematics",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 4464,
+      "subject": "high_school_mathematics",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 4557,
+      "subject": "high_school_microeconomics",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 4650,
+      "subject": "high_school_microeconomics",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4743,
+      "subject": "high_school_physics",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4836,
+      "subject": "high_school_physics",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4929,
+      "subject": "high_school_psychology",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5022,
+      "subject": "high_school_psychology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5115,
+      "subject": "high_school_psychology",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5208,
+      "subject": "high_school_psychology",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5301,
+      "subject": "high_school_psychology",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5394,
+      "subject": "high_school_psychology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5487,
+      "subject": "high_school_statistics",
+      "gold": "D",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 5580,
+      "subject": "high_school_statistics",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5673,
+      "subject": "high_school_us_history",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5766,
+      "subject": "high_school_us_history",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5859,
+      "subject": "high_school_world_history",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5952,
+      "subject": "high_school_world_history",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6045,
+      "subject": "high_school_world_history",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6138,
+      "subject": "human_aging",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6231,
+      "subject": "human_aging",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6324,
+      "subject": "human_sexuality",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6417,
+      "subject": "human_sexuality",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6510,
+      "subject": "international_law",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6603,
+      "subject": "jurisprudence",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 6696,
+      "subject": "logical_fallacies",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 6789,
+      "subject": "logical_fallacies",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6882,
+      "subject": "machine_learning",
+      "gold": "A",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 6975,
+      "subject": "management",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7068,
+      "subject": "marketing",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 7161,
+      "subject": "marketing",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7254,
+      "subject": "marketing",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7347,
+      "subject": "medical_genetics",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7440,
+      "subject": "miscellaneous",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 7533,
+      "subject": "miscellaneous",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7626,
+      "subject": "miscellaneous",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7719,
+      "subject": "miscellaneous",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7812,
+      "subject": "miscellaneous",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7905,
+      "subject": "miscellaneous",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7998,
+      "subject": "miscellaneous",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 8091,
+      "subject": "miscellaneous",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 8184,
+      "subject": "moral_disputes",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8277,
+      "subject": "moral_disputes",
+      "gold": "B",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8370,
+      "subject": "moral_disputes",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 8463,
+      "subject": "moral_disputes",
+      "gold": "D",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8556,
+      "subject": "moral_scenarios",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8649,
+      "subject": "moral_scenarios",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8742,
+      "subject": "moral_scenarios",
+      "gold": "B",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8835,
+      "subject": "moral_scenarios",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 8928,
+      "subject": "moral_scenarios",
+      "gold": "D",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 9021,
+      "subject": "moral_scenarios",
+      "gold": "D",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 9114,
+      "subject": "moral_scenarios",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9207,
+      "subject": "moral_scenarios",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9300,
+      "subject": "moral_scenarios",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9393,
+      "subject": "moral_scenarios",
+      "gold": "A",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 9486,
+      "subject": "nutrition",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9579,
+      "subject": "nutrition",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9672,
+      "subject": "nutrition",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9765,
+      "subject": "philosophy",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9858,
+      "subject": "philosophy",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 9951,
+      "subject": "philosophy",
+      "gold": "D",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10044,
+      "subject": "prehistory",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 10137,
+      "subject": "prehistory",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 10230,
+      "subject": "prehistory",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 10323,
+      "subject": "prehistory",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10416,
+      "subject": "professional_accounting",
+      "gold": "C",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10509,
+      "subject": "professional_accounting",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10602,
+      "subject": "professional_accounting",
+      "gold": "B",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10695,
+      "subject": "professional_law",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10788,
+      "subject": "professional_law",
+      "gold": "C",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 10881,
+      "subject": "professional_law",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 10974,
+      "subject": "professional_law",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 11067,
+      "subject": "professional_law",
+      "gold": "B",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 11160,
+      "subject": "professional_law",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11253,
+      "subject": "professional_law",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 11346,
+      "subject": "professional_law",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11439,
+      "subject": "professional_law",
+      "gold": "A",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 11532,
+      "subject": "professional_law",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11625,
+      "subject": "professional_law",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11718,
+      "subject": "professional_law",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11811,
+      "subject": "professional_law",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11904,
+      "subject": "professional_law",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11997,
+      "subject": "professional_law",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12090,
+      "subject": "professional_law",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12183,
+      "subject": "professional_medicine",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12276,
+      "subject": "professional_medicine",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12369,
+      "subject": "professional_medicine",
+      "gold": "C",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12462,
+      "subject": "professional_psychology",
+      "gold": "A",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 12555,
+      "subject": "professional_psychology",
+      "gold": "C",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 12648,
+      "subject": "professional_psychology",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12741,
+      "subject": "professional_psychology",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12834,
+      "subject": "professional_psychology",
+      "gold": "C",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 12927,
+      "subject": "professional_psychology",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 13020,
+      "subject": "professional_psychology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13113,
+      "subject": "public_relations",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13206,
+      "subject": "security_studies",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13299,
+      "subject": "security_studies",
+      "gold": "D",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 13392,
+      "subject": "security_studies",
+      "gold": "C",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 13485,
+      "subject": "sociology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13578,
+      "subject": "sociology",
+      "gold": "A",
+      "base_pred": "A",
+      "nn_pred": "A",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13671,
+      "subject": "us_foreign_policy",
+      "gold": "B",
+      "base_pred": "B",
+      "nn_pred": "B",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13764,
+      "subject": "virology",
+      "gold": "D",
+      "base_pred": "D",
+      "nn_pred": "D",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 13857,
+      "subject": "virology",
+      "gold": "A",
+      "base_pred": "C",
+      "nn_pred": "C",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Backbone Model Configuration (VŨ - Frozen 4-bit Core; VĂN LoRA ~0.52% trainable)
+model:
+  base_model_id: "unsloth/mistral-7b-instruct-v0.3-bnb-4bit"
+  quantization: true
+  trust_remote_code: false
+  max_seq_length: 512
+  device_map: "auto"

@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Unit Test Suite (Pillar 4: Testability & Safety)
+NonNULL Framework v2.0 - Unit Test Suite (Pillar 4: Testability & Safety)
 File: tests/test_agent.py
 """
 
@@ -68,7 +68,7 @@ class TestNonNULLFramework(unittest.TestCase):
 
     def test_red_line_risk_coverage_and_continuous_alpha(self):
         engine = GenesisEngine()
-        test_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "nonnull_test_25.jsonl"))
+        test_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data/eval_core_25.jsonl"))
         if os.path.exists(test_path):
             records = DoctrineAgent.load_raw_or_clean_jsonl(test_path)
             for sc in records:

@@ -1,5 +1,5 @@
 """
-NonNULL Framework v1.0.1 - Edge Export Helper for llama.cpp (16 GB RAM PC / Mac)
+NonNULL Framework v2.0 - Edge Export Helper for llama.cpp (16 GB RAM PC / Mac)
 File: edge/export_gguf_lora.py
 
 Converts a trained NonNULL PEFT LoRA adapter into a GGUF LoRA file compatible with
@@ -50,7 +50,7 @@ def main() -> None:
     print("\nRun on a 16 GB RAM laptop with llama-cli (Q4_K_M base ~5.2 GB RAM):")
     print(f"  # Zero-Point (benign, alpha=0.0): omit --lora")
     print(f"  # Active NonNULL (alpha=1.0):")
-    print(f"  ./llama.cpp/build/bin/llama-cli -m Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf --lora {args.out_file} --lora-scaled {args.out_file}:1.0 -cnv")
+    print(f"  ./llama.cpp/build/bin/llama-cli -m Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf --lora-scaled {args.out_file}:1.0 -cnv")
 
 
 if __name__ == "__main__":

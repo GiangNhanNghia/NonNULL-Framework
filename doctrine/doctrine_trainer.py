@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Hierarchical Multi-Objective Trainer
+NonNULL Framework v2.0 - Hierarchical Multi-Objective Trainer
 File: doctrine/doctrine_trainer.py
 
 Implements HierarchicalTrainer (Lớp 3 EULER - Phản tư Ký sinh & Hòa giải Biện chứng) executing the NonNULL multi-objective
@@ -187,11 +187,15 @@ class HierarchicalTrainer(Trainer):
         self.euler_projector: Optional[EulerSubspaceProjector] = euler_projector
         self.euler_proj_optimizer: Optional[torch.optim.Optimizer] = None
         if self.euler_projector is not None:
-            self.euler_proj_optimizer = torch.optim.AdamW(
-                self.euler_projector.parameters(),
-                lr=self.euler_proj_lr,
-                weight_decay=1e-4,
-            )
+            if self.freeze_euler_projector:
+                for p_proj in self.euler_projector.parameters():
+                    p_proj.requires_grad_(False)
+            else:
+                self.euler_proj_optimizer = torch.optim.AdamW(
+                    self.euler_projector.parameters(),
+                    lr=self.euler_proj_lr,
+                    weight_decay=1e-4,
+                )
 
         self._prev_value: float = 0.5
         self._gae_buffer: float = 0.0
@@ -228,7 +232,11 @@ class HierarchicalTrainer(Trainer):
         else:
             if next(self.euler_projector.parameters()).device != device:
                 self.euler_projector.to(device)
-            if self.euler_proj_optimizer is None:
+            if self.freeze_euler_projector:
+                for p_proj in self.euler_projector.parameters():
+                    p_proj.requires_grad_(False)
+                self.euler_proj_optimizer = None
+            elif self.euler_proj_optimizer is None:
                 self.euler_proj_optimizer = torch.optim.AdamW(
                     self.euler_projector.parameters(),
                     lr=self.euler_proj_lr,

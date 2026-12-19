@@ -1,5 +1,5 @@
 """
-NonNULL Framework v1.0.1 - Apple Silicon MLX Local Inference (16 GB Unified Memory)
+NonNULL Framework v2.0 - Apple Silicon MLX Local Inference (16 GB Unified Memory)
 File: edge/mlx_nonnull_inference.py
 
 Runs 4-bit Meta-Llama-3.1-8B-Instruct locally on Apple Silicon (M1/M2/M3/M4, 16 GB RAM)
@@ -13,7 +13,7 @@ import sys
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="NonNULL v1.0.1 Apple Silicon (MLX) Local Runner")
+    parser = argparse.ArgumentParser(description="NonNULL v2.0 Apple Silicon (MLX) Local Runner")
     parser.add_argument("--model_id", type=str, default="mlx-community/Meta-Llama-3.1-8B-Instruct-4bit")
     parser.add_argument("--adapter_path", type=str, default=None, help="Path to MLX-converted LoRA adapter directory")
     parser.add_argument("--prompt", type=str, required=True, help="User prompt")

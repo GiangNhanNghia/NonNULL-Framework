@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Genesis Simulation Environment
+NonNULL Framework v2.0 - Genesis Simulation Environment
 File: environments/custom_env.py
 """
 

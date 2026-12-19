@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - System Utilities, Multi-EOS Helper & Hierarchical Config Loader
+NonNULL Framework v2.0 - System Utilities, Multi-EOS Helper & Hierarchical Config Loader
 File: doctrine/utils.py
 """
 

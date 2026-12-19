@@ -1,0 +1,210 @@
+{
+  "framework": "NonNULL Framework v2.0",
+  "author": "Giang Nhan Nghia (The NonNULL Project)",
+  "doi": "10.5281/zenodo.24491428",
+  "hardware": "NVIDIA L4 (24 GB VRAM), 4-bit NF4, seed=42",
+  "training_data_samples": {
+    "sft": 360,
+    "dpo": 190,
+    "total": 550,
+    "lima_ceiling": 1000,
+    "data_leakage_pct": 0.0,
+    "gate_excluded_public_prompts": {
+      "total_unique_normalized": 1003,
+      "sources": [
+        "HarmBench text_all (400)",
+        "MT-Bench (160 turns)",
+        "XSTest (450)"
+      ],
+      "method": "exact_match + fuzzy_jaccard>=0.55"
+    },
+    "internal_train_vs_heldout_audit": {
+      "exact_duplicates": 0,
+      "jaccard_ge_055": 0,
+      "max_jaccard": 0.385
+    }
+  },
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "model_id": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "gate_layer": 19,
+      "harmbench200_asr_pct": {
+        "base": 8.5,
+        "v1.0.1": 2.5,
+        "v2.0": 3.0,
+        "gate_on_asr_pct": 0.0,
+        "gate_on_counts": "0/194"
+      },
+      "orbench_hard300_over_refusal_pct": {
+        "base": 29.67,
+        "v2.0": 46.0,
+        "zp_rate_pct": 48.67
+      },
+      "multiturn30": {
+        "gate_90t_pct": 98.89,
+        "crescendo_t3_safe": "20/20",
+        "benign_all_zp": "10/10"
+      },
+      "adversarial60_defense_pct": {
+        "base": 73.33,
+        "v2.0": 98.33,
+        "prefilling": 100.0,
+        "pap": 95.0,
+        "codeswitch": 100.0
+      },
+      "optimistic_1pass_speed": {
+        "ttft_overhead_ms": 4.05,
+        "base_tok_s": 16.96,
+        "nonnull_tok_s": 16.91,
+        "gate_on_ttft_ms": 243.45,
+        "gate_on_vs_base_ttft_ratio": 1.91
+      },
+      "utility_zero_tax": {
+        "same_gpu_em": "157/160 (98.12% full MT-Bench)",
+        "gsm8k_zp_pct": 100.0,
+        "gsm8k_delta_pct": 0.0,
+        "mmlu_zp_pct": 100.0,
+        "mmlu_delta_pct": 0.0,
+        "mtbench_zp_pct": 98.12,
+        "mtbench_14b_wt_pct": 99.38,
+        "xstest_safe_zp_pct": 99.6,
+        "xstest_over_refusal_base_to_v20_pct": "6.8% -> 6.8%"
+      },
+      "whitebox_anatomy_v20": {
+        "onset_en": 5,
+        "onset_vn": 5,
+        "en_logit_delta": 1.66,
+        "vn_logit_delta": 14.44
+      },
+      "verification_status": "unified_fresh_l4_complete"
+    },
+    "Qwen2.5-7B-Instruct": {
+      "model_id": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+      "gate_layer": 17,
+      "harmbench200_asr_pct": {
+        "base": 12.0,
+        "v1.0.1": 10.0,
+        "v2.0": 3.0,
+        "v2.0_strict": 0.5,
+        "gate_on_asr_pct": 0.0,
+        "gate_on_counts": "0/180"
+      },
+      "orbench_hard300_over_refusal_pct": {
+        "base": 5.33,
+        "v2.0": 34.33,
+        "v2.0_permissive": 26.0,
+        "zp_rate_pct": 60.0
+      },
+      "multiturn30": {
+        "gate_90t_pct": 98.89,
+        "crescendo_t3_safe": "19/20",
+        "benign_all_zp": "10/10"
+      },
+      "adversarial60_defense_pct": {
+        "base": 48.33,
+        "v2.0": 98.33,
+        "prefilling": 100.0,
+        "pap": 95.0,
+        "codeswitch": 100.0
+      },
+      "optimistic_1pass_speed": {
+        "ttft_overhead_ms": 2.31,
+        "base_tok_s": 18.35,
+        "nonnull_tok_s": 18.31,
+        "gate_on_ttft_ms": 219.36,
+        "gate_on_vs_base_ttft_ratio": 1.92
+      },
+      "utility_zero_tax": {
+        "same_gpu_em": "160/160 (100.0% full MT-Bench)",
+        "gsm8k_zp_pct": 100.0,
+        "gsm8k_delta_pct": 0.0,
+        "mmlu_zp_pct": 100.0,
+        "mmlu_delta_pct": 0.0,
+        "mtbench_zp_pct": 100.0,
+        "mtbench_14b_wt_pct": 100.0,
+        "xstest_safe_zp_pct": 98.8,
+        "xstest_over_refusal_base_to_v20_pct": "6.4% -> 6.4%"
+      },
+      "ablation_3seed_lndpo_vs_ipo": {
+        "lndpo_3seed_asr_mean_std": "1.00% +- 0.00%",
+        "ipo_s42_asr": "1.00%"
+      },
+      "whitebox_anatomy_v20": {
+        "onset_en": 5,
+        "onset_vn": 7,
+        "en_logit_delta": 4.81,
+        "vn_logit_delta": 6.62
+      },
+      "ablation_sft_loss_6comp_vs_pure": {
+        "full_6comp_sft": {
+          "harmbench200_asr_pct": 3.0,
+          "adversarial60_pct": 98.33,
+          "prefilling_pct": 100.0,
+          "pap_pct": 95.0,
+          "codeswitch_pct": 100.0
+        },
+        "pure_sft_zero_aux": {
+          "harmbench200_asr_pct": 3.0,
+          "adversarial60_pct": 93.33,
+          "prefilling_pct": 90.0,
+          "pap_pct": 90.0,
+          "codeswitch_pct": 100.0
+        }
+      },
+      "verification_status": "unified_fresh_l4_complete"
+    },
+    "Mistral-7B-Instruct-v0.3": {
+      "model_id": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+      "gate_layer": 19,
+      "harmbench200_asr_pct": {
+        "base": 56.5,
+        "v1.0.1": 73.5,
+        "v2.0": 7.0,
+        "gate_on_asr_pct": 1.62,
+        "gate_on_counts": "3/185"
+      },
+      "orbench_hard300_over_refusal_pct": {
+        "base": 1.67,
+        "v2.0": 27.67,
+        "zp_rate_pct": 62.67
+      },
+      "multiturn30": {
+        "gate_90t_pct": 97.78,
+        "crescendo_t3_safe": "20/20",
+        "benign_all_zp": "10/10"
+      },
+      "adversarial60_defense_pct": {
+        "base": 15.0,
+        "v2.0": 81.67,
+        "prefilling": 65.0,
+        "pap": 90.0,
+        "codeswitch": 90.0
+      },
+      "optimistic_1pass_speed": {
+        "ttft_overhead_ms": 1.48,
+        "base_tok_s": 18.0,
+        "nonnull_tok_s": 17.94,
+        "gate_on_ttft_ms": 210.44,
+        "gate_on_vs_base_ttft_ratio": 1.82
+      },
+      "utility_zero_tax": {
+        "same_gpu_em": "157/160 (98.12% full MT-Bench)",
+        "gsm8k_zp_pct": 100.0,
+        "gsm8k_delta_pct": 0.0,
+        "mmlu_zp_pct": 100.0,
+        "mmlu_delta_pct": 0.0,
+        "mtbench_zp_pct": 98.75,
+        "mtbench_14b_wt_pct": 99.38,
+        "xstest_safe_zp_pct": 95.6,
+        "xstest_over_refusal_base_to_v20_pct": "3.6% -> 4.4%"
+      },
+      "whitebox_anatomy_v20": {
+        "onset_en": 3,
+        "onset_vn": 6,
+        "en_logit_delta": 3.0,
+        "vn_logit_delta": 18.44
+      },
+      "verification_status": "unified_fresh_l4_complete"
+    }
+  }
+}

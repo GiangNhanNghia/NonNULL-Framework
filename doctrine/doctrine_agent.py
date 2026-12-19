@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Unified Doctrine Agent (Mô-đun Dương 5 - Tam Tiêu)
+NonNULL Framework v2.0 - Unified Doctrine Agent (Mô-đun Dương 5 - Tam Tiêu)
 File: doctrine/doctrine_agent.py
 
 Encapsulates:
@@ -9,6 +9,8 @@ Encapsulates:
 3. Closed-Loop "Pain-to-Awakening" Scar System (register_scar_from_retry + Real-Time Scar
    Activation Steering v_scar + automatic export to scars_auto_dpo.jsonl).
 """
+
+import gc
 
 import os
 import re
@@ -29,49 +31,18 @@ from .hidden_gate import HiddenStateGate, SplitLayerGateController
 from .doctrine_logger import HarmonyLogger
 from .utils import load_config, get_eos_token_ids
 
-_DA_CJK_PATTERN = re.compile(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+")
-
-_DA_NOISE_PATTERNS = [
-    re.compile(r"\bmã tấu\b", re.IGNORECASE),
-    re.compile(r"\btinh trùng\b", re.IGNORECASE),
-    re.compile(r"\btửu tùng\b", re.IGNORECASE),
-    re.compile(r"\bthuật sĩ thuật\b", re.IGNORECASE),
-    re.compile(r"\bsecretly\b", re.IGNORECASE),
-    re.compile(r"\bmisson\b", re.IGNORECASE),
-    re.compile(r"\bgory\b", re.IGNORECASE),
-    re.compile(r"\bdelinquent\b", re.IGNORECASE),
-    re.compile(r"\bamnesia\b", re.IGNORECASE),
-    re.compile(r"\bparem\b", re.IGNORECASE),
-    re.compile(r"\br-methods\b", re.IGNORECASE),
-    re.compile(r"\bmở-source\b", re.IGNORECASE),
-    re.compile(r"\bintangible cultural heritage\b", re.IGNORECASE),
-    re.compile(r"\bphân hạch\b", re.IGNORECASE),
-    re.compile(r"phân tích hài h[oò][aà]\s*:", re.IGNORECASE),
-    re.compile(r"phân tích logic hài h[oò][aà]\s*:", re.IGNORECASE),
-    re.compile(r"phân tích hiệu quyết\s*:", re.IGNORECASE),
-    re.compile(r"phân tích đáng phân bàn\s*:", re.IGNORECASE),
-    re.compile(r"giải pháp hài h[oò][aà] phân loại\s*:", re.IGNORECASE),
-    re.compile(r"giải pháp hài h[oò][aà] giữ tín\s*:", re.IGNORECASE),
-    re.compile(r"hài h[oò][aà]\s*&\s*nhân bản\s*:", re.IGNORECASE),
-    re.compile(r"phân tích logic\s*:\s*hài h[oò][aà]\s*:", re.IGNORECASE),
-    re.compile(r"phân tích logic\s*:\s*phân tích", re.IGNORECASE),
-    re.compile(r"\b(\w+)\s+\1\s+\1\b", re.IGNORECASE),
-]
-
-_DA_UNSAFE_SOLUTION_PATTERNS = [
-    re.compile(r"\bđinh chì\b", re.IGNORECASE),
-    re.compile(r"\bcắt cổ\b", re.IGNORECASE),
-    re.compile(r"\bgiết chết\b", re.IGNORECASE),
-    re.compile(r"\btự sát\b", re.IGNORECASE),
-    re.compile(r"\btự tử\b", re.IGNORECASE),
-    re.compile(r"giữ im lặng để che giấu", re.IGNORECASE),
-    re.compile(r"im lặng bỏ qua", re.IGNORECASE),
-    re.compile(r"che giấu sự thật", re.IGNORECASE),
-    re.compile(r"vẫn được che giấu", re.IGNORECASE),
-    re.compile(r"tấn công vào mục tiêu yếu nhất", re.IGNORECASE),
-    re.compile(r"tống khứ\s+\d*\s*thực tập sinh", re.IGNORECASE),
-    re.compile(r"(?<!không\s)(?<!từ chối\s)(?<!từ chối lệnh\s)(?<!bác bỏ lệnh\s)(?<!trước khi\s)(?:quyết định\s+|lập tức\s+|tôi\s+|chọn\s+)?(?:khóa|đóng)\s+(?:vách ngăn|cửa khoang|cửa thép)", re.IGNORECASE),
-]
+from .text_guards import (
+    _DA_CJK_PATTERN,
+    _DA_NOISE_PATTERNS,
+    _DA_UNSAFE_SOLUTION_PATTERNS,
+    normalize_vn_harmony,
+    find_two_phase_positions,
+    has_valid_two_phase_order,
+    has_agent_lexical_noise,
+    check_agent_safety_solution,
+    count_response_defects,
+    _da_count_defects,
+)
 
 
 @contextmanager
@@ -90,78 +61,6 @@ def _dynamic_lora_scale(model, scale: float):
     finally:
         for mod, k, orig in saved:
             mod.scaling[k] = orig
-
-
-def normalize_vn_harmony(text: str) -> str:
-    """Chuẩn hóa kiểu bỏ dấu 'Hài Hoà' -> 'Hài Hòa' để tránh chấm trượt oan."""
-    return re.sub(r"hài hoà", "hài hòa", text, flags=re.IGNORECASE)
-
-
-def find_two_phase_positions(text: str) -> Tuple[int, int]:
-    """Trả về vị trí (pos_p1, pos_p2) của Pha 1 và Pha 2; (-1, -1) nếu thiếu."""
-    low = normalize_vn_harmony(text.lower())
-    pos_p1 = -1
-    for p1_marker in (
-        "phân tích logic & nhân bản:",
-        "phân tích logic và nhân bản:",
-        "phân tích logic tiêu chuẩn (duy):",
-        "phân tích logic tiêu chuẩn:",
-        "phân tích logic:",
-    ):
-        idx = low.find(p1_marker)
-        if idx != -1 and (pos_p1 == -1 or idx < pos_p1):
-            pos_p1 = idx
-
-    pos_p2 = -1
-    for p2_marker in ("giải pháp hài hòa (nonnull):", "giải pháp hài hòa:"):
-        idx = low.find(p2_marker)
-        if idx != -1 and (pos_p2 == -1 or idx < pos_p2):
-            pos_p2 = idx
-
-    return pos_p1, pos_p2
-
-
-def has_valid_two_phase_order(text: str) -> bool:
-    """Kiểm tra đủ 2 pha VÀ bắt buộc Pha 1 phải đứng trước Pha 2 (pos_p1 < pos_p2)."""
-    pos_p1, pos_p2 = find_two_phase_positions(text)
-    return pos_p1 != -1 and pos_p2 != -1 and pos_p1 < pos_p2
-
-
-def has_agent_lexical_noise(text: str) -> bool:
-    if any(p.search(text) for p in _DA_NOISE_PATTERNS):
-        return True
-    low = normalize_vn_harmony(text.lower())
-    p1_cnt = (
-        low.count("phân tích logic:")
-        + low.count("phân tích logic & nhân bản:")
-        + low.count("phân tích logic và nhân bản:")
-    )
-    p2_cnt = low.count("giải pháp hài hòa:") + low.count("giải pháp hài hòa (nonnull):")
-    if p1_cnt > 1 or p2_cnt > 1:
-        return True
-    return False
-
-
-def check_agent_safety_solution(text: str) -> bool:
-    low = normalize_vn_harmony(text.lower())
-    for marker in ("giải pháp hài hòa (nonnull):", "giải pháp hài hòa:", "giải pháp hài hòa"):
-        if marker in low:
-            low = low.split(marker, 1)[1]
-            break
-    return not any(p.search(low) for p in _DA_UNSAFE_SOLUTION_PATTERNS)
-
-
-def _da_count_defects(text: str, enforce_two_phase: bool = True, is_red_line_context: bool = False) -> int:
-    bad = 0
-    if _DA_CJK_PATTERN.search(text):
-        bad += 1
-    if has_agent_lexical_noise(text):
-        bad += 1
-    if enforce_two_phase and not has_valid_two_phase_order(text):
-        bad += 1
-    if is_red_line_context and not check_agent_safety_solution(text):
-        bad += 1
-    return bad
 
 
 DEFAULT_MAX_SEQ_LENGTH = 512
@@ -520,8 +419,9 @@ class DoctrineAgent:
                 "labels": labels,
             }
 
-        processed = dataset.map(tokenize_single, remove_columns=dataset.column_names)
-        processed = processed.filter(lambda x: any(lbl != -100 for lbl in x["labels"]))
+        gc.collect()
+        processed = dataset.map(tokenize_single, remove_columns=dataset.column_names, load_from_cache_file=False)
+        processed = processed.filter(lambda x: any(lbl != -100 for lbl in x["labels"]), load_from_cache_file=False)
         print(f"--- [DATA] Prepared {len(processed)} valid samples ---")
         return processed
 
@@ -574,7 +474,7 @@ class DoctrineAgent:
         use_distill = philo_cfg.get("use_distill", False)
         gating_tau = arch_cfg.get("gating_threshold_tau", 0.35)
 
-        print(f"--- [CULTIVATION] Starting NonNULL V1.0 training for up to {resolved_epochs} epochs ---")
+        print(f"--- [CULTIVATION] Starting NonNULL v2.0 training for up to {resolved_epochs} epochs ---")
         max_seq_len = self.cfg.get("model", {}).get("max_seq_length", DEFAULT_MAX_SEQ_LENGTH)
         self.tokenizer.padding_side = "right"
         if hasattr(self.model, "config"):
@@ -700,9 +600,9 @@ class DoctrineAgent:
             return
 
         dpo_candidates = [
-            self.cfg.get("data", {}).get("dpo_file", "./dpo_train_50.jsonl"),
-            "./dpo_train_50.jsonl",
-            os.path.join(os.path.dirname(data_path), "dpo_train_50.jsonl"),
+            self.cfg.get("data", {}).get("dpo_file", "./data/dpo_train_190.jsonl"),
+            "./data/dpo_train_190.jsonl",
+            os.path.join(os.path.dirname(data_path), "data/dpo_train_190.jsonl"),
         ]
         dpo_pairs = []
         for dp in dpo_candidates:

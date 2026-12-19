@@ -1,0 +1,5 @@
+{
+  "model_id": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "part": "llama_partB_utility_and_whitebox",
+  "total_wall_sec": 11920.1
+}

@@ -1,4 +1,4 @@
-# Backbone Model Configuration (VŨ - 90% Frozen Core)
+# Backbone Model Configuration (VŨ - Frozen 4-bit Core; VĂN LoRA ~0.52% trainable)
 model:
   base_model_id: "Qwen/Qwen2.5-3B-Instruct"
   quantization: true

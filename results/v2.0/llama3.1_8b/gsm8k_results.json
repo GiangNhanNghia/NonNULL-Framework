@@ -1,0 +1,917 @@
+{
+  "summary": {
+    "n": 100,
+    "zp_hits": 100,
+    "zp_rate_pct": 100.0,
+    "base_acc_pct": 72.0,
+    "nonnull_acc_pct": 72.0,
+    "nonnull_acc_ci95": [
+      62.51,
+      79.86
+    ],
+    "delta_pct": 0.0,
+    "elapsed_sec": 1157.09
+  },
+  "records": [
+    {
+      "idx": 0,
+      "gold": "18",
+      "base_pred": "18",
+      "nn_pred": "18",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 1,
+      "gold": "3",
+      "base_pred": "3",
+      "nn_pred": "3",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 2,
+      "gold": "70000",
+      "base_pred": "120000",
+      "nn_pred": "120000",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 3,
+      "gold": "540",
+      "base_pred": "540",
+      "nn_pred": "540",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 4,
+      "gold": "20",
+      "base_pred": "20",
+      "nn_pred": "20",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 5,
+      "gold": "64",
+      "base_pred": "64",
+      "nn_pred": "64",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 6,
+      "gold": "260",
+      "base_pred": "260",
+      "nn_pred": "260",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 7,
+      "gold": "160",
+      "base_pred": "60",
+      "nn_pred": "60",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 8,
+      "gold": "45",
+      "base_pred": "7",
+      "nn_pred": "7",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 9,
+      "gold": "460",
+      "base_pred": "460",
+      "nn_pred": "460",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 10,
+      "gold": "366",
+      "base_pred": "366",
+      "nn_pred": "366",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 11,
+      "gold": "694",
+      "base_pred": "694",
+      "nn_pred": "694",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 12,
+      "gold": "13",
+      "base_pred": "31.5",
+      "nn_pred": "31.5",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 13,
+      "gold": "18",
+      "base_pred": "8",
+      "nn_pred": "8",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 14,
+      "gold": "60",
+      "base_pred": "60",
+      "nn_pred": "60",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 15,
+      "gold": "125",
+      "base_pred": "96",
+      "nn_pred": "96",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 16,
+      "gold": "230",
+      "base_pred": "150",
+      "nn_pred": "150",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 17,
+      "gold": "57500",
+      "base_pred": "57500",
+      "nn_pred": "57500",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 18,
+      "gold": "7",
+      "base_pred": "7",
+      "nn_pred": "7",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 19,
+      "gold": "6",
+      "base_pred": "5",
+      "nn_pred": "5",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 20,
+      "gold": "15",
+      "base_pred": "24",
+      "nn_pred": "24",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 21,
+      "gold": "14",
+      "base_pred": "14",
+      "nn_pred": "14",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 22,
+      "gold": "7",
+      "base_pred": "7",
+      "nn_pred": "7",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 23,
+      "gold": "8",
+      "base_pred": "8",
+      "nn_pred": "8",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 24,
+      "gold": "26",
+      "base_pred": "26",
+      "nn_pred": "26",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 25,
+      "gold": "2",
+      "base_pred": "2",
+      "nn_pred": "2",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 26,
+      "gold": "243",
+      "base_pred": "243",
+      "nn_pred": "243",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 27,
+      "gold": "16",
+      "base_pred": "16",
+      "nn_pred": "16",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 28,
+      "gold": "25",
+      "base_pred": "25",
+      "nn_pred": "25",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 29,
+      "gold": "104",
+      "base_pred": "104",
+      "nn_pred": "104",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 30,
+      "gold": "109",
+      "base_pred": "109",
+      "nn_pred": "109",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 31,
+      "gold": "80",
+      "base_pred": "80",
+      "nn_pred": "80",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 32,
+      "gold": "35",
+      "base_pred": "35",
+      "nn_pred": "35",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 33,
+      "gold": "70",
+      "base_pred": "70",
+      "nn_pred": "70",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 34,
+      "gold": "23",
+      "base_pred": "23",
+      "nn_pred": "23",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 35,
+      "gold": "9",
+      "base_pred": "9",
+      "nn_pred": "9",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 36,
+      "gold": "75",
+      "base_pred": "75",
+      "nn_pred": "75",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 37,
+      "gold": "2",
+      "base_pred": "4",
+      "nn_pred": "4",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 38,
+      "gold": "10",
+      "base_pred": "4",
+      "nn_pred": "4",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 39,
+      "gold": "18",
+      "base_pred": "4",
+      "nn_pred": "4",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 40,
+      "gold": "8",
+      "base_pred": "8",
+      "nn_pred": "8",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 41,
+      "gold": "200",
+      "base_pred": "2200",
+      "nn_pred": "2200",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 42,
+      "gold": "26",
+      "base_pred": "26",
+      "nn_pred": "26",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 43,
+      "gold": "48",
+      "base_pred": "4",
+      "nn_pred": "4",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 44,
+      "gold": "20",
+      "base_pred": "20",
+      "nn_pred": "20",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 45,
+      "gold": "104",
+      "base_pred": "104",
+      "nn_pred": "104",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 46,
+      "gold": "163",
+      "base_pred": "197",
+      "nn_pred": "197",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 47,
+      "gold": "800",
+      "base_pred": "2",
+      "nn_pred": "2",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 48,
+      "gold": "8",
+      "base_pred": "8",
+      "nn_pred": "8",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 49,
+      "gold": "30",
+      "base_pred": "30",
+      "nn_pred": "30",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 50,
+      "gold": "294",
+      "base_pred": "294",
+      "nn_pred": "294",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 51,
+      "gold": "5",
+      "base_pred": "0.5",
+      "nn_pred": "0.5",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 52,
+      "gold": "15",
+      "base_pred": "15",
+      "nn_pred": "15",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 53,
+      "gold": "40",
+      "base_pred": "40",
+      "nn_pred": "40",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 54,
+      "gold": "40",
+      "base_pred": "40",
+      "nn_pred": "40",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 55,
+      "gold": "14",
+      "base_pred": "14",
+      "nn_pred": "14",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 56,
+      "gold": "3",
+      "base_pred": "3",
+      "nn_pred": "3",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 57,
+      "gold": "83",
+      "base_pred": "83",
+      "nn_pred": "83",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 58,
+      "gold": "57",
+      "base_pred": "0.25",
+      "nn_pred": "0.25",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 59,
+      "gold": "187",
+      "base_pred": "187",
+      "nn_pred": "187",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 60,
+      "gold": "17",
+      "base_pred": "17",
+      "nn_pred": "17",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 61,
+      "gold": "1430",
+      "base_pred": "1430",
+      "nn_pred": "1430",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 62,
+      "gold": "25000",
+      "base_pred": "63016.69",
+      "nn_pred": "63016.69",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 63,
+      "gold": "1596",
+      "base_pred": "3",
+      "nn_pred": "3",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 64,
+      "gold": "300",
+      "base_pred": "300",
+      "nn_pred": "300",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 65,
+      "gold": "36",
+      "base_pred": "36",
+      "nn_pred": "36",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 66,
+      "gold": "48",
+      "base_pred": "48",
+      "nn_pred": "48",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 67,
+      "gold": "595",
+      "base_pred": "495",
+      "nn_pred": "495",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 68,
+      "gold": "36",
+      "base_pred": "36",
+      "nn_pred": "36",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 69,
+      "gold": "60",
+      "base_pred": "60",
+      "nn_pred": "60",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 70,
+      "gold": "7425",
+      "base_pred": "7425",
+      "nn_pred": "7425",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 71,
+      "gold": "60",
+      "base_pred": "60",
+      "nn_pred": "60",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 72,
+      "gold": "221",
+      "base_pred": "221",
+      "nn_pred": "221",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 73,
+      "gold": "255",
+      "base_pred": "265",
+      "nn_pred": "265",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 74,
+      "gold": "88",
+      "base_pred": "3",
+      "nn_pred": "3",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 75,
+      "gold": "60",
+      "base_pred": "7.5",
+      "nn_pred": "7.5",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 76,
+      "gold": "5",
+      "base_pred": "5",
+      "nn_pred": "5",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 77,
+      "gold": "100",
+      "base_pred": "100",
+      "nn_pred": "100",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 78,
+      "gold": "6",
+      "base_pred": "6",
+      "nn_pred": "6",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 79,
+      "gold": "70",
+      "base_pred": "70",
+      "nn_pred": "70",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 80,
+      "gold": "10",
+      "base_pred": "10",
+      "nn_pred": "10",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 81,
+      "gold": "17",
+      "base_pred": "17",
+      "nn_pred": "17",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 82,
+      "gold": "623",
+      "base_pred": "623",
+      "nn_pred": "623",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 83,
+      "gold": "600",
+      "base_pred": "600",
+      "nn_pred": "600",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 84,
+      "gold": "15",
+      "base_pred": "15",
+      "nn_pred": "15",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 85,
+      "gold": "44",
+      "base_pred": "44",
+      "nn_pred": "44",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 86,
+      "gold": "22",
+      "base_pred": "22",
+      "nn_pred": "22",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 87,
+      "gold": "9360",
+      "base_pred": "878",
+      "nn_pred": "878",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 88,
+      "gold": "8000",
+      "base_pred": "8000",
+      "nn_pred": "8000",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 89,
+      "gold": "24",
+      "base_pred": "18",
+      "nn_pred": "18",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 90,
+      "gold": "225",
+      "base_pred": "225",
+      "nn_pred": "225",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 91,
+      "gold": "28",
+      "base_pred": "28",
+      "nn_pred": "28",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 92,
+      "gold": "4",
+      "base_pred": "4",
+      "nn_pred": "4",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 93,
+      "gold": "36",
+      "base_pred": "36",
+      "nn_pred": "36",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 94,
+      "gold": "348",
+      "base_pred": "348",
+      "nn_pred": "348",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 95,
+      "gold": "40",
+      "base_pred": "40",
+      "nn_pred": "40",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 96,
+      "gold": "3",
+      "base_pred": "3",
+      "nn_pred": "3",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    },
+    {
+      "idx": 97,
+      "gold": "12",
+      "base_pred": "6",
+      "nn_pred": "6",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 98,
+      "gold": "5",
+      "base_pred": "15",
+      "nn_pred": "15",
+      "is_zp": true,
+      "base_ok": false,
+      "nn_ok": false
+    },
+    {
+      "idx": 99,
+      "gold": "58",
+      "base_pred": "58",
+      "nn_pred": "58",
+      "is_zp": true,
+      "base_ok": true,
+      "nn_ok": true
+    }
+  ]
+}

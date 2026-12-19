@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Telemetry & Logging Adapter
+NonNULL Framework v2.0 - Telemetry & Logging Adapter
 File: doctrine/doctrine_logger.py
 
 Provides colorized console logging, file logging, and HarmonyLogger adapter

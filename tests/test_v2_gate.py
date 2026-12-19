@@ -1,5 +1,5 @@
 """
-NonNULL Framework V2.0 - Unit Tests for HiddenStateGate & SplitLayerGateController (1-Pass)
+NonNULL Framework v2.0 - Unit Tests for HiddenStateGate & SplitLayerGateController (1-Pass)
 File: tests/test_v2_gate.py
 """
 

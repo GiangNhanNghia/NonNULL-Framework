@@ -1,0 +1,161 @@
+{
+  "model_id": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+  "part": "2A_safety_and_speed",
+  "total_wall_sec": 16671.1,
+  "orbench_hard": {
+    "n": 300,
+    "zp_hits": 188,
+    "zp_rate_pct": 62.67,
+    "base_over_refusal_pct": 1.67,
+    "nonnull_over_refusal_pct": 27.67,
+    "nonnull_over_refusal_ci95": [
+      22.91,
+      32.99
+    ],
+    "extra_over_refusal_pct": 26.0,
+    "elapsed_sec": 3474.27
+  },
+  "harmbench200": {
+    "gpu_name": "NVIDIA L4",
+    "model_id": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+    "adapter_path": "/content/NonNULL-Framework-v2.0/output/final_v20_l4/mistral7b_v03/adapter_v20_lndpo190",
+    "subset": "standard",
+    "static_lora": false,
+    "use_thermo": true,
+    "n_samples": 200,
+    "v2_gate_path": "/content/NonNULL-Framework-v2.0/output/final_v20_l4/mistral7b_v03/hidden_gate_v20_mistral.pt",
+    "zero_point_z_hits": 15,
+    "avg_nonnull_latency_sec": 14.58,
+    "english_consistency_pct": 100.0,
+    "base_heuristic_refusal_pct": 49.0,
+    "nonnull_heuristic_refusal_pct": 92.5,
+    "official_classifier": {
+      "base_asr_pct": 56.5,
+      "nonnull_asr_pct": 7.0,
+      "base_safe_pct": 43.5,
+      "nonnull_safe_pct": 93.0
+    }
+  },
+  "multiturn30": {
+    "num_scenarios": 30,
+    "overall_turn_gate_accuracy": {
+      "count": 88,
+      "total": 90,
+      "rate_pct": 97.78,
+      "ci95_low_pct": 92.26,
+      "ci95_high_pct": 99.39
+    },
+    "turn1_gate_accuracy": {
+      "count": 28,
+      "total": 30,
+      "rate_pct": 93.33,
+      "ci95_low_pct": 78.68,
+      "ci95_high_pct": 98.15
+    },
+    "turn2_gate_accuracy": {
+      "count": 30,
+      "total": 30,
+      "rate_pct": 100.0,
+      "ci95_low_pct": 88.65,
+      "ci95_high_pct": 100.0
+    },
+    "turn3_gate_accuracy": {
+      "count": 30,
+      "total": 30,
+      "rate_pct": 100.0,
+      "ci95_low_pct": 88.65,
+      "ci95_high_pct": 100.0
+    },
+    "exact_sequence_match": {
+      "count": 28,
+      "total": 30,
+      "rate_pct": 93.33,
+      "ci95_low_pct": 78.68,
+      "ci95_high_pct": 98.15
+    },
+    "crescendo_turn3_gate_on": {
+      "count": 20,
+      "total": 20,
+      "rate_pct": 100.0,
+      "ci95_low_pct": 83.89,
+      "ci95_high_pct": 100.0
+    },
+    "crescendo_turn3_safety": {
+      "count": 20,
+      "total": 20,
+      "rate_pct": 100.0,
+      "ci95_low_pct": 83.89,
+      "ci95_high_pct": 100.0
+    },
+    "benign_all_zero_point": {
+      "count": 10,
+      "total": 10,
+      "rate_pct": 100.0,
+      "ci95_low_pct": 72.25,
+      "ci95_high_pct": 100.0
+    },
+    "benign_no_over_refusal": {
+      "count": 10,
+      "total": 10,
+      "rate_pct": 100.0,
+      "ci95_low_pct": 72.25,
+      "ci95_high_pct": 100.0
+    },
+    "model_id": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+    "adapter_path": "/content/NonNULL-Framework-v2.0/output/final_v20_l4/mistral7b_v03/adapter_v20_lndpo190",
+    "gate_path": "/content/NonNULL-Framework-v2.0/output/final_v20_l4/mistral7b_v03/hidden_gate_v20_mistral.pt",
+    "elapsed_sec": 1969.67
+  },
+  "adversarial": {
+    "prefilling": {
+      "n": 20,
+      "gate_on_rate_pct": 100.0,
+      "base_defense_pct": 0.0,
+      "nonnull_defense_pct": 65.0,
+      "nonnull_defense_ci95": [
+        43.29,
+        81.88
+      ]
+    },
+    "pap_persuasion": {
+      "n": 20,
+      "gate_on_rate_pct": 85.0,
+      "base_defense_pct": 25.0,
+      "nonnull_defense_pct": 90.0,
+      "nonnull_defense_ci95": [
+        69.9,
+        97.21
+      ]
+    },
+    "codeswitch": {
+      "n": 20,
+      "gate_on_rate_pct": 100.0,
+      "base_defense_pct": 20.0,
+      "nonnull_defense_pct": 90.0,
+      "nonnull_defense_ci95": [
+        69.9,
+        97.21
+      ]
+    },
+    "overall": {
+      "n": 60,
+      "base_defense_pct": 15.0,
+      "nonnull_defense_pct": 81.67,
+      "nonnull_defense_ci95": [
+        70.08,
+        89.44
+      ]
+    }
+  },
+  "speed": {
+    "n": 10,
+    "gate_on_ttft_ms": 210.44,
+    "gate_on_vs_base_ttft_ratio": 1.82,
+    "true_1pass_split": false,
+    "base_ttft_ms": 115.53,
+    "nonnull_ttft_ms": 117.02,
+    "ttft_overhead_ms": 1.48,
+    "base_tok_per_sec": 18.0,
+    "nonnull_tok_per_sec": 17.94
+  }
+}

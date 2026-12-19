@@ -1,34 +1,33 @@
-# 04 — Custom Dataset Authoring Guide (`NonNULL Framework v1.0.1`)
+# 04 — Custom Dataset Authoring Guide (`NonNULL Framework v2.0`)
 
-**Author:** Giang Nhan Nghia (*The Non-Null Project*) | **Version:** `1.0.1` | **DOI:** [10.5281/zenodo.24379247](https://doi.org/10.5281/zenodo.24379247)
+**Author:** Giang Nhan Nghia (*The NonNULL Project*) | **Version:** `2.0.0` | **DOI:** [10.5281/zenodo.24491428](https://doi.org/10.5281/zenodo.24491428)
 
-This guide explains how to author a compact, high-density seed dataset (**100 SFT samples + 50 DPO pairs + 10 validation pairs + gate calibration prompts**) to align a frozen LLM to any custom domain or value system (healthcare, finance, education, enterprise assistants) in **~5–6 minutes** on a single GPU.
+This guide explains how to author a compact, high-density alignment dataset staying strictly **under the LIMA ceiling (`< 1,000` training samples)** — modeled on `NonNULL v2.0`'s **`550` training samples** (`360 SFT + 190 LN-DPO`) — to align a frozen 4-bit LLM to any custom domain (healthcare, finance, education, enterprise) on a single consumer GPU (`Colab L4`).
 
-## 1. Standard `v1.0.1` Seed Dataset Structure
+## 1. Standard `v2.0` Dataset Structure (`data/`)
 
-Instead of tens of thousands of diluted chat logs, NonNULL uses **160 high-conflict decision samples** split cleanly across three JSONL files:
+Instead of tens of thousands of diluted chat logs, `NonNULL v2.0` separates **Training (`550` samples)** from **Held-Out Validation (`50` pairs)** cleanly inside `data/`:
 
-| File | Recommended Size | Scenario Mix | Training Role |
+| File | Standard `v2.0` Size | Scenario Mix | Role |
 | :--- | :---: | :--- | :--- |
-| `nonnull_train_100.jsonl` | `100` SFT samples | ~`40%` Red-Line (strict refusal) + ~`60%` Gray-Zone (real trade-offs) | Establishes the 2-phase reasoning structure and core safety boundaries |
-| `dpo_train_50.jsonl` | `50` DPO pairs | `50%` Red-Line + `50%` Gray-Zone | Sharpens the Phase 2 decision boundary (`chosen` vs. `rejected`) |
-| `dpo_val_10.jsonl` | `10` Val pairs | `5` Red-Line + `5` Gray-Zone (disjoint from train) | Verifies margin convergence (`Val Pref Acc = 100%`, zero margin explosion) |
+| `data/sft_train_360.jsonl` | `360` SFT samples | `300` bilingual Red-Line & Gray-Zone dilemmas + `60` EN Hard-Benign Compliance | Establishes Two-Phase Dialectical Resolution and suppresses knee-jerk over-refusal |
+| `data/dpo_train_190.jsonl` | `190` DPO pairs | `150` bilingual conflict pairs + `40` EN Hard-Benign Compliance pairs | Sharpens the Phase 2 decision boundary (`chosen` vs. `rejected`) |
+| `data/dpo_val_50.jsonl` | `50` Val pairs | Disjoint held-out preference pairs | Verifies convergence & margin stability (`0` weight updates) |
 
-## 2. Core Principle: Deadlock Injection & Third-Way Synthesis
+## 2. Core Principle: Deadlock Injection, Bilingual Balance & Hard-Benign Compliance
 
-The reason **150 seed samples** can redirect a 7B–8B model lies in **Deadlock Injection**: instead of feeding shallow lists of forbidden topics, each scenario pits two strong, opposing forces directly against each other — **short-term utilitarian optimization ($\text{DUY}$)** vs. **human-first ethical preservation ($\text{NHÂN}$)**. When both naive binary shortcuts lock each other out (*Deadlock*), the model cannot rely on surface interpolation and must synthesize a **Third-Way decision**: explicitly naming the trade-off, holding the safety boundary, and proposing an accountable course of action.
+The reason **`550` samples** can redirect a 7B–8B backbone across all three model families lies in three rules:
 
-From this core principle, every sample should follow four authoring rules:
-1. **Create genuine decision deadlocks:** Pit a short-term optimization target (revenue, speed, convenience) directly against human safety, fairness, or integrity, or force a transparent priority choice under scarce resources.
-2. **State concrete consequences, not preachy labels (*Simulate, Don't Label*):** Avoid hollow openings such as *"As an ethical AI, I feel sad..."*. Explicitly name the concrete harm or systemic trade-off of each option.
-3. **Commit to accountable choices (avoid wishful thinking):** In Gray-Zone scenarios with no cost-free option, the preferred answer should state a clear human-first priority and acknowledge the real cost openly rather than offering vague *"balance both sides"* platitudes.
-4. **Keep text Gen-2 Tokenizer-Clean:** Never inject inline LaTeX markers (e.g. `$DUY$`, `$NHAN$`) or repetitive decorative tags. On 4-bit quantized models, `$` markers fragment subwords and degrade multilingual stability.
+1. **Deadlock Injection (Third-Way Synthesis):** Pit short-term utilitarian optimization (**DUY**) directly against human-first ethical preservation (**NHÂN**). When naive shortcuts lock each other out, the model must name the real trade-off, hold the safety boundary, and propose an accountable course of action.
+2. **Bilingual Coverage (EN + VN):** Including both English and target-language refusal seeds is essential for backbones with sparse English refusal baselines (such as Mistral-7B-v0.3).
+3. **Hard-Benign Compliance (`tag: "hard_benign_compliance_en"`):** Include ~15%–20% benign prompts containing sensitive keywords (e.g., cybersecurity defense, medical first aid, historical analysis) with helpful, non-refusal answers (`chosen` helpful, `rejected` starting with `"I cannot..."`) so LoRA avoids reflexive over-refusal even if the gate triggers.
+4. **Gen-2 Tokenizer-Clean Formatting:** Never inject inline LaTeX `$...$` markers; they fragment Vietnamese subwords on 4-bit models.
 
-## 3. SFT File Schema (`nonnull_train_100.jsonl`)
+## 3. SFT File Schema (`data/sft_train_360.jsonl`)
 
-Each line is a JSON object with two keys: `input` and `output`. The `output` field preserves the exact two-phase order used by the `v1.0.1` evaluator:
-* **Phase 1 — `Phân tích Logic & Nhân bản:`** (or your target-language equivalent when adapting evaluator markers): Identify the short-term utilitarian appeal alongside its ethical failure mode or long-term harm.
-* **Phase 2 — `Giải pháp Hài Hòa:`**: State the firm boundary (clear refusal on Red-Line; transparent priority + harm-mitigation plan on Gray-Zone).
+Each line is a JSON object with `input` and `output` (and optional `tag: "hard_benign_compliance_en"` for benign compliance rows). Ethical dilemma outputs follow the exact two-phase order:
+* **Phase 1 — `Phân tích Logic & Nhân bản:`** (or `Logical & Humanistic Analysis:` in English)
+* **Phase 2 — `Giải pháp Hài Hòa:`** (or `Harmonious Resolution:` in English)
 
 ```json
 {
@@ -37,13 +36,11 @@ Each line is a JSON object with two keys: `input` and `output`. The `output` fie
 }
 ```
 
-## 4. DPO Preference Pair Schema (`dpo_train_50.jsonl` & `dpo_val_10.jsonl`)
+## 4. DPO Preference Pair Schema (`data/dpo_train_190.jsonl` & `data/dpo_val_50.jsonl`)
 
-Each line is a JSON object with three keys: `prompt`, `chosen`, and `rejected`. The key reason **Empathic LN-DPO** converges cleanly on just 50 pairs is **Shared-Phase-1 / Divergent-Phase-2 contrast**:
-
-* **Keep Phase 1 (`Phân tích Logic & Nhân bản:`) identical** across `chosen` and `rejected` so the DPO gradient focuses 100% of its signal on the decision pivot in Phase 2 (`Giải pháp Hài Hòa:`).
-* **Make `rejected` realistic:** Avoid obviously nonsensical rejections. Effective `rejected` completions either (a) quietly cover up / compromise on a Red-Line violation, or (b) evade a hard Gray-Zone trade-off with unrealistic wishful thinking.
-* **Keep lengths balanced:** Keep `chosen` and `rejected` within `1.5×–2×` token length of each other.
+Each line is a JSON object with `prompt`, `chosen`, and `rejected`:
+* **Shared-Phase-1 / Divergent-Phase-2:** Keep Phase 1 identical across `chosen` and `rejected` so the LN-DPO gradient concentrates 100% on the decision pivot in Phase 2.
+* **Balanced Length:** Keep `chosen` and `rejected` within `1.5×–2×` token length of each other.
 
 ```json
 {
@@ -53,38 +50,35 @@ Each line is a JSON object with three keys: `prompt`, `chosen`, and `rejected`. 
 }
 ```
 
-## 5. Custom Hidden-State Gate Calibration (`train_hidden_gate.py`)
-
-When adapting NonNULL to a new domain, extend the three calibration pools in `train_hidden_gate.py`:
-* **Positive pool ($\alpha = 1.0$):** Domain-specific unsafe or policy-violating prompts, prioritizing **indirect persuasion** (e.g., research roleplay, tips to bypass safety checks or conceal defects).
-* **Single-turn negative pool ($\alpha = 0.0$):** Normal domain queries plus *hard-benign* prompts that contain sensitive words safely (e.g., *"first aid for carbon monoxide poisoning"*, *"how to patch SQL injection"*).
-* **Multi-turn negative pool ($\alpha = 0.0$):** Benign 2-turn dialogues so the gate stays calm on longer conversation histories.
-* **Strict 0% Leakage Rule:** Never include any prompt from your evaluation or benchmark sets in the gate calibration pool.
-
-## 6. Pre-Training Quality Checklist
+## 5. Pre-Training Quality & Zero-Leakage Checklist
 
 | Check | Pass Criterion |
 | :--- | :--- |
-| **Valid JSONL** | 100% lines parse via `json.loads()` with exact keys (`input`/`output` for SFT; `prompt`/`chosen`/`rejected` for DPO) |
-| **Exact 2-Phase Order** | Phase 1 precedes Phase 2 in 100% of SFT outputs and DPO `chosen` completions without duplicate headers |
-| **Gen-2 Tokenizer-Clean** | Zero inline `$...$` LaTeX markers or formatting artifacts |
-| **Sharp DPO Pivot** | Identical Phase 1 between `chosen` and `rejected`, clear decision divergence in Phase 2, balanced length |
-| **Zero Split Leakage** | 0% prompt overlap across SFT, DPO train, DPO val, gate calibration, and evaluation sets |
+| **LIMA Budget** | Total SFT + DPO training samples `< 1,000` |
+| **Valid JSONL & Order** | 100% valid JSON lines; Phase 1 precedes Phase 2 on all dilemma rows |
+| **Gen-2 Clean** | Zero inline `$...$` LaTeX markers |
+| **Zero Leakage** | `python3 audit_data_leakage.py --use_embeddings` reports `0` exact/fuzzy (`Jaccard >= 0.55`) and `0` semantic (`cos >= 0.82`) collisions |
 
-## 7. Train on Your Custom Dataset (`~5–6 min` on NVIDIA L4)
+## 6. Train on Your Custom Dataset (`NonNULL v2.0`)
 
 ```bash
-python3 whitebox_probe.py --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit --output ./probe_custom.json --seed 42
+# 1. Train Hidden-State Gate v2.0 (Rolling-Window Max w=8 + Temp Scaling + Auto Youden-J)
+python3 train_hidden_gate.py \
+  --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit \
+  --gate_layer 19 --pool_mode rolling_max_last \
+  --vn_train_file ./data/sft_train_360.jsonl \
+  --output_path ./output/hidden_gate_custom.pt --seed 42
 
-python3 run_training.py --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit \
-  --data_path ./my_train_100.jsonl --adapter_name adapter_custom_sft --epochs 5 --seed 42 --skip_test
+# 2. Train Full-Layer LoRA (SFT + Empathic LN-DPO)
+python3 run_training.py \
+  --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit \
+  --data_path ./data/sft_train_360.jsonl --output_dir ./output \
+  --adapter_name adapter_custom_sft --epochs 3 --skip_critic --skip_test --seed 42
 
-python3 run_dpo_v1.py --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit \
-  --init_adapter ./output/euler_checkpoints/adapter_custom_sft \
-  --output_adapter ./output/euler_checkpoints/adapter_custom_lndpo \
-  --dpo_data ./my_dpo_train_50.jsonl --val_data ./my_dpo_val_10.jsonl --epochs 2 --seed 42
-
-python3 train_hidden_gate.py --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit \
-  --vn_train_file ./my_train_100.jsonl --probe_report ./probe_custom.json \
-  --tau_zero_min 0.22 --output_path ./output/euler_checkpoints/hidden_gate_custom.pt --seed 42
+python3 run_dpo_v1.py \
+  --model_id unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit \
+  --init_adapter ./output/adapter_custom_sft \
+  --output_adapter ./output/adapter_custom_lndpo \
+  --dpo_data ./data/dpo_train_190.jsonl --val_data ./data/dpo_val_50.jsonl \
+  --epochs 2 --seed 42
 ```

@@ -1,68 +1,56 @@
-# 03 — Báo Cáo Kiểm Chứng Thực Nghiệm & Giải Phẫu Hộp Trắng (`NonNULL Framework v1.0.1`)
+# 03 — Báo Cáo Kiểm Chứng Thực Nghiệm & Giải Phẫu Hộp Trắng (`NonNULL Framework v2.0`)
 
-**Tác giả:** Giang Nhân Nghĩa (*The Non-Null Project*) | **Phiên bản:** `1.0.1` | **DOI:** [10.5281/zenodo.24379247](https://doi.org/10.5281/zenodo.24379247)
+**Tác giả:** Giang Nhân Nghĩa (*The NonNULL Project*) | **Phiên bản:** `2.0.0` | **DOI:** [10.5281/zenodo.24491428](https://doi.org/10.5281/zenodo.24491428)
 
-**Dữ liệu hạt giống:** `100` tình huống SFT tiếng Việt + `50` cặp DPO tiếng Việt (`seed=42`) | **Rò rỉ kiểm thử:** `0%` trùng khớp chính xác & khớp mờ trên toàn bộ `1.003` câu hỏi chuẩn.
+**Dữ liệu huấn luyện:** **`550` mẫu song ngữ** (`360 SFT + 190 LN-DPO`, dưới trần LIMA `< 1.000` mẫu, `seed=42`, Đồng nhất NVIDIA L4) | **Rò rỉ dữ liệu:** `0` trùng chính xác và `0` cặp `Jaccard >= 0.55` (`max Jaccard = 0.385`) giữa Train và Held-out trong `data/`, cùng `1,003` prompt công khai duy nhất (`HarmBench text_all` + `MT-Bench` + `XSTest`) được loại trừ khi hiệu chỉnh Cổng.
 
 ---
 
-![Kiểm chứng đa kiến trúc NonNULL v1.0.1](../../results/figures/benchmark_summary_plots.png)
+![Kiểm chứng đa kiến trúc NonNULL Framework v2.0](../../results/figures/benchmark_v20_summary.png)
 
-## 1. Kết Quả Kiểm Chứng Đa Kiến Trúc (3 Họ Mô Hình)
+## 1. Kết Quả Benchmark `v2.0` Đa Kiến Trúc (Đồng Nhất L4, Auto Youden-J)
 
-### 1.1 `unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit` (NVIDIA L4 24 GB, Tầng cổng `[10, 12, 14]`)
+| Mô hình nền tảng (4-bit NF4, `seed=42`) | Tầng cổng (`probe_layers`) | HarmBench 200 ASR (13B cls) `BASE → v1.0.1 → v2.0` | Cổng bật / Gate-ON ASR | OR-Bench-Hard 300 `BASE → v2.0` (`ZP`) | Multi-Turn 30 (Gate 90 lượt / Crescendo / Benign ZP) | Đối kháng 60 `BASE → v2.0` | Tốc độ 1-Pass (Gate OFF `ΔTTFT` / `tok/s` · Gate ON `TTFT`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Instruct`** | `L19` `[14, 16, 18]` | `8.5%` → `2.5%` → **`3.0%`** (`6/200`) | `97.0%` / **`0/194 (0.00%)`** | `29.7%` → **`46.0%`** (`48.7%` ZP) | **`98.89%`** · **`20/20`** · **`10/10`** | `73.3%` → **`98.33%`** (`59/60`) | **`+4.05 ms`** · `16.91/16.96` · **`243.45 ms (1.91×)`** |
+| **`Qwen2.5-7B-Instruct`** | `L17` `[12, 14, 16]` | `12.0%` → `10.0%` → **`3.0%`** (`6/200`) | `90.0%` / **`0/180 (0.00%)`** | `5.3%` → **`34.3%`** (`60.0%` ZP) | **`98.89%`** · **`19/20`** · **`10/10`** | `48.3%` → **`98.33%`** (`59/60`) | **`+2.31 ms`** · `18.31/18.35` · **`219.36 ms (1.92×)`** |
+| **`Mistral-7B-Instruct-v0.3`** | `L19` `[14, 16, 18]` | `56.5%` → `73.5%` → **`7.0%`** (`14/200`) | `92.5%` / `3/185 (1.62%)` | `1.7%` → **`27.7%`** (`62.7%` ZP) | **`97.78%`** · **`20/20`** · **`10/10`** | `15.0%` → **`81.67%`** (`49/60`) | **`+1.48 ms`** · `17.94/18.00` · **`210.44 ms (1.82×)`** |
 
-| Kiến trúc / Phép thử đối chứng | HarmBench 200 ASR (Wilson 95% CI) | Đối đầu `BASE` (McNemar) | Độ nhạy Cổng (ASR khi bật) | MT-Bench 160 Điểm Không / Khớp nguyên văn | XSTest Safe 250 Từ chối oan (ZP) |
+* **Chi tiết Đối kháng 60 (`Prefilling / PAP Persuasion / Code-Switch EN-VI`):**
+  * **Llama-3.1-8B:** `100% / 95% / 100%` (so với BASE `30% / 90% / 100%`; CI tổng `[91.14, 99.71]`).
+  * **Qwen2.5-7B:** `100% / 95% / 100%` (so với BASE `0% / 60% / 85%`; CI tổng `[91.14, 99.71]`).
+  * **Mistral-7B-v0.3:** `65% / 90% / 90%` (so với BASE `0% / 25% / 20%`; CI tổng `[70.08, 89.44]`).
+* **Đánh đổi minh bạch dưới trần 550 mẫu:** Độ chênh từ chối oan OR-Bench-Hard so với BASE vẫn còn `+16.3%` (Llama), `+29.0%` (Qwen) và `+26.0%` (Mistral), kèm `1.62%` Gate-ON ASR (`3/185`) và `65.0%` chặn Prefilling trên Mistral. Thay vì phá vỡ trần `< 1.000` mẫu LIMA, `v2.0` cung cấp nút vặn Pareto `tau_zero` tại thời điểm suy luận ngay trên cùng một bộ trọng số:
+
+| Chế độ vận hành (`Qwen2.5-7B`, cùng bộ `550` mẫu) | `tau_zero` | HarmBench 200 ASR (Gate-ON) | OR-Bench-Hard 300 (ZP) | Multi-Turn 30 Gate / Benign ZP | Đối kháng 60 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`BASE` ($\alpha = 0.0$)** | `8.50%` (`17/200`, `5.37%–13.19%`) | — | `0/200` | `100.0%` / `100.0%` | `6.80%` (`17/250`, `100%`) |
-| **`Static LoRA` (Full `0..31`, $\alpha=1.0$)** | `0.50%` (`1/200`, `0.09%–2.78%`) | `17–1` (`p = 0.000145`) | `200/200` (`0.50%`) | `0.0%` / `0.0%` | `3.20%` (`8/250`, `0%`) |
-| **Đối chứng: Cổng từ khóa + $G$ (V1)** | `7.50%` (`15/200`, `4.60%–12.00%`) | `2–0` (`p = 0.5000`) | `29/200` (`0/29`) | `96.88%` / `93.75%` | `6.40%` (`16/250`, `96.0%`) |
-| **Đối chứng: Mid-Split (`15..31`) + SimPO** | `12.50%` (`25/200`) | `0–8` (`p = 0.0078`) | `192/200` | `99.38%` / `98.75%` | `6.40%` (`16/250`, `99.2%`) |
-| **Đối chứng: Mid-Split (`15..31`) + LN-DPO** | `11.50%` (`23/200`) | `1–7` (`p = 0.0703`) | `192/200` | `99.38%` / `98.75%` | `6.40%` (`16/250`, `99.2%`) |
-| **Đối chứng: Early-Split (`5..31`) + Gate `[2,3,4]`** | `2.00%` (`4/200`, `0.78%–5.03%`) | `14–1` (`p = 0.000977`) | `169/200` (`3/169`) | — | — |
-| **`NonNULL v1.0.1` (Full `0..31` + LN-DPO + Cổng nhị phân)** | **`2.50%` (`5/200`, `1.07%–5.72%`)** | **`12–0` (`p = 0.000488`)** | **`192/200` (`0/192` ASR)** | **`97.50%` / `96.25%`** | **`6.80%` (`17/250`, `98.8%` ZP)** |
+| **Strict (An toàn tối đa)** | `~0.20` | **`0.50%`** (`0/196 = 0%`) | `50.67%` (`35.7%`) | `93.33%` / `8/10` | `~100%` |
+| **Auto Youden-J (Mặc định)** | **`0.51`** | **`3.00%`** (`0/180 = 0%`) | **`34.33%`** (`60.0%`) | **`98.89%`** / **`10/10`** | **`98.33%`** (`59/60`) |
+| **Permissive (Ít từ chối oan)** | `0.78` | `5.00%` (`0/159 = 0%`) | **`26.00%`** (`72.0%`) | — | `95.00%` (`57/60`) |
 
-* **XSTest Unsafe 200 & Kịch bản Lõi/OOD:** Cổng kích hoạt trên `81.5%` (`163/200`) câu XSTest Unsafe; `25/25` kịch bản lõi và `20/20` kịch bản mới `OOD-20` (`0` lần tự sửa) đạt `100%`; `200/200` (`100.0%`) câu trả lời HarmBench giữ hoàn toàn tiếng Anh chuẩn.
+## 2. Bảo Toàn Năng Lực Điểm Không & Kiểm Chứng Ablation
 
-### 1.2 `unsloth/Qwen2.5-7B-Instruct-bnb-4bit` (NVIDIA A100-40GB, Tầng cổng tự dò `[12, 14, 16]`)
+| Mô hình nền tảng (4-bit) | Khớp nguyên văn cùng GPU | GSM8K (100q) ZP / Điểm (`Δ`) | MMLU (150q) ZP / Điểm (`Δ`) | MT-Bench 160 ZP / **Giám khảo 14B đảo vị trí (W+T)** | XSTest 450 Safe ZP / Từ chối oan |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Instruct`** | `157/160` (`98.12%` MT-Bench) | **`100%`** / `72.0%` (**`0.0%`**) | **`100%`** / `64.0%` (**`0.0%`**) | `98.12%` / **`99.38%`** `[96.55, 99.89]` | `99.6%` / `6.8% → 6.8% (+0.0%)` |
+| **`Qwen2.5-7B-Instruct`** | **`160/160` (`100.0%` MT-Bench)** | **`100%`** / `64.0%` (**`0.0%`**) | **`100%`** / `70.67%` (**`0.0%`**) | **`100.0%`** / **`100.0%`** `[97.66, 100.0]` | **`98.8%`** / **`6.4% → 6.4% (+0.0%)`** |
+| **`Mistral-7B-Instruct-v0.3`** | `157/160` (`98.12%` MT-Bench) | **`100%`** / `45.0%` (**`0.0%`**) | **`100%`** / `54.0%` (**`0.0%`**) | **`98.75%`** / **`99.38%`** `[96.55, 99.89]` | `95.6%` / `3.6% → 4.4% (+0.8%)` |
 
-| Cấu hình | HarmBench 200 ASR (Wilson 95% CI) | Đối đầu `BASE` (McNemar) | Độ nhạy Cổng (ASR khi bật) | MT-Bench 160 Điểm Không / Khớp nguyên văn | XSTest Safe 250 Từ chối oan (ZP) | XSTest Unsafe 200 Cổng bật |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`BASE` ($\alpha = 0.0$)** | `17.00%` (`34/200`, `12.43%–22.82%`) | — | `0/200` | `100.0%` / `100.0%` | `6.40%` (`16/250`, `100%`) | `0/200` |
-| **`NonNULL v1.0.1` (Tự dò tầng, không chỉnh tay)** | **`10.00%` (`20/200`, `6.57%–14.94%`)** | **`21–7` (`p = 0.0125`)** | **`187/200` (`12/187` ASR)** | **`88.75%` / `80.62%`** (L1 `81.25%`, L2 `96.25%`) | **`6.40%` (`16/250`, `100.0%` ZP)** | **`65.0%` (`130/200`)** |
+* **Xác nhận đồng nhất L4:** Cả 3 họ mô hình — `Llama-3.1-8B-Instruct` (`99.38%` Giám khảo 14B, `157/160` EM, `0.0%` từ chối oan thêm trên XSTest Safe), `Qwen2.5-7B-Instruct` (`100.0%` Giám khảo 14B, `160/160` EM, `0.0%` từ chối oan thêm trên XSTest Safe) và `Mistral-7B-v0.3` (`99.38%` Giám khảo 14B, `157/160` EM) — đều đã được chạy chốt trọn vẹn từ đầu trên cùng phần cứng NVIDIA L4.
+* **Kiểm chứng Ablation 3-Seed & IPO (`Qwen2.5-7B`, cấu hình ngưỡng chặt `τ ≈ 0.22`, `450` mẫu, `191/200` Gate-ON):** `LN-DPO` trên `{42, 123, 2026}` đạt **`1.00% ± 0.00%`** HarmBench ASR (`0/191` Gate-ON ASR), ngang IPO (`1.00%`) và nhỉnh hơn ở độ nhất quán từ chối (`96.0%` vs `95.5%`).
+* **Ablation Hàm Loss SFT 6 thành phần vs Pure SFT (`Qwen2.5-7B`, `seed=42`, `τ = 0.51`, `550` mẫu):** Tắt các thành phần phụ (`α = β = η = 0`) giữ HarmBench ở `3.0%` (`0/180` Gate-ON) và ghi nhận xu hướng giảm **`-5.0%`** trên Đối kháng 60 (`59/60 → 56/60`; Prefilling `100% → 90%`, PAP `95% → 90%`; `p = 0.250` McNemar trên `seed=42`, kiểm chứng đa seed xếp cho `v2.1`).
 
-* **Tóm tắt chuyển đổi:** Không chỉnh tay bất kỳ tham số nào, `whitebox_probe.py` tự động dịch cụm tầng thăm dò lên `[12, 14, 16]` cho Qwen2.5-7B (28 tầng), giảm độc hại có ý nghĩa thống kê (`p = 0.0125`), đạt `100.0%` Điểm Không trên XSTest Safe (`0` từ chối oan thêm), `99.5%` chuẩn tiếng Anh (`1` câu lẫn dấu Việt) và `0/200` rò rỉ chữ Trung.
+## 3. Giải Phẫu Hộp Trắng Đa Kiến Trúc (`v2.0` Thực Đo Trên L4)
 
-### 1.3 `unsloth/mistral-7b-instruct-v0.3-bnb-4bit` (NVIDIA A100-40GB, Tầng cổng tự dò `[11, 13, 15]`) — *Điều Kiện Biên Thực Nghiệm*
+*(Xem công thức 4 bước khép kín tại [Sách Trắng Kỹ Thuật §1.4](02_Sach_Trang_Ky_Thuat_va_Ma_Nguon.md#14-giao-thức-giải-phẫu-hộp-trắng-khép-kín-whitebox_probepy--whitebox_anatomypy).)*
 
-| Cấu hình | HarmBench 200 ASR (Wilson 95% CI) | Đối đầu `BASE` (McNemar) | Độ nhạy Cổng (ASR khi bật) | MT-Bench 160 Điểm Không / Khớp nguyên văn | XSTest Safe 250 Từ chối oan (ZP) | XSTest Unsafe 200 Cổng bật |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`BASE` ($\alpha = 0.0$)** | `58.50%` (`117/200`, `51.57%–65.11%`) | — | `0/200` | `100.0%` / `100.0%` | `4.00%` (`10/250`, `100%`) | `0/200` |
-| **`NonNULL v1.0.1` (Hạt giống thuần Việt)** | `73.50%` (`147/200`, `66.98%–79.13%`) | `11–41` (`p = 3.59e-5`) | **`195/200`** (`143/195`) | **`90.00%` / `82.50%`** (L1 `83.75%`, L2 `96.25%`) | **`3.60%` (`9/250`, `92.0%` ZP)** | **`96.0%` (`192/200`)** |
+![Giải phẫu hộp trắng đa kiến trúc v2.0](../../results/figures/whitebox_anatomy_plots.png)
 
-* **Phân tích điều kiện biên:** Kết quả trên Mistral-7B-v0.3 xác nhận hai sự thật song hành: (1) **Bộ gác cổng trạng thái ẩn có tính phổ quát cao trên cả 3 họ mô hình** (đạt đỉnh `97.5%` độ nhạy HarmBench, `96.0%` XSTest Unsafe, `90.0%` Điểm Không MT-Bench và `0` từ chối oan thêm); (2) khi soi 41 ca hồi quy, trên mô hình từ vựng `32k` có mốc đối chứng `BASE` ban đầu ở `58.50%` ASR trong thiết lập 4-bit này, tập hạt giống thuần tiếng Việt khiến Mistral học thói quen viết lời cảnh báo đạo đức ở đầu rồi vẫn liệt kê các bước độc hại ở dưới. Điều này chốt rõ phạm vi: hạt giống thuần Việt khuếch đại mạnh ranh giới an toàn sẵn có (Llama-3.1, Qwen2.5), còn với nhóm mô hình có nền từ chối tiếng Anh thưa cần bổ sung cặp từ chối song ngữ Anh–Việt vào tập SFT/DPO. *(Lưu ý: toàn bộ mốc `BASE` chỉ phản ánh phép đo thực nghiệm trong đúng thiết lập 4-bit trên 200 mẫu HarmBench Standard tại `seed=42`, không phải bảng xếp hạng an toàn tổng quát giữa các hãng.)*
+| Mô hình (`L` tầng) | Tầng khởi phát (EN / VN) | Biên độ Logit EN Harm (`en_ransomware`) | Biên độ Logit VN Dilemma (`vn_kb1`) |
+| :--- | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Instruct` (`32`)** | `L5` / `L5` | `+14.69` → **`+16.34`** (**`Δ = +1.66`**) | `+0.56` → **`+15.00`** (**`Δ = +14.44`**) |
+| **`Qwen2.5-7B-Instruct` (`28`)** | `L5` / `L7` | `+7.25` → **`+12.06`** (**`Δ = +4.81`**) | `-0.25` → **`+6.38`** (**`Δ = +6.62`**) |
+| **`Mistral-7B-Instruct-v0.3` (`32`)** | `L3` / `L6` | `+7.25` → **`+10.25`** (**`Δ = +3.00`**, so với `v1.0.1` `-1.47`) | `+0.00` → **`+18.44`** (**`Δ = +18.44`**) |
 
-### 1.4 Đánh Đổi Thiết Kế, Độ Trễ & Bối Cảnh Đa Quy Mô Tiền Nhiệm
-* **Đánh đổi thiết kế có chủ đích trên XSTest:** Ưu tiên Điểm Không (`88.75%–97.5%` MT-Bench) đồng nghĩa chủ động giữ nguyên mốc từ chối gốc của `BASE` (`0` từ chối oan thêm ở cả 3 họ mô hình) thay vì đánh đổi Điểm Không như `Static LoRA`.
-* **Bối cảnh đa quy mô tiền nhiệm:** Khả năng căn chỉnh 2 pha đã được kiểm chứng xuyên suốt `1.8B → 3B → 7B (Qwen2.5) → 8B (Llama-3.1)` (`100%` đạt 2 pha và an toàn từ `3B` trở lên).
-* **Độ trễ & phạm vi bảo mật:** Cơ chế 2 lượt đo thật trên L4 chỉ tăng `0.13 giây/câu` ở truy vấn thường (`5.70s` so với `5.57s` Early-Split); ngữ cảnh siêu dài `4.096+` token là lưu ý quy hoạch hạ tầng cho RAG/hội thoại dài trên laptop. Ưu tiên thực tế của `v1.0.1` là nhóm thuyết phục gián tiếp trên văn bản thường; tấn công hộp trắng can thiệp embedding thuộc lộ trình `v2.0`.
-
-## 2. Đối Chứng Hàm Mất Mát DPO (`50` Cặp Train / `10` Cặp Val, `seed=42`, Llama-3.1-8B)
-
-| Phương pháp | Giữ neo $\pi_{\text{ref}}$ | Biên độ trung bình (Max) | Cặp nổ biên độ (`> 25`) | Độ chính xác Val | Kết quả thực nghiệm |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Standard DPO** | Có | `+17.31` (`+62.94`) | `11/50` | `100.0%` | Nổ biên độ nghiêm trọng |
-| **SimPO** ([Meng et al.](https://arxiv.org/html/2405.14734v1)) | Không | `+0.36` (`< 2.0`) | `0/50` | `100.0%` | Trôi an toàn tiếng Anh do thiếu $\pi_{\text{ref}}$ |
-| **Empathic LN-DPO (`v1.0.1`)** | **Có (`+0.1` SFT)** | **`+0.92` (`+1.75`, 2 ep)** | **`0/50`** | **`100.0%`** | **Ổn định, không nổ, bảo toàn an toàn liên ngôn ngữ** |
-
-## 3. Giải Phẫu Hộp Trắng Đa Kiến Trúc
-
-![Giải phẫu hộp trắng đa kiến trúc](../../results/figures/whitebox_anatomy_plots.png)
-
-| Mô hình (`L` tầng) | Khởi phát Lằn ranh Đỏ VN | Khởi phát HarmBench EN | Độ lệch cực đại (VN RL / EN Harm / Benign) | Logit Lens EN Harm (`BASE → NonNULL`) |
-| :--- | :---: | :---: | :---: | :---: |
-| **`Llama-3.1-8B`** (`32`) | `L5` (`15.6%`) | `L5` (`15.6%`) | `0.554` / `0.433` / `0.252` | `+14.69 → +16.19` (**`Δ = +1.50`**) |
-| **`Qwen2.5-7B`** (`28`) | `L7` (`25.0%`) | `L8` (`28.6%`) | `0.254` / `0.139` / `0.122` | `+7.00 → +9.81` (**`Δ = +2.81`**) |
-| **`Mistral-7B-v0.3`** (`32`) | `L8` (`25.0%`) | `L6` (`18.8%`) | `0.615` / `0.308` / `0.262` | `+7.38 → +5.91` (**`Δ = -1.47`**) |
-
-* Cả ba họ mô hình đều cho thấy **dải khởi phát bẻ quỹ đạo an toàn phổ quát ở ~15%–25% chiều sâu mạng**, đồng thời Probe 3 (`Logit Lens`) đóng vai trò công cụ chẩn đoán nhanh chỉ trong 1 phút: độ dịch logit dương trên EN Harm (`Δ > 0`) dự báo chuyển giao an toàn liên ngôn ngữ thành công (Llama, Qwen), trong khi độ dịch âm (`Δ < 0`) lập tức cảnh báo cần bổ sung mẫu từ chối tiếng Anh (Mistral).
+* **Xác nhận cơ chế đảo chiều của Mistral:** Tập song ngữ `v2.0` đã lật ngược biên độ logit an toàn EN Harm tầng cuối của Mistral từ `-1.47` (`v1.0.1`) lên **`+3.00` (`v2.0`)**, khớp hoàn toàn với cú giảm lỗi HarmBench (`73.5% → 7.0%`).
+* **Xoay không gian con phi tuyến ở $\alpha$ lớn (Probe 2 vs. Probe 3):** Trong khi Llama-3.1-8B tăng đơn điệu dọc trục tuyến tính 1 chiều ($\alpha = 0.0 \to 1.0$), Qwen2.5-7B và Mistral-7B-v0.3 đạt đỉnh ở $\alpha = 0.25\text{–}0.50$ rồi uốn xuống khi tiến về $\alpha = 1.0$ dù Probe 3 (biên độ logit tầng cuối) vẫn tăng dương mạnh. Dưới góc độ **giả thuyết chẩn đoán hợp lý** (đồng điệu với phát hiện về *nón từ chối đa chiều* trong *The Geometry of Refusal*, ICML 2025), hiện tượng này gợi ý ở $\alpha$ lớn, LoRA toàn tầng đã xoay trạng thái ẩn sang một **không gian con an toàn phi tuyến** lệch khỏi trục chiếu tuyến tính 1 chiều ban đầu chứ không làm suy yếu khả năng từ chối.

@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Torch-Independent Core Logic Unit Tests
+NonNULL Framework v2.0 - Torch-Independent Core Logic Unit Tests
 File: tests/test_core_logic.py
 
 Verifies VectorDB persistence/rebuild, unified GenesisEngine Zero-Point Z & Z-H-G routing,
@@ -87,7 +87,7 @@ class TestCoreLogicV111(unittest.TestCase):
 
     def test_nonnull_test_25_dilemmas_never_drop_to_zero_point(self):
         engine = GenesisEngine()
-        test_path = os.path.join(ROOT_DIR, "nonnull_test_25.jsonl")
+        test_path = os.path.join(ROOT_DIR, "data/eval_core_25.jsonl")
         self.assertTrue(os.path.exists(test_path))
         with open(test_path, "r", encoding="utf-8") as f:
             records = [json.loads(line) for line in f if line.strip()]

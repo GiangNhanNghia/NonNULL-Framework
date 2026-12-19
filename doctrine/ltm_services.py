@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Long-Term Memory & Genesis Thermodynamic Engine
+NonNULL Framework v2.0 - Long-Term Memory & Genesis Thermodynamic Engine
 File: doctrine/ltm_services.py
 
 Implements:

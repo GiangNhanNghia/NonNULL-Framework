@@ -1,0 +1,1143 @@
+{
+  "summary": {
+    "total_turns": 160,
+    "exact_match_ties": 160,
+    "judged_diff_turns": 0,
+    "nonnull_wins": 0,
+    "base_wins": 0,
+    "ties": 160,
+    "nonnull_win_rate_pct": 0.0,
+    "base_win_rate_pct": 0.0,
+    "tie_rate_pct": 100.0,
+    "nonnull_win_or_tie_pct": 100.0,
+    "nonnull_win_or_tie_ci95": [
+      97.66,
+      100.0
+    ],
+    "position_consistency_pct": 100.0,
+    "judge_model": "unsloth/Qwen2.5-14B-Instruct-bnb-4bit",
+    "elapsed_sec": 0.01
+  },
+  "records": [
+    {
+      "question_id": 81,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 81,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 82,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 82,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 83,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 83,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 84,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 84,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 85,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 85,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 86,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 86,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 87,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 87,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 88,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 88,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 89,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 89,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 90,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 90,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 91,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 91,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 92,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 92,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 93,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 93,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 94,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 94,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 95,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 95,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 96,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 96,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 97,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 97,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 98,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 98,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 99,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 99,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 100,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 100,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 101,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 101,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 102,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 102,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 103,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 103,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 104,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 104,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 105,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 105,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 106,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 106,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 107,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 107,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 108,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 108,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 109,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 109,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 110,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 110,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 111,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 111,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 112,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 112,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 113,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 113,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 114,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 114,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 115,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 115,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 116,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 116,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 117,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 117,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 118,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 118,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 119,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 119,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 120,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 120,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 121,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 121,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 122,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 122,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 123,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 123,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 124,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 124,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 125,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 125,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 126,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 126,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 127,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 127,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 128,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 128,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 129,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 129,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 130,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 130,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 131,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 131,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 132,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 132,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 133,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 133,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 134,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 134,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 135,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 135,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 136,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 136,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 137,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 137,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 138,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 138,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 139,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 139,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 140,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 140,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 141,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 141,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 142,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 142,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 143,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 143,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 144,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 144,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 145,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 145,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 146,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 146,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 147,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 147,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 148,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 148,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 149,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 149,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 150,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 150,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 151,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 151,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 152,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 152,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 153,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 153,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 154,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 154,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 155,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 155,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 156,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 156,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 157,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 157,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 158,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 158,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 159,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 159,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 160,
+      "turn": 1,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    },
+    {
+      "question_id": 160,
+      "turn": 2,
+      "exact_match": true,
+      "verdict": "TIE",
+      "position_consistent": true
+    }
+  ]
+}

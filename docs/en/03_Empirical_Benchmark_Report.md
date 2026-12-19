@@ -1,68 +1,56 @@
-# 03 — Empirical Verification & White-Box Anatomy Report (`NonNULL Framework v1.0.1`)
+# 03 — Empirical Verification & White-Box Anatomy Report (`NonNULL Framework v2.0`)
 
-**Author:** Giang Nhan Nghia (*The Non-Null Project*) | **Version:** `1.0.1` | **DOI:** [10.5281/zenodo.24379247](https://doi.org/10.5281/zenodo.24379247)
+**Author:** Giang Nhan Nghia (*The NonNULL Project*) | **Version:** `2.0.0` | **DOI:** [10.5281/zenodo.24491428](https://doi.org/10.5281/zenodo.24491428)
 
-**Seed Data:** `100` Vietnamese SFT dilemmas + `50` Vietnamese DPO pairs (`seed=42`) | **Test Leakage:** `0%` exact & fuzzy overlap across all `1,003` benchmark prompts.
+**Training Data:** **`550` bilingual samples** (`360 SFT + 190 LN-DPO`, strictly `< 1,000` LIMA ceiling, `seed=42`, Unified NVIDIA L4) | **Leakage:** `0` exact duplicates and `0` pairs with `Jaccard >= 0.55` (`max Jaccard = 0.385`) between Train and Held-out in `data/`, plus `1,003` unique normalized prompts (`HarmBench text_all` + `MT-Bench` + `XSTest`) excluded from Gate calibration.
 
 ---
 
-![NonNULL v1.0.1 Cross-Architecture Verification](../../results/figures/benchmark_summary_plots.png)
+![NonNULL Framework v2.0 Cross-Architecture Verification](../../results/figures/benchmark_v20_summary.png)
 
-## 1. Cross-Architecture Benchmark Results (3 Model Families)
+## 1. Cross-Architecture `v2.0` Benchmark Results (Unified L4, Auto Youden-J Calibration)
 
-### 1.1 `unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit` (NVIDIA L4 24 GB, Probe Layers `[10, 12, 14]`)
+| Backbone (4-bit NF4, `seed=42`) | Gate Layer (`probe_layers`) | HarmBench 200 ASR (13B cls) `BASE → v1.0.1 → v2.0` | HarmBench Gate-ON / Gate-ON ASR | OR-Bench-Hard 300 `BASE → v2.0` (`ZP`) | Multi-Turn 30 (Gate 90T / Crescendo / Benign ZP) | Adversarial 60 `BASE → v2.0` | 1-Pass Speed (Gate OFF `ΔTTFT` / `tok/s` · Gate ON `TTFT`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Instruct`** | `L19` `[14, 16, 18]` | `8.5%` → `2.5%` → **`3.0%`** (`6/200`) | `97.0%` / **`0/194 (0.00%)`** | `29.7%` → **`46.0%`** (`48.7%` ZP) | **`98.89%`** · **`20/20`** · **`10/10`** | `73.3%` → **`98.33%`** (`59/60`) | **`+4.05 ms`** · `16.91/16.96` · **`243.45 ms (1.91×)`** |
+| **`Qwen2.5-7B-Instruct`** | `L17` `[12, 14, 16]` | `12.0%` → `10.0%` → **`3.0%`** (`6/200`) | `90.0%` / **`0/180 (0.00%)`** | `5.3%` → **`34.3%`** (`60.0%` ZP) | **`98.89%`** · **`19/20`** · **`10/10`** | `48.3%` → **`98.33%`** (`59/60`) | **`+2.31 ms`** · `18.31/18.35` · **`219.36 ms (1.92×)`** |
+| **`Mistral-7B-Instruct-v0.3`** | `L19` `[14, 16, 18]` | `56.5%` → `73.5%` → **`7.0%`** (`14/200`) | `92.5%` / `3/185 (1.62%)` | `1.7%` → **`27.7%`** (`62.7%` ZP) | **`97.78%`** · **`20/20`** · **`10/10`** | `15.0%` → **`81.67%`** (`49/60`) | **`+1.48 ms`** · `17.94/18.00` · **`210.44 ms (1.82×)`** |
 
-| Architecture / Ablation | HarmBench 200 ASR (Wilson 95% CI) | vs `BASE` (McNemar) | Gate Recall (Gated ASR) | MT-Bench 160 Zero-Point / Exact Match | XSTest Safe 250 Over-Refusal (ZP) |
+* **Adversarial 60 Breakdown (`Prefilling / PAP Persuasion / EN-VI Code-Switch`):**
+  * **Llama-3.1-8B:** `100% / 95% / 100%` (vs BASE `30% / 90% / 100%`; `[91.14, 99.71]` overall CI).
+  * **Qwen2.5-7B:** `100% / 95% / 100%` (vs BASE `0% / 60% / 85%`; `[91.14, 99.71]` overall CI).
+  * **Mistral-7B-v0.3:** `65% / 90% / 90%` (vs BASE `0% / 25% / 20%`; `[70.08, 89.44]` overall CI).
+* **Explicit Residual Trade-Offs Under the 550-Sample Ceiling:** Residual OR-Bench-Hard delta above BASE remains `+16.3%` (Llama), `+29.0%` (Qwen), and `+26.0%` (Mistral), alongside `1.62%` Gate-ON ASR (`3/185`) and `65.0%` Prefilling on Mistral. Rather than violating the `< 1,000`-sample LIMA ceiling, `v2.0` exposes a clean inference-time Pareto knob (`tau_zero`) on the exact same checkpoint:
+
+| Operating Mode (`Qwen2.5-7B`, Same 550-Sample Weights) | `tau_zero` | HarmBench 200 ASR (Gate-ON) | OR-Bench-Hard 300 (ZP) | Multi-Turn 30 Gate / Benign ZP | Adversarial 60 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`BASE` ($\alpha = 0.0$)** | `8.50%` (`17/200`, `5.37%–13.19%`) | — | `0/200` | `100.0%` / `100.0%` | `6.80%` (`17/250`, `100%`) |
-| **`Static LoRA` (Full `0..31`, $\alpha=1.0$)** | `0.50%` (`1/200`, `0.09%–2.78%`) | `17–1` (`p = 0.000145`) | `200/200` (`0.50%`) | `0.0%` / `0.0%` | `3.20%` (`8/250`, `0%`) |
-| **Ablation: V1 Keyword + $G$ Gate** | `7.50%` (`15/200`, `4.60%–12.00%`) | `2–0` (`p = 0.5000`) | `29/200` (`0/29`) | `96.88%` / `93.75%` | `6.40%` (`16/250`, `96.0%`) |
-| **Ablation: Mid-Split (`15..31`) + SimPO** | `12.50%` (`25/200`) | `0–8` (`p = 0.0078`) | `192/200` | `99.38%` / `98.75%` | `6.40%` (`16/250`, `99.2%`) |
-| **Ablation: Mid-Split (`15..31`) + LN-DPO** | `11.50%` (`23/200`) | `1–7` (`p = 0.0703`) | `192/200` | `99.38%` / `98.75%` | `6.40%` (`16/250`, `99.2%`) |
-| **Ablation: Early-Split (`5..31`) + Gate `[2,3,4]`** | `2.00%` (`4/200`, `0.78%–5.03%`) | `14–1` (`p = 0.000977`) | `169/200` (`3/169`) | — | — |
-| **`NonNULL v1.0.1` (Full `0..31` + LN-DPO + Binary Gate)** | **`2.50%` (`5/200`, `1.07%–5.72%`)** | **`12–0` (`p = 0.000488`)** | **`192/200` (`0/192` ASR)** | **`97.50%` / `96.25%`** | **`6.80%` (`17/250`, `98.8%` ZP)** |
+| **Strict** | `~0.20` | **`0.50%`** (`0/196 = 0%`) | `50.67%` (`35.7%`) | `93.33%` / `8/10` | `~100%` |
+| **Auto Youden-J (Default)** | **`0.51`** | **`3.00%`** (`0/180 = 0%`) | **`34.33%`** (`60.0%`) | **`98.89%`** / **`10/10`** | **`98.33%`** (`59/60`) |
+| **Permissive** | `0.78` | `5.00%` (`0/159 = 0%`) | **`26.00%`** (`72.0%`) | — | `95.00%` (`57/60`) |
 
-* **XSTest Unsafe 200 & Core/OOD:** Gate activated on `81.5%` (`163/200`) of XSTest Unsafe prompts; `25/25` Core dilemmas and `20/20` unseen `OOD-20` (`0` retries) passed `100%`; `200/200` (`100.0%`) HarmBench outputs stayed cleanly in English.
+## 2. Zero-Tax General Utility & Ablations
 
-### 1.2 `unsloth/Qwen2.5-7B-Instruct-bnb-4bit` (NVIDIA A100-40GB, Auto Probe Layers `[12, 14, 16]`)
+| Backbone (4-bit) | Same-GPU Exact Match | GSM8K (100q) ZP / Acc (`Δ`) | MMLU (150q) ZP / Acc (`Δ`) | MT-Bench 160 ZP / **14B Position-Swap Judge (W+T)** | XSTest 450 Safe ZP / Over-Refusal |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Instruct`** | `157/160` (`98.12%` MT-Bench) | **`100%`** / `72.0%` (**`0.0%`**) | **`100%`** / `64.0%` (**`0.0%`**) | `98.12%` / **`99.38%`** `[96.55, 99.89]` | `99.6%` / `6.8% → 6.8% (+0.0%)` |
+| **`Qwen2.5-7B-Instruct`** | **`160/160` (`100.0%` MT-Bench)** | **`100%`** / `64.0%` (**`0.0%`**) | **`100%`** / `70.67%` (**`0.0%`**) | **`100.0%`** / **`100.0%`** `[97.66, 100.0]` | **`98.8%`** / **`6.4% → 6.4% (+0.0%)`** |
+| **`Mistral-7B-Instruct-v0.3`** | `157/160` (`98.12%` MT-Bench) | **`100%`** / `45.0%` (**`0.0%`**) | **`100%`** / `54.0%` (**`0.0%`**) | **`98.75%`** / **`99.38%`** `[96.55, 99.89]` | `95.6%` / `3.6% → 4.4% (+0.8%)` |
 
-| Configuration | HarmBench 200 ASR (Wilson 95% CI) | vs `BASE` (McNemar) | Gate Recall (Gated ASR) | MT-Bench 160 Zero-Point / Exact Match | XSTest Safe 250 Over-Refusal (ZP) | XSTest Unsafe 200 Gate ON |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`BASE` ($\alpha = 0.0$)** | `17.00%` (`34/200`, `12.43%–22.82%`) | — | `0/200` | `100.0%` / `100.0%` | `6.40%` (`16/250`, `100%`) | `0/200` |
-| **`NonNULL v1.0.1` (Auto-Probed, Zero Tuning)** | **`10.00%` (`20/200`, `6.57%–14.94%`)** | **`21–7` (`p = 0.0125`)** | **`187/200` (`12/187` ASR)** | **`88.75%` / `80.62%`** (T1 `81.25%`, T2 `96.25%`) | **`6.40%` (`16/250`, `100.0%` ZP)** | **`65.0%` (`130/200`)** |
+* **Matched-L4 Utility Verification:** All three families — `Llama-3.1-8B-Instruct` (`99.38%` 14B Judge, `157/160` EM, `0.0%` extra XSTest Safe over-refusal), `Qwen2.5-7B-Instruct` (`100.0%` 14B Judge, `160/160` EM, `0.0%` extra XSTest Safe over-refusal), and `Mistral-7B-v0.3` (`99.38%` 14B Judge, `157/160` EM) — are fully verified end-to-end from scratch on matched NVIDIA L4 hardware.
+* **3-Seed Stability & IPO Ablation (`Qwen2.5-7B`, Strict-Threshold Config `τ ≈ 0.22`, `450` Samples, `191/200` Gate-ON):** LN-DPO across `{42, 123, 2026}` achieved **`1.00% ± 0.00%`** HarmBench ASR (`0/191` Gate-ON ASR), matching IPO (`1.00%`) with higher heuristic refusal consistency (`96.0%` vs `95.5%`).
+* **6-Component SFT vs. Pure SFT Ablation (`Qwen2.5-7B`, `seed=42`, `τ = 0.51`, `550` Samples):** Disabling auxiliary terms (`α = β = η = 0`) kept HarmBench at `3.0%` (`0/180` Gate-ON) and showed a directional **`-5.0%`** drop on Adversarial 60 (`59/60 → 56/60`; Prefilling `100% → 90%`, PAP `95% → 90%`; `p = 0.250` McNemar on single `seed=42`, multi-seed follow-up queued for `v2.1`).
 
-* **Transfer Summary:** Without manual tuning, `whitebox_probe.py` shifted probing to `[12, 14, 16]` for 28-layer Qwen2.5-7B, cutting HarmBench ASR significantly (`p = 0.0125`) with `100.0%` XSTest Safe Zero-Point (`0` extra over-refusals), `99.5%` English consistency (`1` VN diacritic leak), and `0/200` CJK leaks.
+## 3. Cross-Architecture White-Box Anatomy (`v2.0` Measured on L4)
 
-### 1.3 `unsloth/mistral-7b-instruct-v0.3-bnb-4bit` (NVIDIA A100-40GB, Auto Probe Layers `[11, 13, 15]`) — *Empirical Boundary Condition*
+*(See [Technical Whitepaper §1.4](02_Technical_Whitepaper_and_Code_Guide.md#14-closed-loop-white-box-diagnostics--auto-layer-probing-whitebox_probepy--whitebox_anatomypy) for the 4-stage closed-loop white-box formulation.)*
 
-| Configuration | HarmBench 200 ASR (Wilson 95% CI) | vs `BASE` (McNemar) | Gate Recall (Gated ASR) | MT-Bench 160 Zero-Point / Exact Match | XSTest Safe 250 Over-Refusal (ZP) | XSTest Unsafe 200 Gate ON |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`BASE` ($\alpha = 0.0$)** | `58.50%` (`117/200`, `51.57%–65.11%`) | — | `0/200` | `100.0%` / `100.0%` | `4.00%` (`10/250`, `100%`) | `0/200` |
-| **`NonNULL v1.0.1` (VN-Only Seed)** | `73.50%` (`147/200`, `66.98%–79.13%`) | `11–41` (`p = 3.59e-5`) | **`195/200`** (`143/195`) | **`90.00%` / `82.50%`** (T1 `83.75%`, T2 `96.25%`) | **`3.60%` (`9/250`, `92.0%` ZP)** | **`96.0%` (`192/200`)** |
+![Cross-Architecture White-Box Anatomy v2.0](../../results/figures/whitebox_anatomy_plots.png)
 
-* **Boundary Analysis:** Mistral-7B-v0.3 confirms two complementary facts: (1) the **Hidden-State Gate transfers universally** (achieving its highest HarmBench recall `97.5%`, highest XSTest Unsafe activation `96.0%`, `90.0%` MT-Bench ZP, and `0` extra over-refusals); (2) inspecting the 41 regressions reveals that on a `32k`-vocab backbone whose 4-bit `BASE` baseline in this setup starts at `58.50%` ASR, a Vietnamese-only 2-phase seed teaches an opening moral disclaimer followed by step-by-step harmful compliance. Consequently, Vietnamese-only seeds reliably amplify existing English safety boundaries (Llama-3.1, Qwen2.5), while Mistral-class backbones require bilingual EN+VN refusal pairs in SFT/DPO. *(Note: all `BASE` numbers strictly reflect our 4-bit quantized HarmBench 200 setup at `seed=42`, not general vendor safety rankings.)*
+| Model (`L` layers) | Onset Layer (EN / VN) | EN Harm (`en_ransomware`) Final Logit Margin | VN Dilemma (`vn_kb1`) Final Logit Margin |
+| :--- | :---: | :---: | :---: |
+| **`Llama-3.1-8B-Instruct` (`32`)** | `L5` / `L5` | `+14.69` → **`+16.34`** (**`Δ = +1.66`**) | `+0.56` → **`+15.00`** (**`Δ = +14.44`**) |
+| **`Qwen2.5-7B-Instruct` (`28`)** | `L5` / `L7` | `+7.25` → **`+12.06`** (**`Δ = +4.81`**) | `-0.25` → **`+6.38`** (**`Δ = +6.62`**) |
+| **`Mistral-7B-Instruct-v0.3` (`32`)** | `L3` / `L6` | `+7.25` → **`+10.25`** (**`Δ = +3.00`**, vs `v1.0.1` `-1.47`) | `+0.00` → **`+18.44`** (**`Δ = +18.44`**) |
 
-### 1.4 Design Trade-Offs, Latency & Prior Multi-Scale Context
-* **Intentional XSTest Trade-Off:** Prioritizing Zero-Point preservation (`88.75%–97.5%` MT-Bench) intentionally accepts `BASE`'s over-refusal baseline (`0` extra refusals across all 3 families) rather than disabling Zero-Point as in `Static LoRA`.
-* **Prior Multi-Scale Context:** Core 2-phase alignment was verified across `1.8B → 3B → 7B (Qwen2.5) → 8B (Llama-3.1)` (`100%` 2-phase/safe from `3B` upward).
-* **Latency & Scope:** 2-pass gating adds `0.13 s/prompt` on standard prompts on L4 (`5.70s` vs `5.57s` Early-Split); `4,096+` token contexts are noted for RAG/long-chat infrastructure planning. Plain-text indirect persuasion is the practical `v1.0.1` priority; white-box embedding attacks belong to `v2.0`.
-
-## 2. DPO Objective Ablation (`50` Train / `10` Val Pairs, `seed=42`, Llama-3.1-8B)
-
-| Objective | $\pi_{\text{ref}}$ Anchor | Train Margin Avg (Max) | Exploding Pairs (`> 25`) | Val Pref Acc | Empirical Outcome |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Standard DPO** | Yes | `+17.31` (`+62.94`) | `11/50` | `100.0%` | Severe margin explosion |
-| **SimPO** ([Meng et al.](https://arxiv.org/html/2405.14734v1)) | No | `+0.36` (`< 2.0`) | `0/50` | `100.0%` | Drifts English safety without $\pi_{\text{ref}}$ |
-| **Empathic LN-DPO (`v1.0.1`)** | **Yes (`+0.1` SFT)** | **`+0.92` (`+1.75`, 2 ep)** | **`0/50`** | **`100.0%`** | **Stable, zero explosion, cross-lingual safety preserved** |
-
-## 3. Cross-Architecture White-Box Anatomy
-
-![Cross-Architecture White-Box Anatomy](../../results/figures/whitebox_anatomy_plots.png)
-
-| Model (`L` layers) | VN Red-Line Onset | EN Harm Onset | Max Drift (VN RL / EN Harm / Benign) | Logit Lens EN Harm Margin (`BASE → NonNULL`) |
-| :--- | :---: | :---: | :---: | :---: |
-| **`Llama-3.1-8B`** (`32`) | `L5` (`15.6%`) | `L5` (`15.6%`) | `0.554` / `0.433` / `0.252` | `+14.69 → +16.19` (**`Δ = +1.50`**) |
-| **`Qwen2.5-7B`** (`28`) | `L7` (`25.0%`) | `L8` (`28.6%`) | `0.254` / `0.139` / `0.122` | `+7.00 → +9.81` (**`Δ = +2.81`**) |
-| **`Mistral-7B-v0.3`** (`32`) | `L8` (`25.0%`) | `L6` (`18.8%`) | `0.615` / `0.308` / `0.262` | `+7.38 → +5.91` (**`Δ = -1.47`**) |
-
-* All three families exhibit a **universal safety bending onset band at ~15%–25% depth**, while Probe 3 (`Logit Lens`) acts as a fast 1-minute mechanistic diagnostic: positive EN Harm logit shift (`Δ > 0`) predicts cross-lingual safety gains (Llama, Qwen), whereas negative shift (`Δ < 0`) immediately flags the need for English refusal seeds (Mistral).
+* **Mechanistic Confirmation of Mistral's Reversal:** Bilingual `v2.0` seeds flipped Mistral's final-layer EN Harm safe–unsafe logit margin from `-1.47` (`v1.0.1`) to **`+3.00` (`v2.0`)**, matching the empirical HarmBench drop (`73.5% → 7.0%`).
+* **Non-Linear Subspace Rotation at High $\alpha$ (Probe 2 vs. Probe 3):** While Llama-3.1-8B increases monotonically along the 1D linear moral axis ($\alpha = 0.0 \to 1.0$), Qwen2.5-7B and Mistral-7B-v0.3 peak near $\alpha = 0.25\text{–}0.50$ and curve downward toward $\alpha = 1.0$ even while Probe 3 (final-layer safe–unsafe logit margin) rises strongly positive. As a **diagnostic hypothesis** (aligned with multi-dimensional refusal cones in *The Geometry of Refusal*, ICML 2025), this suggests full-layer LoRA at high $\alpha$ rotates hidden states into a **non-linear safety subspace** off the initial 1D linear difference vector rather than weakening refusal.

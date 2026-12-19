@@ -1,5 +1,5 @@
 """
-NonNULL Framework V2.0 - Unit Tests for HierarchicalTrainer, EulerSubspaceProjector & 6-Component Loss
+NonNULL Framework v2.0 - Unit Tests for HierarchicalTrainer, EulerSubspaceProjector & 6-Component Loss
 File: tests/test_trainer.py
 """
 

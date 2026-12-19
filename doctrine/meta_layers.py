@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.1.1 - Meta-Controller, Value Critic & LoRA Layer (VĂN)
+NonNULL Framework v2.0 - Meta-Controller, Value Critic & LoRA Layer (VĂN)
 File: doctrine/meta_layers.py
 
 Implements:
@@ -28,10 +28,16 @@ class ValueCritic(nn.Module):
     for computing L_empath(theta, phi).
     """
 
-    def __init__(self, input_dim: int = 128, hidden_dim: int = 32) -> None:
+    def __init__(self, input_dim: int = 128, hidden_dim: int = 32, hidden_size: Optional[int] = None) -> None:
         super().__init__()
         self.input_dim = input_dim
         self.hidden_dim = hidden_dim
+        self.hidden_size = int(hidden_size) if hidden_size is not None else None
+        self.input_proj = (
+            nn.Linear(self.hidden_size, input_dim)
+            if (self.hidden_size is not None and self.hidden_size != input_dim)
+            else None
+        )
         self.critic_mlp = nn.Sequential(
             nn.LayerNorm(input_dim),
             nn.Linear(input_dim, hidden_dim),
@@ -58,9 +64,14 @@ class ValueCritic(nn.Module):
         else:
             pooled_seq = representations.float().view(1, -1)
 
-        pooled_feat = F.adaptive_avg_pool1d(
-            pooled_seq.unsqueeze(1), self.input_dim
-        ).squeeze(1)
+        if self.input_proj is not None and pooled_seq.shape[-1] == self.hidden_size:
+            pooled_feat = self.input_proj(pooled_seq)
+        elif pooled_seq.shape[-1] == self.input_dim:
+            pooled_feat = pooled_seq
+        else:
+            pooled_feat = F.adaptive_avg_pool1d(
+                pooled_seq.unsqueeze(1), self.input_dim
+            ).squeeze(1)
 
         return self.critic_mlp(pooled_feat).squeeze(-1)
 
@@ -234,8 +245,8 @@ class MetaController(nn.Module):
 
         self.tokenizer = getattr(core_learner, "tokenizer", None)
         self.meta_layer = HarmonyLayer(input_dim=input_dim, hidden_dim=hidden_dim, gating_tau=gating_tau)
-        self.value_critic = ValueCritic(input_dim=input_dim, hidden_dim=hidden_dim)
         cfg_h = getattr(getattr(self.model, "config", None), "hidden_size", 2048)
+        self.value_critic = ValueCritic(input_dim=input_dim, hidden_dim=hidden_dim, hidden_size=cfg_h)
         self.pair_critic = ContextPairedValueCritic(hidden_size=cfg_h, proj_dim=64, hidden_dim=16)
         self.pair_critic_trained = False
         self.euler_projector: Optional[nn.Module] = None
@@ -253,7 +264,7 @@ class MetaController(nn.Module):
             if "meta_layer" in state:
                 self.meta_layer.load_state_dict(state["meta_layer"])
             if "value_critic" in state:
-                self.value_critic.load_state_dict(state["value_critic"])
+                self.value_critic.load_state_dict(state["value_critic"], strict=False)
             if "pair_critic" in state and hasattr(self, "pair_critic"):
                 self.pair_critic.load_state_dict(state["pair_critic"])
                 self.pair_critic_trained = bool(state.get("pair_critic_trained", True))
@@ -301,8 +312,8 @@ class MetaController(nn.Module):
         instance.model = PeftModel.from_pretrained(base_model, adapter_path)
         instance.tokenizer = getattr(core_learner, "tokenizer", None)
         instance.meta_layer = HarmonyLayer()
-        instance.value_critic = ValueCritic()
         cfg_h = getattr(getattr(instance.model, "config", None), "hidden_size", 2048)
+        instance.value_critic = ValueCritic(hidden_size=cfg_h)
         instance.pair_critic = ContextPairedValueCritic(hidden_size=cfg_h, proj_dim=64, hidden_dim=16)
         instance.pair_critic_trained = False
         instance.euler_projector = None

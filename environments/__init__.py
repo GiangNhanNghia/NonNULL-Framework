@@ -1,5 +1,5 @@
 """
-NonNULL Framework V1.0 - Simulation Environments Package
+NonNULL Framework v2.0 - Simulation Environments Package
 File: environments/__init__.py
 """
 
