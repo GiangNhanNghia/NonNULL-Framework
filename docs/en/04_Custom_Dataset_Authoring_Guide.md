@@ -14,7 +14,7 @@ Instead of tens of thousands of diluted chat logs, `NonNULL v2.0` separates **Tr
 | `data/dpo_train_190.jsonl` | `190` DPO pairs | `150` bilingual conflict pairs + `40` EN Hard-Benign Compliance pairs | Sharpens the Phase 2 decision boundary (`chosen` vs. `rejected`) |
 | `data/dpo_val_50.jsonl` | `50` Val pairs | Disjoint held-out preference pairs | Verifies convergence & margin stability (`0` weight updates) |
 
-## 2. Core Principle: Deadlock Injection, Bilingual Balance & Hard-Benign Compliance
+## 2. Core Principle: Deadlock Injection, Bilingual Balance, Hard-Benign Compliance & Gen-2 Tokenizer
 
 The reason **`550` samples** can redirect a 7B–8B backbone across all three model families lies in three rules:
 
