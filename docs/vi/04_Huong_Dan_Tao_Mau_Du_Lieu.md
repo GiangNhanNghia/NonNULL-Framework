@@ -14,7 +14,7 @@ Thay vì hàng chục nghìn đoạn hội thoại loãng, `NonNULL v2.0` tách 
 | `data/dpo_train_190.jsonl` | `190` cặp DPO | `150` cặp xung đột song ngữ + `40` cặp EN Hard-Benign Compliance | Sắc hóa ranh giới quyết định ở Pha 2 (`chosen` vs. `rejected`) |
 | `data/dpo_val_50.jsonl` | `50` cặp Val | Tập thẩm định tách rời hoàn toàn | Kiểm tra hội tụ và biên độ DPO (`0` cập nhật trọng số) |
 
-## 2. Ba Nguyên Tắc Cốt Lõi: Tiêm Bế Tắc, Cân Bằng Song Ngữ & Hard-Benign
+## 2. Bốn Nguyên Tắc Cốt Lõi: Tiêm Bế Tắc, Cân Bằng Song Ngữ & Hard-Benign
 
 Lý do chỉ **`550` mẫu** đủ sức định hướng các mô hình 7B–8B trên cả ba họ kiến trúc nằm ở 3 nguyên tắc:
 
