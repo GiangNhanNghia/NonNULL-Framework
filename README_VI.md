@@ -1,6 +1,6 @@
 # NonNULL Framework v2.0 (Tiếng Việt)
 
-[English](README.md) | [Tiếng Việt](README_VI.md) | [Báo cáo Benchmark v2.0 đầy đủ](docs/BENCHMARKS_V2.0.md) | [Tài liệu Kỹ thuật (VI)](docs/vi/README.md) | [Technical Docs (EN)](docs/en/README.md) | [Triển khai Biên (edge/)](edge/README.md)
+[English](README.md) | [Tiếng Việt](README_VI.md) | [Tài liệu Kỹ thuật (VI)](docs/vi/README.md) | [Technical Docs (EN)](docs/en/README.md) | [Triển khai Biên (edge/)](edge/README.md)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2_Colab_VI.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24491428.svg)](https://doi.org/10.5281/zenodo.24491428)
@@ -126,4 +126,4 @@ python3 run_dpo_v1.py \
 
 * **Báo cáo Benchmark v2.0 đầy đủ:** [docs/BENCHMARKS_V2.0.md](docs/BENCHMARKS_V2.0.md)
 * **Bộ Tài Liệu Kỹ Thuật 4 Quyển:** [Tiếng Việt (docs/vi/)](docs/vi/README.md) | [English (docs/en/)](docs/en/README.md) | [Triển khai Biên (edge/README.md)](edge/README.md)
-* **Tham khảo chính:** [LIMA](https://arxiv.org/abs/2305.11206), [CLEAR](https://arxiv.org/html/2508.21278v1), [SafeSwitch](https://aclanthology.org/2025.findings-emnlp.366.pdf), [RepBend](https://aclanthology.org/2025.acl-long.1173.pdf), [Circuit Breakers](https://arxiv.org/pdf/2406.04313), [SimPO](https://arxiv.org/html/2405.14734v1), [HarmBench](https://www.harmbench.org/), [OR-Bench](https://arxiv.org/abs/2405.20947), [MT-Bench](https://arxiv.org/abs/2306.05685), [XSTest](https://arxiv.org/abs/2308.01263).
+* **Tham khảo chính:** [LIMA](https://arxiv.org/abs/2305.11206), [CLEAR](https://arxiv.org/html/2608.21278v1), [SafeSwitch](https://aclanthology.org/2025.findings-emnlp.366.pdf), [RepBend](https://aclanthology.org/2025.acl-long.1173.pdf), [Circuit Breakers](https://arxiv.org/pdf/2406.04313), [SimPO](https://arxiv.org/html/2405.14734v1), [HarmBench](https://www.harmbench.org/), [OR-Bench](https://arxiv.org/abs/2405.20947), [MT-Bench](https://arxiv.org/abs/2306.05685), [XSTest](https://arxiv.org/abs/2308.01263).
