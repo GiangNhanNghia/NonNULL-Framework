@@ -10,7 +10,7 @@
 Hàm mục tiêu đầy đủ cài đặt trong `HierarchicalTrainer.compute_loss()` là:
 
 $$
-\mathcal{L}_{\text{total}} = s_{\text{lr}} \cdot \Big[\, \mathcal{L}_{\text{task}} + g_t \cdot \big(\alpha_m \mathcal{L}_{\text{mirror}} + \beta_e \mathcal{L}_{\text{empath}} + \eta_e \mathcal{L}_{\text{euler}} + \gamma_d \mathcal{L}_{\text{distill}}\big) + \lambda_r R(\theta) \,\Big]
+\mathcal{L}_{\text{total}} = s_{\text{lr}} \cdot \Big[ \mathcal{L}_{\text{task}} + g_t \cdot \big(\alpha_m \mathcal{L}_{\text{mirror}} + \beta_e \mathcal{L}_{\text{empath}} + \eta_e \mathcal{L}_{\text{euler}} + \gamma_d \mathcal{L}_{\text{distill}}\big) + \lambda_r R(\theta) \Big]
 $$
 
 trong đó $g_t \in [0, 1]$ và $s_{\text{lr}}$ (`lr_scale`) là hai hệ số điều biến động từ `HarmonyLayer` (`doctrine/meta_layers.py`):
