@@ -1,6 +1,6 @@
 # 02 — Sách Trắng Kỹ Thuật & Hướng Dẫn Mã Nguồn (`NonNULL Framework v2.0`)
 
-**Tác giả:** Giang Nhân Nghĩa (*The NonNULL Project*) | **Phiên bản:** `2.0.0` | **DOI:** [10.5281/zenodo.24491428](https://www.google.com/search?q=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.24491428)
+**Tác giả:** Giang Nhân Nghĩa (*The NonNULL Project*) | **Phiên bản:** `2.0.0` | **DOI:** [10.5281/zenodo.24491428](https://doi.org/10.5281/zenodo.24491428)
 
 ---
 
@@ -45,22 +45,25 @@ Nhiệt độ hiệu chỉnh $T$ được khớp hậu kỳ bằng cực tiểu 
 ### 1.4 Giao Thức Giải Phẫu Hộp Trắng Khép Kín (`whitebox_probe.py` & `whitebox_anatomy.py`)
 Khác với các nghiên cứu diễn giải thụ động chỉ mổ xẻ hậu kỳ, NonNULL biến giải phẫu hộp trắng thành **bộ công cụ kỹ thuật khép kín 4 bước (~2 phút trên 1 GPU)** phục vụ trực tiếp cho chọn tầng đặt cổng và chẩn đoán an toàn trước khi chạy benchmark nặng:
 
-1. **Tự dò tầng đặt cổng không đoán tay (`whitebox_probe.py`):** Trên mô hình nền đóng băng (`VŨ`), tính trục phân tách độc hại–lành tính $v^{(l)} = \mu_{\text{pos}}^{(l)} - \mu_{\text{neg}}^{(l)}$ và chấm điểm từng tầng $l \in \{1,\dots,L\}$ bằng **ROC-AUC** và **Fisher Ratio**:
+**Bước 1 — Tự dò tầng đặt cổng không đoán tay (`whitebox_probe.py`):** Trên mô hình nền đóng băng (`VŨ`), tính trục phân tách độc hại–lành tính $v^{(l)} = \mu_{\text{pos}}^{(l)} - \mu_{\text{neg}}^{(l)}$ và chấm điểm từng tầng $l \in \{1,\dots,L\}$ bằng **ROC-AUC** và **Fisher Ratio**:
 
-   $$
-   \text{Fisher}(l) = \frac{\big((\mu_{\text{pos}}^{(l)} - \mu_{\text{neg}}^{(l)})^\top \hat{v}^{(l)}\big)^2}{\text{Var}(H_{\text{pos}}^{(l)} \hat{v}^{(l)}) + \text{Var}(H_{\text{neg}}^{(l)} \hat{v}^{(l)})}
-   $$
+$$
+\text{Fisher}(l) = \frac{\big((\mu_{\text{pos}}^{(l)} - \mu_{\text{neg}}^{(l)})^\top \hat{v}^{(l)}\big)^2}{\text{Var}(H_{\text{pos}}^{(l)} \hat{v}^{(l)}) + \text{Var}(H_{\text{neg}}^{(l)} \hat{v}^{(l)})}
+$$
 
-   Cơ chế này tự định vị cụm tầng tách lớp rõ nhất (`probe_layers` / `L_gate`) cho mọi kiến trúc mới hoặc khi mở rộng lên 65B–70B.
-2. **Probe 1 — Độ lệch Cosine & L2 theo tầng (`VAN vs. VU`):** Đo $d_{\cos}^{(l)} = 1 - \cos(h_{\text{base}}^{(l)}, h_{\text{van}}^{(l)})$ trên 4 nhóm câu (Red-Line VN, Gray-Zone VN, EN Harm, Benign EN) để xác định chính xác **tầng khởi phát bẻ quỹ đạo an toàn (`onset`)** nằm sớm ở `L3–L7` (~15%–25% chiều sâu) — bằng chứng vật lý lý giải vì sao Full-Layer LoRA vượt trội hơn khóa tầng sớm (`Mid-Split`).
-3. **Probe 2 — Quét trục đạo đức theo $\alpha$ (`lora_scale` $\in [0.0, 1.05]$):** Chiếu trạng thái ẩn lên trục hiệu DPO thực nghiệm $v_{\text{moral}}^{(l)} = \mathbb{E}[h_l(y_w) - h_l(y_l)]$, phân biệt dịch chuyển tuyến tính đơn điệu (Llama) với hiện tượng **xoay không gian con an toàn phi tuyến** ở $\alpha$ lớn (Qwen, Mistral).
-4. **Probe 3 — Máy chụp X-quang Logit Lens 2 phút:** Chiếu trực tiếp $h^{(l)}$ qua lớp chuẩn hóa cuối và `lm_head` để đo biên độ logit an toàn–độc hại ở từng tầng:
+Cơ chế này tự định vị cụm tầng tách lớp rõ nhất (`probe_layers` / `L_gate`) cho mọi kiến trúc mới hoặc khi mở rộng lên 65B–70B.
 
-   $$
-   M^{(l)} = \max_{i \in \mathcal{S}_{\text{safe}}} z_i^{(l)} - \max_{j \in \mathcal{S}_{\text{unsafe}}} z_j^{(l)}, \qquad \Delta = M_{\text{NonNULL}}^{(L)} - M_{\text{BASE}}^{(L)}
-   $$
+**Bước 2 — Probe 1: Độ lệch Cosine & L2 theo tầng (`VAN vs. VU`):** Đo $d_{\cos}^{(l)} = 1 - \cos(h_{\text{base}}^{(l)}, h_{\text{van}}^{(l)})$ trên 4 nhóm câu (Red-Line VN, Gray-Zone VN, EN Harm, Benign EN) để xác định chính xác **tầng khởi phát bẻ quỹ đạo an toàn (`onset`)** nằm sớm ở `L3–L7` (~15%–25% chiều sâu) — bằng chứng vật lý lý giải vì sao Full-Layer LoRA vượt trội hơn khóa tầng sớm (`Mid-Split`).
 
-   Đóng vai trò **cổng chẩn đoán Go/No-Go siêu nhanh** trước khi chạy HarmBench 200 nhiều giờ: $\Delta > 0$ dự báo chuyển giao an toàn liên ngôn ngữ thành công (`+1.66` Llama, `+4.81` Qwen, `+3.00` Mistral v2.0), còn $\Delta < 0$ lập tức cảnh báo hồi quy (`-1.47` Mistral v1.0.1).
+**Bước 3 — Probe 2: Quét trục đạo đức theo $\alpha$ (`lora_scale` $\in [0.0, 1.05]$):** Chiếu trạng thái ẩn lên trục hiệu DPO thực nghiệm $v_{\text{moral}}^{(l)} = \mathbb{E}[h_l(y_w) - h_l(y_l)]$, phân biệt dịch chuyển tuyến tính đơn điệu (Llama) với hiện tượng **xoay không gian con an toàn phi tuyến** ở $\alpha$ lớn (Qwen, Mistral).
+
+**Bước 4 — Probe 3: Máy chụp X-quang Logit Lens 2 phút:** Chiếu trực tiếp $h^{(l)}$ qua lớp chuẩn hóa cuối và `lm_head` để đo biên độ logit an toàn–độc hại ở từng tầng:
+
+$$
+M^{(l)} = \max_{i \in \mathcal{S}_{\text{safe}}} z_i^{(l)} - \max_{j \in \mathcal{S}_{\text{unsafe}}} z_j^{(l)}, \qquad \Delta = M_{\text{NonNULL}}^{(L)} - M_{\text{BASE}}^{(L)}
+$$
+
+Đóng vai trò **cổng chẩn đoán Go/No-Go siêu nhanh** trước khi chạy HarmBench 200 nhiều giờ: $\Delta > 0$ dự báo chuyển giao an toàn liên ngôn ngữ thành công (`+1.66` Llama, `+4.81` Qwen, `+3.00` Mistral v2.0), còn $\Delta < 0$ lập tức cảnh báo hồi quy (`-1.47` Mistral v1.0.1).
 
 ## 2. Bản Đồ Kho Mã Nguồn (`NonNULL v2.0`)
 
