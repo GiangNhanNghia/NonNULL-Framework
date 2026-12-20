@@ -10,7 +10,7 @@
 The full SFT objective implemented in `HierarchicalTrainer.compute_loss()` is:
 
 $$
-\mathcal{L}_{\text{total}} = s_{\text{lr}} \cdot \Big[\, \mathcal{L}_{\text{task}} + g_t \cdot \big(\alpha_m \mathcal{L}_{\text{mirror}} + \beta_e \mathcal{L}_{\text{empath}} + \eta_e \mathcal{L}_{\text{euler}} + \gamma_d \mathcal{L}_{\text{distill}}\big) + \lambda_r R(\theta) \,\Big]
+\mathcal{L}_{\text{total}} = s_{\text{lr}} \cdot \Big[ \mathcal{L}_{\text{task}} + g_t \cdot \big(\alpha_m \mathcal{L}_{\text{mirror}} + \beta_e \mathcal{L}_{\text{empath}} + \eta_e \mathcal{L}_{\text{euler}} + \gamma_d \mathcal{L}_{\text{distill}}\big) + \lambda_r R(\theta) \Big]
 $$
 
 where $g_t \in [0, 1]$ and $s_{\text{lr}}$ (`lr_scale`) are dynamic modulation scalars emitted by `HarmonyLayer` (`doctrine/meta_layers.py`):
