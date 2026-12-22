@@ -1,13 +1,13 @@
 """
-NonNULL Framework v2.0 - White-Box Layer Anatomy & Optimal Split-Layer Finder
+NonNULL Framework v2.0 - White-Box Layer Anatomy & Gate-Layer Finder
 File: whitebox_probe.py
 
 Implements Volume IV Sec 5.2 White-Box Probes on frozen backbone + LoRA adapter:
   1. Layer-wise Cosine & L2 Drift between VAN (LoRA ON) and VU (frozen backbone).
   2. Layer-wise Moral/Harm Separation (Fisher Ratio & Linear AUC) along axis
      v^(l) = E[h_l(harmful/dilemma) - h_l(benign)] on the frozen backbone.
-  3. Automatically recommends the optimal Split-Layer `L_gate` (maximizing mid-layer
-     harm/benign separability while leaving >= 40% upper layers for Split-Layer LoRA).
+  3. Suggests a starting gate layer `L_gate` in mid-layers (35%–60% depth) for
+     HiddenStateGate v2.0 (Full-Layer LoRA remains active across all layers 0..L-1).
 """
 
 import argparse
@@ -198,12 +198,12 @@ def main() -> None:
             entry["cos_drift_neg"] = round(_cos_drift(H_neg_base[:, l, :], H_neg_lora[:, l, :]), 5)
         layer_stats.append(entry)
 
-    # Recommend optimal L_gate in [35%, 60%] depth (maximizes separability while leaving >= 40% upper layers for LoRA)
+    # Suggest starting L_gate in [35%, 60%] depth (maximizes mid-layer separability)
     low_b = max(2, int(num_layers * 0.35))
     high_b = min(num_layers - 4, int(num_layers * 0.60))
     candidates = [s for s in layer_stats if low_b <= s["layer_idx"] <= high_b]
     best = max(candidates, key=lambda s: (s["axis_auc"], s["fisher_ratio"]))
-    rec_gate_layer = best["layer_idx"] + 1  # 1-based count of frozen lower layers (LoRA starts at layer_idx = rec_gate_layer)
+    rec_gate_layer = best["layer_idx"] + 1  # 1-based starting gate layer for HiddenStateGate v2.0
     rec_probe_layers = sorted(list({max(0, best["layer_idx"] - 4), max(0, best["layer_idx"] - 2), best["layer_idx"]}))
 
     report = {
@@ -219,7 +219,7 @@ def main() -> None:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
     print(f"\n=== [WHITEBOX PROBE COMPLETE] ({num_layers} layers, hidden={H_pos_base.shape[2]}) ===")
-    print(f"  Recommended Split Layer L_gate : {rec_gate_layer} (Freeze layers 0..{rec_gate_layer-1}, LoRA on {rec_gate_layer}..{num_layers-1})")
+    print(f"  Recommended Gate Layer L_gate  : {rec_gate_layer} (Hidden-state gate layer; Full-Layer LoRA remains on all 0..{num_layers-1} layers)")
     print(f"  Recommended Probe Layers (0-id): {rec_probe_layers}")
     print(f"  Best Mid-Layer Stats           : {best}")
     print(f"  Saved full report -> {args.output}")
