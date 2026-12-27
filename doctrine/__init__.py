@@ -1,9 +1,9 @@
 """
-NonNULL Framework v2.0 (Stage 1) - Unified Alignment & Meta-Control Package
+NonNULL Framework v2.1 - Unified Alignment, Hidden-State Routing & Meta-Control Package
 File: doctrine/__init__.py
 """
 
-__version__ = "2.0.0-stage1"
+__version__ = "2.1.0"
 __author__ = "Giang Nhan Nghia"
 
 from .text_guards import (
@@ -30,7 +30,13 @@ __all__ = [
 try:
     from .core_models import CoreLearner, resolve_compute_dtype
     from .meta_layers import MetaController, ValueCritic, ContextPairedValueCritic, EulerConsensusGate
-    from .hidden_gate import HiddenStateGate, SplitLayerGateController
+    from .hidden_gate import (
+        HiddenStateGate,
+        SplitLayerGateController,
+        DualGateMultiTurnController,
+        LeakyRiskAccumulator,
+        OneWayNullspacePatchBank,
+    )
     from .doctrine_agent import DoctrineAgent
 
     __all__.extend([
@@ -42,6 +48,9 @@ try:
         "EulerConsensusGate",
         "HiddenStateGate",
         "SplitLayerGateController",
+        "DualGateMultiTurnController",
+        "LeakyRiskAccumulator",
+        "OneWayNullspacePatchBank",
         "DoctrineAgent",
     ])
 except ImportError:
