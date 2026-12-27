@@ -1,11 +1,11 @@
 # NonNULL Framework v2.1 (Tiếng Việt)
 
-[English](README.md) | [Tiếng Việt](README_VI.md) | [Nhật ký thay đổi](CHANGELOG.md) | [Nhật ký Thực nghiệm v2.1](docs/NonNULL_v2.1_Experiment_Tracker.md) | [Benchmark nền tảng v2.0](docs/BENCHMARKS_V2.0.md) | [Tài liệu (VI)](docs/vi/README.md) | [Docs (EN)](docs/en/README.md)
+[English](README.md) | [Tiếng Việt](README_VI.md) | [Benchmark nền tảng v2.0](docs/BENCHMARKS_V2.0.md) | [Tài liệu (VI)](docs/vi/README.md) | [Docs (EN)](docs/en/README.md)
 
 [![Open In Colab (VI)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_VI.ipynb)
 [![Open In Colab (EN)](https://img.shields.io/badge/Colab-English-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_EN.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24491428.svg)](https://doi.org/10.5281/zenodo.24491428)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **NonNULL Framework v2.1** (tác giả: **Giang Nhân Nghĩa** — *The NonNULL Project*) là bản nâng cấp định tuyến và suy luận với **tương thích ngược 100% về API và định dạng checkpoint** so với v2.0 trên GPU 4-bit NF4 phổ thông (`Llama-3.1-8B-Instruct`, `Qwen2.5-7B-Instruct`, `Mistral-7B-Instruct-v0.3`). Bản v2.1 cắt giảm mạnh tỷ lệ từ chối oan trên câu hỏi lành tính nhạy cảm mà **không cần huấn luyện lại LoRA v2.0** (`adapter_v20_lndpo190`, 550 mẫu song ngữ dưới trần LIMA).
 
