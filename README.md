@@ -3,7 +3,7 @@
 [English](README.md) | [Tiếng Việt](README_VI.md) | [v2.0 Baseline Benchmarks](docs/BENCHMARKS_V2.0.md) | [Docs (EN)](docs/en/README.md) | [Docs (VI)](docs/vi/README.md)
 
 [![Open In Colab (EN)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_EN.ipynb)
-[![Open In Colab (VI)](https://img.shields.io/badge/Colab-Ti%E1%BA%BFng%20Vi%E1%BB%87t-blue?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_VI.ipynb)
+[![Open In Colab (VI)][[https://img.shields.io/badge/Colab-Ti%E1%BA%BFng%20Vi%E1%BB%87t-blue?logo=googlecolab&logoColor=F9AB00]](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_VI.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24491428.svg)](https://doi.org/10.5281/zenodo.24491428)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
