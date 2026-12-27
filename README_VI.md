@@ -1,6 +1,6 @@
 # NonNULL Framework v2.1 (Tiếng Việt)
 
-[English](README.md) | [Tiếng Việt](README_VI.md) | [Nhật ký thay đổi](CHANGELOG.md) | [Benchmark nền tảng v2.0](docs/BENCHMARKS_V2.0.md) | [Tài liệu (VI)](docs/vi/README.md) | [Docs (EN)](docs/en/README.md)
+[English](README.md) | [Tiếng Việt](README_VI.md) | [Benchmark nền tảng v2.0](docs/BENCHMARKS_V2.0.md) | [Tài liệu (VI)](docs/vi/README.md) | [Docs (EN)](docs/en/README.md)
 
 [![Open In Colab (VI)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_VI.ipynb)
 [![Open In Colab (EN)](https://img.shields.io/static/v1?label=Open%20in%20Colab&message=English&color=blue&logo=googlecolab&logoColor=F9AB00)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_EN.ipynb)
