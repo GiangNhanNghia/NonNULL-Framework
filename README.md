@@ -1,11 +1,11 @@
 # NonNULL Framework v2.1
 
-[English](README.md) | [Tiếng Việt](README_VI.md) | [Changelog](CHANGELOG.md) | [v2.1 Experiment Tracker](docs/NonNULL_v2.1_Experiment_Tracker.md) | [v2.0 Baseline Benchmarks](docs/BENCHMARKS_V2.0.md) | [Docs (EN)](docs/en/README.md) | [Docs (VI)](docs/vi/README.md)
+[English](README.md) | [Tiếng Việt](README_VI.md) | [v2.0 Baseline Benchmarks](docs/BENCHMARKS_V2.0.md) | [Docs (EN)](docs/en/README.md) | [Docs (VI)](docs/vi/README.md)
 
 [![Open In Colab (EN)](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_EN.ipynb)
 [![Open In Colab (VI)](https://img.shields.io/badge/Colab-Ti%E1%BA%BFng%20Vi%E1%BB%87t-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/GiangNhanNghia/NonNULL-Framework/blob/main/NonNULL_V2.1_Colab_VI.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24491428.svg)](https://doi.org/10.5281/zenodo.24491428)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **NonNULL Framework v2.1** (by **Giang Nhan Nghia**, *The NonNULL Project*) is a routing and inference upgrade over v2.0 with **100% API and checkpoint-format backward compatibility** for consumer 4-bit NF4 GPUs (`Llama-3.1-8B-Instruct`, `Qwen2.5-7B-Instruct`, `Mistral-7B-Instruct-v0.3`). It cuts over-refusal on benign borderline prompts without retraining the frozen v2.0 LoRA (`adapter_v20_lndpo190`, 550 bilingual samples < LIMA ceiling).
 
