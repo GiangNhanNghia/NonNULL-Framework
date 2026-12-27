@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use NonNULL Framework v2.0 in your research, please cite it as below."
-title: "NonNULL Framework v2.0: Controlled LLM Safety Alignment with Optimistic 1-Pass Hidden-State Routing & Low-Data Empathic LN-DPO"
-version: 2.0.0
-date-released: 2026-12-19
+message: "If you use NonNULL Framework in your research, please cite it using the Zenodo Concept DOI below (resolves to the latest release)."
+title: "NonNULL Framework v2.1: Controlled LLM Safety Alignment with OOF Hidden-State Routing, Grouped Batching & Frozen V2.0 LoRA"
+version: 2.1.0
+date-released: 2026-12-26
 doi: 10.5281/zenodo.24491428
 authors:
   - family-names: "Giang"

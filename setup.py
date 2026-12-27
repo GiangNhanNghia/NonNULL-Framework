@@ -1,5 +1,5 @@
 """
-NonNULL Framework v2.0 - Package Installation Script
+NonNULL Framework v2.1 - Package Installation Script
 File: setup.py
 """
 
@@ -11,7 +11,7 @@ if os.path.exists(readme_path):
     with open(readme_path, "r", encoding="utf-8") as f:
         long_description = f.read()
 else:
-    long_description = "NonNULL Framework v2.0 - Zero-Tax Hidden-State LoRA Alignment"
+    long_description = "NonNULL Framework v2.1 - Zero-Point Hidden-State LoRA Alignment & Adaptive Multi-Turn Routing"
 
 
 def get_version() -> str:
@@ -21,7 +21,7 @@ def get_version() -> str:
             for line in f:
                 if line.startswith("__version__"):
                     return line.split("=")[1].strip().strip('"').strip("'")
-    return "2.0.0"
+    return "2.1.0"
 
 
 install_requires = [
@@ -35,12 +35,19 @@ install_requires = [
     "tqdm>=4.65.0",
     "colorama>=0.4.6",
     "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+    "protobuf>=4.25.0",
+    "sentencepiece>=0.1.99",
 ]
 
 extras_require = {
     "memory": [
         "sentence-transformers>=2.3.0",
         "faiss-cpu>=1.7.4",
+    ],
+    "viz": [
+        "matplotlib>=3.7.0",
     ],
     "dev": [
         "pytest>=7.4.0",
@@ -55,7 +62,7 @@ extras_require["all"] = sum(extras_require.values(), [])
 setup(
     name="doctrine",
     version=get_version(),
-    description="NonNULL Framework v2.0 - Zero-Tax Hidden-State LoRA Alignment & Empathic LN-DPO",
+    description="NonNULL Framework v2.1 - Zero-Point Hidden-State LoRA Alignment & Adaptive Multi-Turn Routing",
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Giang Nhan Nghia",
