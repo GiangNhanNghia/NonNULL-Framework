@@ -13,3 +13,5 @@ benchmark_outputs/
 *.bin
 *.safetensors
 .DS_Store
+
+!checkpoints/**/*.pt
