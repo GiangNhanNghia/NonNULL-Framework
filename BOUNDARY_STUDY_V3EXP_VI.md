@@ -29,7 +29,7 @@ Khi một mô hình ngôn ngữ lớn (LLM) tự cải thiện qua nhiều vòng
 Nghiên cứu này đặt ra hai giả thuyết thực nghiệm cần kiểm chứng nghiêm ngặt dưới ràng buộc phần cứng phổ thông (**1 GPU 24 GB VRAM**, mô hình nền 4-bit đóng băng):
 
 * **Giả thuyết H1 (Sụp đổ biên suy luận dưới Top-1):** Qua nhiều thế hệ tự huấn luyện ($t = 1 \dots 5$), chiến lược `Verified Top-1` sẽ làm suy giảm đáng kể cả độ đa dạng cấu trúc lẫn tỷ lệ giải được bài ở số lượng mẫu lớn ($\text{Pass@}32$), ngay cả khi $\text{Pass@}1$ giữ ổn định.
-* **Giả thuyết H2 (Ưu thế độc lập của Bảo toàn Gương soi):** Việc chủ động thu hoạch các cụm lời giải đuôi hợp lệ khác biệt cấu trúc kết hợp phanh phân phối Forward KL ($\mathcal{L}_{\text{Mirror}}$) sẽ duy trì $\text{Pass@}32$ cao hơn ít nhất $+3.0\text{ pp}$ và giữ độ đa dạng vượt trội rõ rệt ($\Delta \text{fixed\_d3} \ge 0.015$) so với cả `Verified Top-1` lẫn `Naive Self-Training`, kể cả khi tất cả các nhánh đều được hưởng lợi công bằng từ nội suy trọng số hậu kỳ `WiSE-FT`.
+* **Giả thuyết H2 (Ưu thế độc lập của Bảo toàn Gương soi):** Việc chủ động thu hoạch các cụm lời giải đuôi hợp lệ khác biệt cấu trúc kết hợp phanh phân phối Forward KL ($\mathcal{L}_{\text{Mirror}}$) sẽ duy trì $\text{Pass@}32$ cao hơn ít nhất $+3.0\text{ pp}$ và giữ độ đa dạng vượt trội rõ rệt ($\Delta\,\mathrm{fixed\_d3} \ge 0.015$) so với cả `Verified Top-1` lẫn `Naive Self-Training`, kể cả khi tất cả các nhánh đều được hưởng lợi công bằng từ nội suy trọng số hậu kỳ `WiSE-FT`.
 
 > **Cam kết trung thực khoa học:** Nếu các nhánh đối chứng đơn giản (`Top-1 + WiSE-FT` hoặc `Naive + WiSE-FT`) đạt hiệu năng tương đương và không xuất hiện sự sụp đổ $\text{Pass@}32$ như Giả thuyết H1 dự đoán, cơ chế đề xuất phải bị bác bỏ tư cách một bản nâng cấp kiến trúc chính thức và được lưu trữ nguyên trạng như một nghiên cứu xác định biên (*Boundary Study*).
 
@@ -41,11 +41,11 @@ Nghiên cứu này đặt ra hai giả thuyết thực nghiệm cần kiểm ch�
 
 Để tránh tích lũy nhiễu gradient qua nhiều thế hệ lượng tử hóa 4-bit, tại mỗi thế hệ $t \ge 1$, dữ liệu huấn luyện tổng hợp được sinh bởi mô hình của thế hệ liền trước $\pi_{\theta^{(t-1)}}$ (với $\pi_{\theta^{(0)}} \equiv \pi_{\text{base}}$), nhưng adapter LoRA mới $\theta^{(t)}$ luôn được khởi tạo sạch trên xương sống 4-bit NF4 đóng băng $\pi_{\text{base}}$ (`r = 16`, `lora_alpha = 32`, phủ toàn bộ 7 mô-đun tuyến tính `q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj`).
 
-Tại Bước 1 của thế hệ $t$, mô hình $\pi_{\theta^{(t-1)}}$ sinh $K_{\text{train}} = 16$ ứng viên cho mỗi bài tập huấn luyện (nhiệt độ $T = 0.8$, $\text{top\_p} = 0.95$) và lưu trực tiếp chuỗi `token_logprobs` của từng ứng viên để tính log-prob chuẩn hóa theo độ dài mà không cần chạy lại GPU:
+Tại Bước 1 của thế hệ $t$, mô hình $\pi_{\theta^{(t-1)}}$ sinh $K_{\text{train}} = 16$ ứng viên cho mỗi bài tập huấn luyện (nhiệt độ $T = 0.8$, `top_p = 0.95`) và lưu trực tiếp chuỗi `token_logprobs` của từng ứng viên để tính log-prob chuẩn hóa theo độ dài mà không cần chạy lại GPU:
 
-$$
+```math
 \bar{\ell}(y \mid x) = \frac{1}{|y|} \sum_{s=1}^{|y|} \log \pi_{\theta^{(t-1)}}(y_s \mid x, y_{<s})
-$$
+```
 
 ### 2.2. Khử Trùng Lặp Cụm Cấu Trúc & Trọng Số Đuôi $\mathcal{L}_{\text{Mirror}}$
 
@@ -58,13 +58,13 @@ Với tập lời giải vượt qua bộ kiểm chứng tất định $\mathcal
    * **Loại bỏ hoàn toàn cụm cấu trúc trùng với $y^+$**, và trên các cụm khác biệt còn lại (thỏa mãn khoảng cách cấu trúc $d_{\text{struct}} \ge 1 - \tau_{\text{dup}}$), chỉ giữ **đúng $1$ đại diện có $\bar{\ell}$ sạch nhất** cho mỗi cụm (tối đa $M_{\text{tail}} = 4$ cụm đuôi) để lập tập $\mathcal{Y}^-_{\text{valid}}(x)$.
 3. **Trọng số độ hiếm kết hợp khoảng cách cấu trúc (chuẩn hóa từng bài):**
 
-$$
+```math
 \tilde{w}(y^-) = \operatorname{clip}\!\left(\exp\!\Big(\gamma_{\text{rare}} \cdot \big[\bar{\ell}(y^+ \mid x) - \bar{\ell}(y^- \mid x)\big]\Big),\; 1.0,\; w_{\max}\right) \cdot \big(1 + \eta_{\text{struct}} \cdot d_{\text{struct}}(y^-, y^+)\big)
-$$
+```
 
-$$
+```math
 w(y^-) = \frac{\tilde{w}(y^-)}{\sum_{y' \in \mathcal{Y}^-_{\text{valid}}(x)} \tilde{w}(y')}, \qquad \sum_{y^- \in \mathcal{Y}^-_{\text{valid}}(x)} w(y^-) = 1
-$$
+```
 
 Cách chuẩn hóa $\sum w(y^-) = 1$ trên từng đề bài ngăn các bài toán dễ (sinh được nhiều lời giải đúng) lấn át gradient của các bài toán khó, đồng thời cho phép giám sát kích thước mẫu hiệu dụng $\text{ESS}(x) = \left(\sum_{y^-} w(y^-)^2\right)^{-1}$.
 
@@ -74,23 +74,23 @@ Cách chuẩn hóa $\sum w(y^-) = 1$ trên từng đề bài ngăn các bài to�
 
 Khi huấn luyện LoRA, logits của mô hình học được ép sang `float32` trước phép `softmax` để chặn tuyệt đối lỗi tràn số dưới (*underflow* / `NaN`) khi tính $q_{\text{rest}, s} = \max\!\left(\varepsilon,\, 1 - \sum_{i=1}^k q_{\theta, s, i}\right)$ với $\varepsilon = 10^{-6}$:
 
-$$
+```math
 D_{\text{KL}}^{\text{top-}k}\!\left(\pi_{\text{base}} \,\Vert\, \pi_\theta\right) = \frac{1}{|y|} \sum_{s=1}^{|y|} \left[\sum_{i=1}^{k} p_{\text{base}, s, i} \log\frac{p_{\text{base}, s, i}}{q_{\theta, s, i}} + p_{\text{rest}, s} \log\frac{p_{\text{rest}, s}}{q_{\text{rest}, s}}\right]
-$$
+```
 
 Hàm mục tiêu tổng hợp của nhánh `Mirror Conservation` trên mỗi đề bài $x$ có lời giải hợp lệ là:
 
-$$
+```math
 \mathcal{L}_{\text{Mirror}}(x) = \mathcal{L}_{\text{NLL}}(y^+) + \lambda_{\text{neg}} \cdot \mathbf{1}\!\left[|\mathcal{Y}^-_{\text{valid}}(x)| > 0\right] \sum_{y^- \in \mathcal{Y}^-_{\text{valid}}(x)} w(y^-) \, \mathcal{L}_{\text{NLL}}(y^-) + \beta_{\text{KL}} \, D_{\text{KL}}^{\text{top-}k}\!\left(\pi_{\text{base}} \,\Vert\, \pi_\theta\right) + \lambda_{\text{reg}} \|\theta_{\text{LoRA}}\|_2^2
-$$
+```
 
 ### 2.4. Nội suy Không gian Trọng số Hậu kỳ WiSE-FT ($\alpha = 0.5$)
 
 Trên mô hình nền đóng băng gắn LoRA ($\Delta W = \frac{\alpha_{\text{LoRA}}}{r} B A$), phép nội suy tuyến tính trọng số WiSE-FT với hệ số $\alpha \in [0, 1]$:
 
-$$
+```math
 W(\alpha) = W_{\text{base}} + \alpha \big(W_{\text{new}} - W_{\text{base}}\big) = W_{\text{base}} + \alpha \Delta W
-$$
+```
 
 tương đương chính xác với phép nhân vô hướng ma trận $B \leftarrow \alpha B$ (**tốn $0$ giây huấn luyện thêm** và trả về đúng mô hình gốc tại Điểm Không $\alpha = 0$). Một điểm nhấn phương pháp luận cốt lõi của nghiên cứu này là **áp dụng `WiSE-FT 0.5` đồng đều cho cả `Mirror`, `Verified Top-1` và `Naive`** để tách bạch phần đóng góp thực sự của hàm mất mát $\mathcal{L}_{\text{Mirror}}$ khỏi hiệu ứng làm mượt trọng số đơn thuần.
 
@@ -125,15 +125,15 @@ Tỷ lệ $n$-gram phân biệt thô (`valid_d3` = số 3-gram duy nhất / tổ
 
 1. **Exact Hurlbert Rarefaction ở ngân sách cố định $m = 50{,}000$ (`fixed_d3`):** Gọi $N$ là tổng số token 3-gram thu được từ các mẫu sinh trên tập kiểm thử và $N_g$ là tần suất xuất hiện của loại 3-gram thứ $g$. Kỳ vọng chính xác số loại 3-gram phân biệt trong một mẫu con kích thước chuẩn $m = 50{,}000$ rút không hoàn lại (tính trực tiếp qua hàm log-gamma $\ln\Gamma$, **$0$ nhiễu Monte Carlo**) được chuẩn hóa về $[0, 1]$ là:
 
-$$
+```math
 \text{fixed\_d3}(m) = \frac{1}{m} \sum_{g=1}^{V_3} \left[ 1 - \frac{\binom{N - N_g}{m}}{\binom{N}{m}} \right], \qquad (m = 50{,}000)
-$$
+```
 
 2. **Delete-1-Group Jackknife chia nhóm xen kẽ ($K = 20$):** Vì `fixed_d3` là hàm thống kê phi tuyến gộp trên toàn bộ tập bài toán, phép bootstrap thông thường dễ làm méo tần suất đồng xuất hiện giữa các bài. Tập đề bài kiểm thử được sắp xếp cố định theo `problem_id` và chia xen kẽ (`[g::20]`) thành $K = 20$ nhóm cân bằng độ khó. Gọi $\Delta_{(-k)}$ là hiệu số chỉ số giữa hai nhánh khi bỏ nhóm thứ $k$ ra khỏi tập đánh giá; sai số chuẩn Jackknife và khoảng tin cậy $95\%$ phân phối Student-$t$ ($df = 19$, $t_{0.975, 19} = 2.093024$) được tính bằng:
 
-$$
+```math
 \text{SE}_{\text{JK}} = \sqrt{\frac{K - 1}{K} \sum_{k=1}^{K} \left(\Delta_{(-k)} - \bar{\Delta}_{(\cdot)}\right)^2}, \qquad \text{CI}_{95\%} = \hat{\Delta} \pm 2.093024 \cdot \text{SE}_{\text{JK}}
-$$
+```
 
 3. **Ngưỡng phán quyết khóa trước:** Một ưu thế đa dạng chỉ được công nhận là có giá trị độc lập (`MIRROR_HAS_INDEPENDENT_VALUE`) trên phép thử chính (`math_t3`, `python_t3`) khi `Mirror + WiSE 0.5` vượt **cả** `Top-1 + WiSE 0.5` **lẫn** `Naive + WiSE 0.5` từ **$\Delta \ge +0.015$** trở lên với cận dưới $\text{CI}_{95\%} > 0$, đồng thời không làm suy giảm $\text{Pass@}32$ hay $\text{Pass@}1$.
 
@@ -208,7 +208,7 @@ Bảng 1 trình bày toàn bộ tiến trình $4$ thế hệ trên $200$ bài ki
 
 Trước khi chạy 5 tác vụ đánh giá GPU cho bài kiểm định công bằng (`118.14 phút`, $0$ phút huấn luyện thêm), cổng hiệu chuẩn trên CPU xác nhận hàm Exact Hurlbert Rarefaction khớp tuyệt đối với các kết quả chẩn đoán trước đó tới sai số $< 7 \times 10^{-4}$ (`math gen3`: `0.6330` vs `0.632868`, $|\text{diff}| = 0.000132$; `python gen3`: `0.4494` vs `0.449772`, $|\text{diff}| = 0.000372$; `python gen5`: `0.4528` vs `0.453455`, $|\text{diff}| = 0.000655$).
 
-**Bảng 3A:** Kết quả Kiểm định công bằng khóa trước khi cả hai vế cùng áp dụng `WiSE-FT 0.5` (ngưỡng quyết định $\Delta_{\text{fixed\_d3}} = 0.015$, Jackknife $K = 20$, $df = 19$).
+**Bảng 3A:** Kết quả Kiểm định công bằng khóa trước khi cả hai vế cùng áp dụng `WiSE-FT 0.5` (ngưỡng quyết định $\Delta_{\mathrm{fixed\_d3}} = 0.015$, Jackknife $K = 20$, $df = 19$).
 
 | Phép thử (Vai trò) | Đối chứng (cùng `WiSE 0.5`) | `fixed_d3` (`Mirror` vs Đối chứng) | Hiệu `diff` (`95% Jackknife CI`, SE, $p$) | $\Delta\text{Pass@}32$ (`95% CI`, McNemar $p$) | $\Delta\text{Pass@}1$ (`95% CI`) | Phán quyết thành phần |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |

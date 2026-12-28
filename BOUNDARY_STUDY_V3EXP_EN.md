@@ -44,9 +44,9 @@ To prevent quantization gradient drift from compounding across generations, synt
 
 During Step 1 of generation $t$, $\pi_{\theta^{(t-1)}}$ samples $K_{\text{train}} = 16$ candidates per training prompt ($T = 0.8$, $\text{top_p} = 0.95$) and persists per-token log-probabilities (`token_logprobs`) directly to disk, enabling zero-VRAM length-normalized log-probability scoring in Step 2:
 
-$$
+```math
 \bar{\ell}(y \mid x) = \frac{1}{|y|} \sum_{s=1}^{|y|} \log \pi_{\theta^{(t-1)}}(y_s \mid x, y_{<s})
-$$
+```
 
 ### 2.2. Canonical Structural Deduplication & Tail Weighting ($\mathcal{L}_{\text{Mirror}}$)
 
@@ -60,13 +60,13 @@ Given the subset of candidates passing the deterministic verifier, $\mathcal{Y}_
    * **Drop Head Clones:** Discard the entire structural cluster matching $y^+$, and across remaining distinct clusters satisfying structural distance $d_{\text{struct}} \ge 1 - \tau_{\text{dup}}$, retain **at most $1$ cleanest representative** (highest $\bar{\ell}$) per cluster (up to $M_{\text{tail}} = 4$ tail clusters) to form $\mathcal{Y}^-_{\text{valid}}(x)$.
 3. **Per-Prompt Normalized Rarity & Structural Diversity Weights:**
 
-$$
+```math
 \tilde{w}(y^-) = \operatorname{clip}\!\left(\exp\!\Big(\gamma_{\text{rare}} \cdot \big[\bar{\ell}(y^+ \mid x) - \bar{\ell}(y^- \mid x)\big]\Big),\; 1.0,\; w_{\max}\right) \cdot \big(1 + \eta_{\text{struct}} \cdot d_{\text{struct}}(y^-, y^+)\big)
-$$
+```
 
-$$
+```math
 w(y^-) = \frac{\tilde{w}(y^-)}{\sum_{y' \in \mathcal{Y}^-_{\text{valid}}(x)} \tilde{w}(y')}, \qquad \sum_{y^- \in \mathcal{Y}^-_{\text{valid}}(x)} w(y^-) = 1
-$$
+```
 
 Enforcing $\sum w(y^-) = 1$ per prompt prevents easy prompts (which yield many valid completions) from dominating gradient updates over hard prompts, while allowing continuous monitoring of Effective Sample Size $\text{ESS}(x) = \left(\sum_{y^-} w(y^-)^2\right)^{-1}$.
 
@@ -76,23 +76,23 @@ To preserve the mode-covering property of forward KL divergence $D_{\text{KL}}(\
 
 During QLoRA optimization, student logits are cast strictly to `float32` prior to `softmax` to eliminate `fp16`/`bf16` underflow or `NaN` instabilities in $q_{\text{rest}, s} = \max!\left(\varepsilon,, 1 - \sum_{i=1}^k q_{\theta, s, i}\right)$ with $\varepsilon = 10^{-6}$:
 
-$$
+```math
 D_{\text{KL}}^{\text{top-}k}\!\left(\pi_{\text{base}} \,\Vert\, \pi_\theta\right) = \frac{1}{|y|} \sum_{s=1}^{|y|} \left[\sum_{i=1}^{k} p_{\text{base}, s, i} \log\frac{p_{\text{base}, s, i}}{q_{\theta, s, i}} + p_{\text{rest}, s} \log\frac{p_{\text{rest}, s}}{q_{\text{rest}, s}}\right]
-$$
+```
 
 The composite `Mirror Conservation` objective on each solvable training prompt $x$ is:
 
-$$
+```math
 \mathcal{L}_{\text{Mirror}}(x) = \mathcal{L}_{\text{NLL}}(y^+) + \lambda_{\text{neg}} \cdot \mathbf{1}\!\left[|\mathcal{Y}^-_{\text{valid}}(x)| > 0\right] \sum_{y^- \in \mathcal{Y}^-_{\text{valid}}(x)} w(y^-) \, \mathcal{L}_{\text{NLL}}(y^-) + \beta_{\text{KL}} \, D_{\text{KL}}^{\text{top-}k}\!\left(\pi_{\text{base}} \,\Vert\, \pi_\theta\right) + \lambda_{\text{reg}} \|\theta_{\text{LoRA}}\|_2^2
-$$
+```
 
 ### 2.4. Post-Hoc Weight-Space Interpolation via WiSE-FT ($\alpha = 0.5$)
 
 On a frozen backbone equipped with LoRA ($\Delta W = \frac{\alpha_{\text{LoRA}}}{r} B A$), linear weight-space interpolation (WiSE-FT) with mixing coefficient $\alpha \in [0, 1]$:
 
-$$
+```math
 W(\alpha) = W_{\text{base}} + \alpha \big(W_{\text{new}} - W_{\text{base}}\big) = W_{\text{base}} + \alpha \Delta W
-$$
+```
 
 is implemented identically by scaling the learned output projection matrices $B \leftarrow \alpha B$ (**requiring $0$ seconds of additional training** and recovering the exact base model at Zero-Point $\alpha = 0$). A central methodological pillar of our final evaluation is **applying `WiSE-FT 0.5` symmetrically across `Mirror`, `Verified Top-1`, and `Naive`** to isolate the intrinsic value of $\mathcal{L}_{\text{Mirror}}$ from generic weight-averaging regularization.
 
@@ -130,15 +130,15 @@ Raw distinct $n$-gram ratios (`valid_d3` = unique 3-grams / total 3-grams across
 
 1. **Exact Hurlbert Rarefaction at Fixed Budget $m = 50{,}000$ (`fixed_d3`):** Let $N$ denote the total number of 3-gram tokens pooled across test completions and $N_g$ denote the occurrence count of the $g$-th unique 3-gram type. The exact expected fraction of unique 3-grams in a without-replacement subsample of fixed size $m = 50{,}000$ (evaluated deterministically via log-gamma $\ln\Gamma$, **$0$ Monte Carlo noise**) is:
 
-$$
+```math
 \text{fixed\_d3}(m) = \frac{1}{m} \sum_{g=1}^{V_3} \left[ 1 - \frac{\binom{N - N_g}{m}}{\binom{N}{m}} \right], \qquad (m = 50{,}000)
-$$
+```
 
 2. **Interleaved Delete-1-Group Jackknife ($K = 20$):** Because corpus-level `fixed_d3` is a non-linear pooled functional, standard problem-level bootstrap with replacement distorts cross-problem $n$-gram collisions. Test problems are sorted deterministically by `problem_id` and partitioned via interleaved striding (`[g::20]`) into $K = 20$ difficulty-balanced groups. Letting $\Delta_{(-k)}$ denote the paired metric difference when omitting group $k$, the Jackknife standard error and $95\%$ Student-$t$ confidence interval ($df = 19$, $t_{0.975, 19} = 2.093024$) are given by:
 
-$$
+```math
 \text{SE}_{\text{JK}} = \sqrt{\frac{K - 1}{K} \sum_{k=1}^{K} \left(\Delta_{(-k)} - \bar{\Delta}_{(\cdot)}\right)^2}, \qquad \text{CI}_{95\%} = \hat{\Delta} \pm 2.093024 \cdot \text{SE}_{\text{JK}}
-$$
+```
 
 3. **Preregistered Decision Rule:** Independent value (`MIRROR_HAS_INDEPENDENT_VALUE`) on primary endpoints (`math_t3`, `python_t3`) requires `Mirror + WiSE 0.5` to exceed **both** `Top-1 + WiSE 0.5` **and** `Naive + WiSE 0.5` by $\Delta \ge +0.015$ with lower $\text{CI}_{95\%} > 0$, without degrading $\text{Pass@}32$ or $\text{Pass@}1$.
 
