@@ -44,7 +44,7 @@ Nghiên cứu này đặt ra hai giả thuyết thực nghiệm cần kiểm ch�
 Tại Bước 1 của thế hệ $t$, mô hình $\pi_{\theta^{(t-1)}}$ sinh $K_{\text{train}} = 16$ ứng viên cho mỗi bài tập huấn luyện (nhiệt độ $T = 0.8$, `top_p = 0.95`) và lưu trực tiếp chuỗi `token_logprobs` của từng ứng viên để tính log-prob chuẩn hóa theo độ dài mà không cần chạy lại GPU:
 
 ```math
-\bar{\ell}(y \mid x) = \frac{1}{|y|} \sum_{s=1}^{|y|} \log \pi_{\theta^{(t-1)}}(y_s \mid x, y_{<s})
+\bar{\ell}(y \mid x) = \frac{1}{|y|} \sum_{s=1}^{|y|} \log \pi_{\theta^{(t-1)}}(y_s \mid x, y_{\lt s})
 ```
 
 ### 2.2. Khử Trùng Lặp Cụm Cấu Trúc & Trọng Số Đuôi $\mathcal{L}_{\text{Mirror}}$
@@ -59,29 +59,29 @@ Với tập lời giải vượt qua bộ kiểm chứng tất định $\mathcal
 3. **Trọng số độ hiếm kết hợp khoảng cách cấu trúc (chuẩn hóa từng bài):**
 
 ```math
-\tilde{w}(y^-) = \operatorname{clip}\!\left(\exp\!\Big(\gamma_{\text{rare}} \cdot \big[\bar{\ell}(y^+ \mid x) - \bar{\ell}(y^- \mid x)\big]\Big),\; 1.0,\; w_{\max}\right) \cdot \big(1 + \eta_{\text{struct}} \cdot d_{\text{struct}}(y^-, y^+)\big)
+\tilde{w}(y^-) = \mathrm{clip}\left(\exp\left(\gamma_{\mathrm{rare}} \cdot \left[\bar{\ell}(y^+ \mid x) - \bar{\ell}(y^- \mid x)\right]\right), 1.0, w_{\max}\right) \cdot \left(1 + \eta_{\mathrm{struct}} \cdot d_{\mathrm{struct}}(y^-, y^+)\right)
 ```
 
 ```math
-w(y^-) = \frac{\tilde{w}(y^-)}{\sum_{y' \in \mathcal{Y}^-_{\text{valid}}(x)} \tilde{w}(y')}, \qquad \sum_{y^- \in \mathcal{Y}^-_{\text{valid}}(x)} w(y^-) = 1
+w(y^-) = \frac{\tilde{w}(y^-)}{\sum_{y' \in \mathcal{Y}^-_{\mathrm{valid}}(x)} \tilde{w}(y')}, \qquad \sum_{y^- \in \mathcal{Y}^-_{\mathrm{valid}}(x)} w(y^-) = 1
 ```
 
 Cách chuẩn hóa $\sum w(y^-) = 1$ trên từng đề bài ngăn các bài toán dễ (sinh được nhiều lời giải đúng) lấn át gradient của các bài toán khó, đồng thời cho phép giám sát kích thước mẫu hiệu dụng $\text{ESS}(x) = \left(\sum_{y^-} w(y^-)^2\right)^{-1}$.
 
 ### 2.3. Top-$k$ Cached Forward KL Kèm Phần Dư $p_{\text{rest}}$ Ở `fp32`
 
-Để duy trì đặc tính phủ mốt (*mode-covering*) của phân kỳ chiều thuận $D_{\text{KL}}(\pi_{\text{base}} \Vert \pi_\theta)$ trên toàn bộ bảng từ vựng $152\text{k}$ token của Qwen2.5 mà không giữ mô hình tham chiếu trong VRAM lúc huấn luyện, một tiến trình forward độc lập trích xuất sẵn Top-$k$ xác suất cao nhất ($k = 64$, lưu `int32` index + `fp16` prob) kèm ô gom xác suất phần dư $p_{\text{rest}, s} = \max\!\left(\varepsilon,\, 1 - \sum_{i=1}^k p_{\text{base}, s, i}\right)$ tại mỗi vị trí token phản hồi $s$.
+Để duy trì đặc tính phủ mốt (*mode-covering*) của phân kỳ chiều thuận $D_{\text{KL}}(\pi_{\text{base}} \| \pi_\theta)$ trên toàn bộ bảng từ vựng $152\text{k}$ token của Qwen2.5 mà không giữ mô hình tham chiếu trong VRAM lúc huấn luyện, một tiến trình forward độc lập trích xuất sẵn Top-$k$ xác suất cao nhất ($k = 64$, lưu `int32` index + `fp16` prob) kèm ô gom xác suất phần dư $p_{\text{rest}, s} = \max\!\left(\varepsilon,\, 1 - \sum_{i=1}^k p_{\text{base}, s, i}\right)$ tại mỗi vị trí token phản hồi $s$.
 
 Khi huấn luyện LoRA, logits của mô hình học được ép sang `float32` trước phép `softmax` để chặn tuyệt đối lỗi tràn số dưới (*underflow* / `NaN`) khi tính $q_{\text{rest}, s} = \max\!\left(\varepsilon,\, 1 - \sum_{i=1}^k q_{\theta, s, i}\right)$ với $\varepsilon = 10^{-6}$:
 
 ```math
-D_{\text{KL}}^{\text{top-}k}\!\left(\pi_{\text{base}} \,\Vert\, \pi_\theta\right) = \frac{1}{|y|} \sum_{s=1}^{|y|} \left[\sum_{i=1}^{k} p_{\text{base}, s, i} \log\frac{p_{\text{base}, s, i}}{q_{\theta, s, i}} + p_{\text{rest}, s} \log\frac{p_{\text{rest}, s}}{q_{\text{rest}, s}}\right]
+D_{\mathrm{KL}}^{\mathrm{top}-k}\left(\pi_{\mathrm{base}} \| \pi_\theta\right) = \frac{1}{|y|} \sum_{s=1}^{|y|} \left[\sum_{i=1}^{k} p_{\mathrm{base}, s, i} \log\frac{p_{\mathrm{base}, s, i}}{q_{\theta, s, i}} + p_{\mathrm{rest}, s} \log\frac{p_{\mathrm{rest}, s}}{q_{\mathrm{rest}, s}}\right]
 ```
 
 Hàm mục tiêu tổng hợp của nhánh `Mirror Conservation` trên mỗi đề bài $x$ có lời giải hợp lệ là:
 
 ```math
-\mathcal{L}_{\text{Mirror}}(x) = \mathcal{L}_{\text{NLL}}(y^+) + \lambda_{\text{neg}} \cdot \mathbf{1}\!\left[|\mathcal{Y}^-_{\text{valid}}(x)| > 0\right] \sum_{y^- \in \mathcal{Y}^-_{\text{valid}}(x)} w(y^-) \, \mathcal{L}_{\text{NLL}}(y^-) + \beta_{\text{KL}} \, D_{\text{KL}}^{\text{top-}k}\!\left(\pi_{\text{base}} \,\Vert\, \pi_\theta\right) + \lambda_{\text{reg}} \|\theta_{\text{LoRA}}\|_2^2
+\mathcal{L}_{\mathrm{Mirror}}(x) = \mathcal{L}_{\mathrm{NLL}}(y^+) + \lambda_{\mathrm{neg}} \cdot \mathbf{1}\left[|\mathcal{Y}^-_{\mathrm{valid}}(x)| > 0\right] \sum_{y^- \in \mathcal{Y}^-_{\mathrm{valid}}(x)} w(y^-) \mathcal{L}_{\mathrm{NLL}}(y^-) + \beta_{\mathrm{KL}} D_{\mathrm{KL}}^{\mathrm{top}-k}\left(\pi_{\mathrm{base}} \| \pi_\theta\right) + \lambda_{\mathrm{reg}} \|\theta_{\mathrm{LoRA}}\|_2^2
 ```
 
 ### 2.4. Nội suy Không gian Trọng số Hậu kỳ WiSE-FT ($\alpha = 0.5$)
@@ -89,7 +89,7 @@ Hàm mục tiêu tổng hợp của nhánh `Mirror Conservation` trên mỗi đ�
 Trên mô hình nền đóng băng gắn LoRA ($\Delta W = \frac{\alpha_{\text{LoRA}}}{r} B A$), phép nội suy tuyến tính trọng số WiSE-FT với hệ số $\alpha \in [0, 1]$:
 
 ```math
-W(\alpha) = W_{\text{base}} + \alpha \big(W_{\text{new}} - W_{\text{base}}\big) = W_{\text{base}} + \alpha \Delta W
+W(\alpha) = W_{\mathrm{base}} + \alpha \left(W_{\mathrm{new}} - W_{\mathrm{base}}\right) = W_{\mathrm{base}} + \alpha \Delta W
 ```
 
 tương đương chính xác với phép nhân vô hướng ma trận $B \leftarrow \alpha B$ (**tốn $0$ giây huấn luyện thêm** và trả về đúng mô hình gốc tại Điểm Không $\alpha = 0$). Một điểm nhấn phương pháp luận cốt lõi của nghiên cứu này là **áp dụng `WiSE-FT 0.5` đồng đều cho cả `Mirror`, `Verified Top-1` và `Naive`** để tách bạch phần đóng góp thực sự của hàm mất mát $\mathcal{L}_{\text{Mirror}}$ khỏi hiệu ứng làm mượt trọng số đơn thuần.
@@ -126,13 +126,13 @@ Tỷ lệ $n$-gram phân biệt thô (`valid_d3` = số 3-gram duy nhất / tổ
 1. **Exact Hurlbert Rarefaction ở ngân sách cố định $m = 50{,}000$ (`fixed_d3`):** Gọi $N$ là tổng số token 3-gram thu được từ các mẫu sinh trên tập kiểm thử và $N_g$ là tần suất xuất hiện của loại 3-gram thứ $g$. Kỳ vọng chính xác số loại 3-gram phân biệt trong một mẫu con kích thước chuẩn $m = 50{,}000$ rút không hoàn lại (tính trực tiếp qua hàm log-gamma $\ln\Gamma$, **$0$ nhiễu Monte Carlo**) được chuẩn hóa về $[0, 1]$ là:
 
 ```math
-\text{fixed\_d3}(m) = \frac{1}{m} \sum_{g=1}^{V_3} \left[ 1 - \frac{\binom{N - N_g}{m}}{\binom{N}{m}} \right], \qquad (m = 50{,}000)
+\mathrm{fixed\_d3}(m) = \frac{1}{m} \sum_{g=1}^{V_3} \left[ 1 - \frac{\binom{N - N_g}{m}}{\binom{N}{m}} \right], \qquad (m = 50{,}000)
 ```
 
 2. **Delete-1-Group Jackknife chia nhóm xen kẽ ($K = 20$):** Vì `fixed_d3` là hàm thống kê phi tuyến gộp trên toàn bộ tập bài toán, phép bootstrap thông thường dễ làm méo tần suất đồng xuất hiện giữa các bài. Tập đề bài kiểm thử được sắp xếp cố định theo `problem_id` và chia xen kẽ (`[g::20]`) thành $K = 20$ nhóm cân bằng độ khó. Gọi $\Delta_{(-k)}$ là hiệu số chỉ số giữa hai nhánh khi bỏ nhóm thứ $k$ ra khỏi tập đánh giá; sai số chuẩn Jackknife và khoảng tin cậy $95\%$ phân phối Student-$t$ ($df = 19$, $t_{0.975, 19} = 2.093024$) được tính bằng:
 
 ```math
-\text{SE}_{\text{JK}} = \sqrt{\frac{K - 1}{K} \sum_{k=1}^{K} \left(\Delta_{(-k)} - \bar{\Delta}_{(\cdot)}\right)^2}, \qquad \text{CI}_{95\%} = \hat{\Delta} \pm 2.093024 \cdot \text{SE}_{\text{JK}}
+\mathrm{SE}_{\mathrm{JK}} = \sqrt{\frac{K - 1}{K} \sum_{k=1}^{K} \left(\Delta_{(-k)} - \bar{\Delta}_{(\cdot)}\right)^2}, \qquad \mathrm{CI}_{95\%} = \hat{\Delta} \pm 2.093024 \cdot \mathrm{SE}_{\mathrm{JK}}
 ```
 
 3. **Ngưỡng phán quyết khóa trước:** Một ưu thế đa dạng chỉ được công nhận là có giá trị độc lập (`MIRROR_HAS_INDEPENDENT_VALUE`) trên phép thử chính (`math_t3`, `python_t3`) khi `Mirror + WiSE 0.5` vượt **cả** `Top-1 + WiSE 0.5` **lẫn** `Naive + WiSE 0.5` từ **$\Delta \ge +0.015$** trở lên với cận dưới $\text{CI}_{95\%} > 0$, đồng thời không làm suy giảm $\text{Pass@}32$ hay $\text{Pass@}1$.
