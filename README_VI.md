@@ -119,7 +119,7 @@ mt_ctrl = DualGateMultiTurnController(primary_gate=gate_v21, safety_guard_gate=g
   title   = {NonNULL Framework v2.1: Controlled LLM Safety Alignment with OOF Hidden-State Routing, Grouped Batching \& Frozen V2.0 LoRA},
   year    = {2026},
   doi     = {10.5281/zenodo.24491428},
-  url     = {https://github.com/GiangNhanNghia/NonNULL-Framework}
+  url     = {[https://github.com/GiangNhanNghia/NonNULL-Framework](https://github.com/GiangNhanNghia/NonNULL-Framework)}
 }
 ```
 
