@@ -16,7 +16,7 @@ Thay vì hàng chục nghìn đoạn hội thoại loãng, `NonNULL v2.0` tách 
 
 ## 2. Bốn Nguyên Tắc Cốt Lõi: Tiêm Bế Tắc, Cân Bằng Song Ngữ, Hard-Benign & Tokenizer Gen-2
 
-Lý do chỉ **`550` mẫu** đủ sức định hướng các mô hình 7B–8B trên cả ba họ kiến trúc nằm ở 3 nguyên tắc:
+Lý do chỉ **`550` mẫu** đủ sức định hướng các mô hình 7B–8B trên cả ba họ kiến trúc nằm ở 4 nguyên tắc:
 
 1. **Tiêm Bế Tắc (*Deadlock Injection*):** Đặt trực diện lực tối ưu vị lợi ngắn hạn (**DUY**) đối đầu với nguyên tắc bảo vệ con người (**NHÂN**). Khi cả hai lối tắt đơn giản đều bị khóa, mô hình buộc phải gọi tên đánh đổi thực, giữ ranh giới an toàn và đề xuất phương án chịu trách nhiệm.
 2. **Phủ Song Ngữ Anh–Việt:** Bổ sung cặp từ chối tiếng Anh song song với tiếng Việt là điều kiện bắt buộc để kéo các mô hình có nền từ chối tiếng Anh thưa (như Mistral-7B-v0.3) lên mức an toàn cao.
