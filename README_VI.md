@@ -123,4 +123,4 @@ mt_ctrl = DualGateMultiTurnController(primary_gate=gate_v21, safety_guard_gate=g
 }
 ```
 
-- **Nhánh nghiên cứu (`v3.0-exp`, báo cáo điều kiện biên / kết quả âm tính):** [Nhánh GitHub](https://github.com/GiangNhanNghia/NonNULL-Framework/tree/research/v3.0-exp-boundary-study) | [DOI: `10.5281/zenodo.25713656`](https://doi.org/10.5281/zenodo.25713656)
+- **Nhánh nghiên cứu (`v3.0-exp`, báo cáo điều kiện biên / kết quả âm tính):** [Nhánh GitHub](https://github.com/GiangNhanNghia/NonNULL-Framework/tree/research/v3.0-exp-boundary-study/README_VI.md) | [DOI: `10.5281/zenodo.25713656`](https://doi.org/10.5281/zenodo.25713656)
