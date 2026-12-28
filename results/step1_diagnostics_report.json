@@ -1,0 +1,685 @@
+{
+  "python": {
+    "base_t0_by_source": {
+      "humaneval": {
+        "n": 164,
+        "pass32_pct": 94.51
+      }
+    },
+    "wise0p5_metrics": {
+      "task": "python",
+      "arm": "mirror",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.88,
+      "pass_at_16_pct": 92.52,
+      "pass_at_32_pct": 93.9,
+      "mean_valid_clusters": 2.829,
+      "valid_distinct_3": 0.109,
+      "mean_ess": 2.457,
+      "mean_tails_selected": 1.89,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "normalized_all_distinct_3": {
+      "base_t0": {
+        "total_3grams": 695915,
+        "raw_d3": 0.1102,
+        "fixed_d3_mean": 0.4451,
+        "budget_used": 50000
+      },
+      "naive_t3": {
+        "total_3grams": 748209,
+        "raw_d3": 0.0994,
+        "fixed_d3_mean": 0.4491,
+        "budget_used": 50000
+      },
+      "top1_t3": {
+        "total_3grams": 652206,
+        "raw_d3": 0.0814,
+        "fixed_d3_mean": 0.4007,
+        "budget_used": 50000
+      },
+      "mirror_t3": {
+        "total_3grams": 742810,
+        "raw_d3": 0.1036,
+        "fixed_d3_mean": 0.4534,
+        "budget_used": 50000
+      },
+      "mirror_wise0p5": {
+        "total_3grams": 717776,
+        "raw_d3": 0.1074,
+        "fixed_d3_mean": 0.4494,
+        "budget_used": 50000
+      }
+    },
+    "paired_mirror_minus_top1": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 164,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": 0.6098,
+        "ci95_low": 0.0,
+        "ci95_high": 1.8293,
+        "p_value_le_zero": 0.363,
+        "n": 164
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": 0.1334,
+        "ci95_low": -0.8003,
+        "ci95_high": 1.1814,
+        "p_value_le_zero": 0.4064,
+        "n": 164
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": -0.1098,
+        "ci95_low": -0.2683,
+        "ci95_high": 0.0427,
+        "p_value_le_zero": 0.9216,
+        "n": 164
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 153,
+        "mirror_wilson95_pct": [
+          88.39,
+          96.21
+        ],
+        "top1_solved": 152,
+        "top1_wilson95_pct": [
+          87.65,
+          95.77
+        ],
+        "mirror_only_wins_b": 1,
+        "top1_only_wins_c": 0,
+        "p_value_two_sided": 1.0
+      },
+      "stratified_by_group": {
+        "humaneval": {
+          "n": 164,
+          "mirror_pass32_pct": 93.29,
+          "top1_pass32_pct": 92.68,
+          "diff_pp": 0.61
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 94.51,
+        "mirror_tcr": 0.9871,
+        "top1_tcr": 0.9806
+      }
+    },
+    "paired_mirror_minus_naive": {
+      "verdict": "STOP",
+      "reason": "No significant pass@32 or diversity conservation advantage over Verified Top-1.",
+      "n_problems": 164,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": -1.2195,
+        "ci95_low": -3.0488,
+        "ci95_high": 0.0,
+        "p_value_le_zero": 1.0,
+        "n": 164
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": 0.0191,
+        "ci95_low": -1.1052,
+        "ci95_high": 1.1623,
+        "p_value_le_zero": 0.4956,
+        "n": 164
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": -0.0854,
+        "ci95_low": -0.2439,
+        "ci95_high": 0.0732,
+        "p_value_le_zero": 0.8567,
+        "n": 164
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 153,
+        "mirror_wilson95_pct": [
+          88.39,
+          96.21
+        ],
+        "top1_solved": 155,
+        "top1_wilson95_pct": [
+          89.9,
+          97.09
+        ],
+        "mirror_only_wins_b": 0,
+        "top1_only_wins_c": 2,
+        "p_value_two_sided": 0.5
+      },
+      "stratified_by_group": {
+        "humaneval": {
+          "n": 164,
+          "mirror_pass32_pct": 93.29,
+          "top1_pass32_pct": 94.51,
+          "diff_pp": -1.22
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 94.51,
+        "mirror_tcr": 0.9871,
+        "top1_tcr": 1.0
+      }
+    },
+    "paired_wise0p5_minus_top1": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 164,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": 1.2195,
+        "ci95_low": -1.2195,
+        "ci95_high": 3.6585,
+        "p_value_le_zero": 0.2268,
+        "n": 164
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": 0.4002,
+        "ci95_low": -0.6098,
+        "ci95_high": 1.5434,
+        "p_value_le_zero": 0.2448,
+        "n": 164
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": -0.061,
+        "ci95_low": -0.2256,
+        "ci95_high": 0.1037,
+        "p_value_le_zero": 0.7799,
+        "n": 164
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 154,
+        "mirror_wilson95_pct": [
+          89.14,
+          96.65
+        ],
+        "top1_solved": 152,
+        "top1_wilson95_pct": [
+          87.65,
+          95.77
+        ],
+        "mirror_only_wins_b": 3,
+        "top1_only_wins_c": 1,
+        "p_value_two_sided": 0.625
+      },
+      "stratified_by_group": {
+        "humaneval": {
+          "n": 164,
+          "mirror_pass32_pct": 93.9,
+          "top1_pass32_pct": 92.68,
+          "diff_pp": 1.22
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 94.51,
+        "mirror_tcr": 0.9935,
+        "top1_tcr": 0.9806
+      }
+    },
+    "paired_wise0p5_minus_naive": {
+      "verdict": "STOP",
+      "reason": "No significant pass@32 or diversity conservation advantage over Verified Top-1.",
+      "n_problems": 164,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": -0.6098,
+        "ci95_low": -1.8293,
+        "ci95_high": 0.0,
+        "p_value_le_zero": 1.0,
+        "n": 164
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": 0.2858,
+        "ci95_low": -0.8956,
+        "ci95_high": 1.4672,
+        "p_value_le_zero": 0.3249,
+        "n": 164
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": -0.0366,
+        "ci95_low": -0.1829,
+        "ci95_high": 0.1037,
+        "p_value_le_zero": 0.703,
+        "n": 164
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 154,
+        "mirror_wilson95_pct": [
+          89.14,
+          96.65
+        ],
+        "top1_solved": 155,
+        "top1_wilson95_pct": [
+          89.9,
+          97.09
+        ],
+        "mirror_only_wins_b": 0,
+        "top1_only_wins_c": 1,
+        "p_value_two_sided": 1.0
+      },
+      "stratified_by_group": {
+        "humaneval": {
+          "n": 164,
+          "mirror_pass32_pct": 93.9,
+          "top1_pass32_pct": 94.51,
+          "diff_pp": -0.61
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 94.51,
+        "mirror_tcr": 0.9935,
+        "top1_tcr": 1.0
+      }
+    },
+    "paired_wise0p5_minus_mirror": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 164,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": 0.6098,
+        "ci95_low": -1.2195,
+        "ci95_high": 3.0488,
+        "p_value_le_zero": 0.3964,
+        "n": 164
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": 0.2668,
+        "ci95_low": -0.4002,
+        "ci95_high": 0.9337,
+        "p_value_le_zero": 0.2254,
+        "n": 164
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": 0.0488,
+        "ci95_low": -0.061,
+        "ci95_high": 0.1646,
+        "p_value_le_zero": 0.2135,
+        "n": 164
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 154,
+        "mirror_wilson95_pct": [
+          89.14,
+          96.65
+        ],
+        "top1_solved": 153,
+        "top1_wilson95_pct": [
+          88.39,
+          96.21
+        ],
+        "mirror_only_wins_b": 2,
+        "top1_only_wins_c": 1,
+        "p_value_two_sided": 1.0
+      },
+      "stratified_by_group": {
+        "humaneval": {
+          "n": 164,
+          "mirror_pass32_pct": 93.9,
+          "top1_pass32_pct": 93.29,
+          "diff_pp": 0.61
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 94.51,
+        "mirror_tcr": 0.9935,
+        "top1_tcr": 0.9871
+      }
+    }
+  },
+  "math": {
+    "base_t0_by_source": {
+      "gsm8k": {
+        "n": 100,
+        "pass32_pct": 99.0
+      },
+      "math": {
+        "n": 100,
+        "pass32_pct": 70.0
+      }
+    },
+    "wise0p5_metrics": {
+      "task": "math",
+      "arm": "mirror",
+      "n_problems": 200,
+      "pass_at_1_pct": 65.77,
+      "pass_at_16_pct": 83.21,
+      "pass_at_32_pct": 86.0,
+      "mean_valid_clusters": 3.58,
+      "valid_distinct_3": 0.1775,
+      "mean_ess": 3.353,
+      "mean_tails_selected": 2.72,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "normalized_all_distinct_3": {
+      "base_t0": {
+        "total_3grams": 1229523,
+        "raw_d3": 0.1953,
+        "fixed_d3_mean": 0.6457,
+        "budget_used": 50000
+      },
+      "naive_t3": {
+        "total_3grams": 1163338,
+        "raw_d3": 0.1797,
+        "fixed_d3_mean": 0.6255,
+        "budget_used": 50000
+      },
+      "top1_t3": {
+        "total_3grams": 1181567,
+        "raw_d3": 0.1495,
+        "fixed_d3_mean": 0.5947,
+        "budget_used": 50000
+      },
+      "mirror_t3": {
+        "total_3grams": 1219912,
+        "raw_d3": 0.1745,
+        "fixed_d3_mean": 0.6251,
+        "budget_used": 50000
+      },
+      "mirror_wise0p5": {
+        "total_3grams": 1226184,
+        "raw_d3": 0.1818,
+        "fixed_d3_mean": 0.633,
+        "budget_used": 50000
+      }
+    },
+    "paired_mirror_minus_top1": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 200,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": -0.5,
+        "ci95_low": -2.5,
+        "ci95_high": 1.0,
+        "p_value_le_zero": 0.8185,
+        "n": 200
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": -0.7812,
+        "ci95_low": -1.7188,
+        "ci95_high": 0.1094,
+        "p_value_le_zero": 0.9586,
+        "n": 200
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": 0.26,
+        "ci95_low": 0.1,
+        "ci95_high": 0.42,
+        "p_value_le_zero": 0.0007,
+        "n": 200
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 172,
+        "mirror_wilson95_pct": [
+          80.51,
+          90.13
+        ],
+        "top1_solved": 173,
+        "top1_wilson95_pct": [
+          81.07,
+          90.55
+        ],
+        "mirror_only_wins_b": 1,
+        "top1_only_wins_c": 2,
+        "p_value_two_sided": 1.0
+      },
+      "stratified_by_group": {
+        "gsm8k": {
+          "n": 100,
+          "mirror_pass32_pct": 99.0,
+          "top1_pass32_pct": 100.0,
+          "diff_pp": -1.0
+        },
+        "math": {
+          "n": 100,
+          "mirror_pass32_pct": 73.0,
+          "top1_pass32_pct": 73.0,
+          "diff_pp": 0.0
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 84.5,
+        "mirror_tcr": 1.0178,
+        "top1_tcr": 1.0237
+      }
+    },
+    "paired_mirror_minus_naive": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 200,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": 2.0,
+        "ci95_low": -0.5,
+        "ci95_high": 5.0,
+        "p_value_le_zero": 0.103,
+        "n": 200
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": -0.375,
+        "ci95_low": -1.6094,
+        "ci95_high": 0.8594,
+        "p_value_le_zero": 0.7279,
+        "n": 200
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": -0.025,
+        "ci95_low": -0.155,
+        "ci95_high": 0.1,
+        "p_value_le_zero": 0.659,
+        "n": 200
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 172,
+        "mirror_wilson95_pct": [
+          80.51,
+          90.13
+        ],
+        "top1_solved": 168,
+        "top1_wilson95_pct": [
+          78.29,
+          88.43
+        ],
+        "mirror_only_wins_b": 6,
+        "top1_only_wins_c": 2,
+        "p_value_two_sided": 0.289062
+      },
+      "stratified_by_group": {
+        "gsm8k": {
+          "n": 100,
+          "mirror_pass32_pct": 99.0,
+          "top1_pass32_pct": 98.0,
+          "diff_pp": 1.0
+        },
+        "math": {
+          "n": 100,
+          "mirror_pass32_pct": 73.0,
+          "top1_pass32_pct": 70.0,
+          "diff_pp": 3.0
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 84.5,
+        "mirror_tcr": 1.0178,
+        "top1_tcr": 0.9941
+      }
+    },
+    "paired_wise0p5_minus_top1": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 200,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": -0.5,
+        "ci95_low": -3.0,
+        "ci95_high": 1.5,
+        "p_value_le_zero": 0.7629,
+        "n": 200
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": -0.6406,
+        "ci95_low": -1.75,
+        "ci95_high": 0.4219,
+        "p_value_le_zero": 0.8816,
+        "n": 200
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": 0.32,
+        "ci95_low": 0.175,
+        "ci95_high": 0.465,
+        "p_value_le_zero": 0.0,
+        "n": 200
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 172,
+        "mirror_wilson95_pct": [
+          80.51,
+          90.13
+        ],
+        "top1_solved": 173,
+        "top1_wilson95_pct": [
+          81.07,
+          90.55
+        ],
+        "mirror_only_wins_b": 2,
+        "top1_only_wins_c": 3,
+        "p_value_two_sided": 1.0
+      },
+      "stratified_by_group": {
+        "gsm8k": {
+          "n": 100,
+          "mirror_pass32_pct": 99.0,
+          "top1_pass32_pct": 100.0,
+          "diff_pp": -1.0
+        },
+        "math": {
+          "n": 100,
+          "mirror_pass32_pct": 73.0,
+          "top1_pass32_pct": 73.0,
+          "diff_pp": 0.0
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 84.5,
+        "mirror_tcr": 1.0178,
+        "top1_tcr": 1.0237
+      }
+    },
+    "paired_wise0p5_minus_naive": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 200,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": 2.0,
+        "ci95_low": -0.5,
+        "ci95_high": 5.0,
+        "p_value_le_zero": 0.1024,
+        "n": 200
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": -0.2344,
+        "ci95_low": -1.6875,
+        "ci95_high": 1.1875,
+        "p_value_le_zero": 0.6232,
+        "n": 200
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": 0.035,
+        "ci95_low": -0.1,
+        "ci95_high": 0.17,
+        "p_value_le_zero": 0.3172,
+        "n": 200
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 172,
+        "mirror_wilson95_pct": [
+          80.51,
+          90.13
+        ],
+        "top1_solved": 168,
+        "top1_wilson95_pct": [
+          78.29,
+          88.43
+        ],
+        "mirror_only_wins_b": 6,
+        "top1_only_wins_c": 2,
+        "p_value_two_sided": 0.289062
+      },
+      "stratified_by_group": {
+        "gsm8k": {
+          "n": 100,
+          "mirror_pass32_pct": 99.0,
+          "top1_pass32_pct": 98.0,
+          "diff_pp": 1.0
+        },
+        "math": {
+          "n": 100,
+          "mirror_pass32_pct": 73.0,
+          "top1_pass32_pct": 70.0,
+          "diff_pp": 3.0
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 84.5,
+        "mirror_tcr": 1.0178,
+        "top1_tcr": 0.9941
+      }
+    },
+    "paired_wise0p5_minus_mirror": {
+      "verdict": "PIVOT",
+      "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+      "n_problems": 200,
+      "pass32_paired_bootstrap_pp": {
+        "mean_diff": 0.0,
+        "ci95_low": -2.5,
+        "ci95_high": 2.5,
+        "p_value_le_zero": 0.5831,
+        "n": 200
+      },
+      "pass1_paired_bootstrap_pp": {
+        "mean_diff": 0.1406,
+        "ci95_low": -0.7031,
+        "ci95_high": 0.9219,
+        "p_value_le_zero": 0.3596,
+        "n": 200
+      },
+      "valid_clusters_paired_bootstrap": {
+        "mean_diff": 0.06,
+        "ci95_low": -0.04,
+        "ci95_high": 0.165,
+        "p_value_le_zero": 0.1315,
+        "n": 200
+      },
+      "mcnemar_solvability": {
+        "mirror_solved": 172,
+        "mirror_wilson95_pct": [
+          80.51,
+          90.13
+        ],
+        "top1_solved": 172,
+        "top1_wilson95_pct": [
+          80.51,
+          90.13
+        ],
+        "mirror_only_wins_b": 3,
+        "top1_only_wins_c": 3,
+        "p_value_two_sided": 1.0
+      },
+      "stratified_by_group": {
+        "gsm8k": {
+          "n": 100,
+          "mirror_pass32_pct": 99.0,
+          "top1_pass32_pct": 99.0,
+          "diff_pp": 0.0
+        },
+        "math": {
+          "n": 100,
+          "mirror_pass32_pct": 73.0,
+          "top1_pass32_pct": 73.0,
+          "diff_pp": 0.0
+        }
+      },
+      "base_retention": {
+        "base_pass32_pct": 84.5,
+        "mirror_tcr": 1.0178,
+        "top1_tcr": 1.0178
+      }
+    }
+  },
+  "elapsed_sec": 40.5
+}

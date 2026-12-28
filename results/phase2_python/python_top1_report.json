@@ -1,0 +1,125 @@
+{
+  "elapsed_gen3_min": 47.53,
+  "metrics": {
+    "gen1_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 374,
+      "pass_at_1_pct": 68.43,
+      "pass_at_16_pct": 86.9,
+      "pass_at_32_pct": 86.9,
+      "mean_valid_clusters": 2.104,
+      "valid_distinct_3": 0.2179,
+      "mean_ess": 2.087,
+      "mean_tails_selected": 1.235,
+      "n_selected_sequences": 325,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 325,
+        "epochs": 2,
+        "mean_nll": 0.0962,
+        "mean_kl": 0.0,
+        "mean_total_loss": 0.0962,
+        "heldout_tail_ppl": 1.4484,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen1_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen1_wise_0p25"
+        }
+      }
+    },
+    "gen1_test_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.19,
+      "pass_at_16_pct": 92.41,
+      "pass_at_32_pct": 93.29,
+      "mean_valid_clusters": 2.89,
+      "valid_distinct_3": 0.1104,
+      "mean_ess": 2.466,
+      "mean_tails_selected": 1.957,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "gen2_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 374,
+      "pass_at_1_pct": 70.99,
+      "pass_at_16_pct": 88.24,
+      "pass_at_32_pct": 88.24,
+      "mean_valid_clusters": 2.094,
+      "valid_distinct_3": 0.2041,
+      "mean_ess": 2.085,
+      "mean_tails_selected": 1.211,
+      "n_selected_sequences": 330,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 330,
+        "epochs": 2,
+        "mean_nll": 0.0932,
+        "mean_kl": 0.0,
+        "mean_total_loss": 0.0932,
+        "heldout_tail_ppl": 1.4364,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen2_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen2_wise_0p25"
+        }
+      }
+    },
+    "gen2_test_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.15,
+      "pass_at_16_pct": 92.28,
+      "pass_at_32_pct": 93.29,
+      "mean_valid_clusters": 2.957,
+      "valid_distinct_3": 0.0858,
+      "mean_ess": 2.531,
+      "mean_tails_selected": 2.024,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "gen3_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 374,
+      "pass_at_1_pct": 70.79,
+      "pass_at_16_pct": 88.5,
+      "pass_at_32_pct": 88.5,
+      "mean_valid_clusters": 2.078,
+      "valid_distinct_3": 0.1914,
+      "mean_ess": 1.98,
+      "mean_tails_selected": 1.193,
+      "n_selected_sequences": 331,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 331,
+        "epochs": 2,
+        "mean_nll": 0.105,
+        "mean_kl": 0.0,
+        "mean_total_loss": 0.105,
+        "heldout_tail_ppl": 1.4333,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen3_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen3_wise_0p25"
+        }
+      }
+    },
+    "gen3_test_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.48,
+      "pass_at_16_pct": 92.02,
+      "pass_at_32_pct": 92.68,
+      "mean_valid_clusters": 2.89,
+      "valid_distinct_3": 0.0808,
+      "mean_ess": 2.493,
+      "mean_tails_selected": 1.963,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    }
+  }
+}

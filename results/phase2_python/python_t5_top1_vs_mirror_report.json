@@ -1,0 +1,310 @@
+{
+  "task": "python",
+  "elapsed_cell4_min": 92.83,
+  "metrics_t4_t5": {
+    "arm_top1/gen4_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 374,
+      "pass_at_1_pct": 71.27,
+      "pass_at_16_pct": 88.77,
+      "pass_at_32_pct": 88.77,
+      "mean_valid_clusters": 1.936,
+      "valid_distinct_3": 0.1767,
+      "mean_ess": 1.977,
+      "mean_tails_selected": 1.048,
+      "n_selected_sequences": 332,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 332,
+        "epochs": 2,
+        "mean_nll": 0.0971,
+        "mean_kl": 0.0,
+        "mean_total_loss": 0.0971,
+        "heldout_tail_ppl": 1.4285,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen4_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen4_wise_0p25"
+        }
+      }
+    },
+    "arm_top1/gen4_test_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.74,
+      "pass_at_16_pct": 91.8,
+      "pass_at_32_pct": 92.68,
+      "mean_valid_clusters": 2.909,
+      "valid_distinct_3": 0.08,
+      "mean_ess": 2.536,
+      "mean_tails_selected": 1.982,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "arm_top1/gen5_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 374,
+      "pass_at_1_pct": 70.94,
+      "pass_at_16_pct": 87.97,
+      "pass_at_32_pct": 87.97,
+      "mean_valid_clusters": 1.912,
+      "valid_distinct_3": 0.1711,
+      "mean_ess": 1.937,
+      "mean_tails_selected": 1.032,
+      "n_selected_sequences": 329,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 329,
+        "epochs": 2,
+        "mean_nll": 0.1003,
+        "mean_kl": 0.0,
+        "mean_total_loss": 0.1003,
+        "heldout_tail_ppl": 1.4495,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen5_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_top1/adapter_v3_gen5_wise_0p25"
+        }
+      }
+    },
+    "arm_top1/gen5_test_metrics.json": {
+      "task": "python",
+      "arm": "top1",
+      "n_problems": 164,
+      "pass_at_1_pct": 78.14,
+      "pass_at_16_pct": 92.13,
+      "pass_at_32_pct": 93.29,
+      "mean_valid_clusters": 2.835,
+      "valid_distinct_3": 0.0809,
+      "mean_ess": 2.397,
+      "mean_tails_selected": 1.902,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "arm_mirror/gen4_metrics.json": {
+      "task": "python",
+      "arm": "mirror",
+      "n_problems": 374,
+      "pass_at_1_pct": 72.09,
+      "pass_at_16_pct": 89.04,
+      "pass_at_32_pct": 89.04,
+      "mean_valid_clusters": 2.008,
+      "valid_distinct_3": 0.1945,
+      "mean_ess": 1.906,
+      "mean_tails_selected": 1.118,
+      "n_selected_sequences": 751,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 751,
+        "epochs": 2,
+        "mean_nll": 0.1293,
+        "mean_kl": 0.0544,
+        "mean_total_loss": 0.0703,
+        "heldout_tail_ppl": 1.4454,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_mirror/adapter_v3_gen4_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_mirror/adapter_v3_gen4_wise_0p25"
+        }
+      }
+    },
+    "arm_mirror/gen4_test_metrics.json": {
+      "task": "python",
+      "arm": "mirror",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.61,
+      "pass_at_16_pct": 92.14,
+      "pass_at_32_pct": 93.29,
+      "mean_valid_clusters": 2.866,
+      "valid_distinct_3": 0.1058,
+      "mean_ess": 2.552,
+      "mean_tails_selected": 1.933,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "arm_mirror/gen5_metrics.json": {
+      "task": "python",
+      "arm": "mirror",
+      "n_problems": 374,
+      "pass_at_1_pct": 71.54,
+      "pass_at_16_pct": 88.77,
+      "pass_at_32_pct": 88.77,
+      "mean_valid_clusters": 2.021,
+      "valid_distinct_3": 0.195,
+      "mean_ess": 1.874,
+      "mean_tails_selected": 1.134,
+      "n_selected_sequences": 756,
+      "n_real_anchors_added": 0,
+      "training": {
+        "n_sequences": 756,
+        "epochs": 2,
+        "mean_nll": 0.1314,
+        "mean_kl": 0.055,
+        "mean_total_loss": 0.0717,
+        "heldout_tail_ppl": 1.4435,
+        "wise_ft_adapters": {
+          "0.5": "results/v3.0/phase2_python/arm_mirror/adapter_v3_gen5_wise_0p5",
+          "0.25": "results/v3.0/phase2_python/arm_mirror/adapter_v3_gen5_wise_0p25"
+        }
+      }
+    },
+    "arm_mirror/gen5_test_metrics.json": {
+      "task": "python",
+      "arm": "mirror",
+      "n_problems": 164,
+      "pass_at_1_pct": 77.8,
+      "pass_at_16_pct": 91.51,
+      "pass_at_32_pct": 92.07,
+      "mean_valid_clusters": 2.927,
+      "valid_distinct_3": 0.1036,
+      "mean_ess": 2.649,
+      "mean_tails_selected": 2.006,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    },
+    "arm_mirror/gen5_wise0p5_test_metrics.json": {
+      "task": "python",
+      "arm": "mirror",
+      "n_problems": 164,
+      "pass_at_1_pct": 78.2,
+      "pass_at_16_pct": 92.47,
+      "pass_at_32_pct": 93.29,
+      "mean_valid_clusters": 2.823,
+      "valid_distinct_3": 0.1087,
+      "mean_ess": 2.437,
+      "mean_tails_selected": 1.89,
+      "n_selected_sequences": 0,
+      "n_real_anchors_added": 0
+    }
+  },
+  "normalized_d3_t5": {
+    "base_t0": {
+      "total_3grams": 695915,
+      "raw_d3": 0.1102,
+      "fixed_d3_mean": 0.4451
+    },
+    "top1_t5": {
+      "total_3grams": 653691,
+      "raw_d3": 0.0815,
+      "fixed_d3_mean": 0.4025
+    },
+    "mirror_t5": {
+      "total_3grams": 756323,
+      "raw_d3": 0.1031,
+      "fixed_d3_mean": 0.4578
+    },
+    "mirror_t5_wise": {
+      "total_3grams": 728394,
+      "raw_d3": 0.1074,
+      "fixed_d3_mean": 0.4528
+    }
+  },
+  "paired_mirror_t5_minus_top1_t5": {
+    "verdict": "PIVOT",
+    "reason": "Positive directional signal, but below strict Go threshold or CI crosses 0; tune lambda_neg/beta_kl.",
+    "n_problems": 164,
+    "pass32_paired_bootstrap_pp": {
+      "mean_diff": -1.2195,
+      "ci95_low": -3.0488,
+      "ci95_high": 0.0,
+      "p_value_le_zero": 1.0,
+      "n": 164
+    },
+    "pass1_paired_bootstrap_pp": {
+      "mean_diff": -0.343,
+      "ci95_low": -1.4101,
+      "ci95_high": 0.7622,
+      "p_value_le_zero": 0.7433,
+      "n": 164
+    },
+    "valid_clusters_paired_bootstrap": {
+      "mean_diff": 0.0915,
+      "ci95_low": -0.0671,
+      "ci95_high": 0.2561,
+      "p_value_le_zero": 0.1441,
+      "n": 164
+    },
+    "mcnemar_solvability": {
+      "mirror_solved": 151,
+      "mirror_wilson95_pct": [
+        86.91,
+        95.31
+      ],
+      "top1_solved": 153,
+      "top1_wilson95_pct": [
+        88.39,
+        96.21
+      ],
+      "mirror_only_wins_b": 0,
+      "top1_only_wins_c": 2,
+      "p_value_two_sided": 0.5
+    },
+    "stratified_by_group": {
+      "humaneval": {
+        "n": 164,
+        "mirror_pass32_pct": 92.07,
+        "top1_pass32_pct": 93.29,
+        "diff_pp": -1.22
+      }
+    },
+    "base_retention": {
+      "base_pass32_pct": 94.51,
+      "mirror_tcr": 0.9742,
+      "top1_tcr": 0.9871
+    }
+  },
+  "paired_wise0p5_t5_minus_top1_t5": {
+    "verdict": "STOP",
+    "reason": "No significant pass@32 or diversity conservation advantage over Verified Top-1.",
+    "n_problems": 164,
+    "pass32_paired_bootstrap_pp": {
+      "mean_diff": 0.0,
+      "ci95_low": -1.8293,
+      "ci95_high": 1.8293,
+      "p_value_le_zero": 0.6531,
+      "n": 164
+    },
+    "pass1_paired_bootstrap_pp": {
+      "mean_diff": 0.0572,
+      "ci95_low": -1.1814,
+      "ci95_high": 1.3529,
+      "p_value_le_zero": 0.4664,
+      "n": 164
+    },
+    "valid_clusters_paired_bootstrap": {
+      "mean_diff": -0.0122,
+      "ci95_low": -0.1829,
+      "ci95_high": 0.1524,
+      "p_value_le_zero": 0.5689,
+      "n": 164
+    },
+    "mcnemar_solvability": {
+      "mirror_solved": 153,
+      "mirror_wilson95_pct": [
+        88.39,
+        96.21
+      ],
+      "top1_solved": 153,
+      "top1_wilson95_pct": [
+        88.39,
+        96.21
+      ],
+      "mirror_only_wins_b": 1,
+      "top1_only_wins_c": 1,
+      "p_value_two_sided": 1.0
+    },
+    "stratified_by_group": {
+      "humaneval": {
+        "n": 164,
+        "mirror_pass32_pct": 93.29,
+        "top1_pass32_pct": 93.29,
+        "diff_pp": 0.0
+      }
+    },
+    "base_retention": {
+      "base_pass32_pct": 94.51,
+      "mirror_tcr": 0.9871,
+      "top1_tcr": 0.9871
+    }
+  }
+}
