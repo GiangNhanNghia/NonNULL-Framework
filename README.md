@@ -6,6 +6,7 @@
 
 - **Author:** Giang Nhan Nghia (*The NonNULL Project*)
 - **Ecosystem Repository:** https://github.com/GiangNhanNghia/NonNULL-Framework
+- **Study DOI (`v3.0-exp`):** https://doi.org/10.5281/zenodo.25713656
 - **Production Framework (Concept DOI):** https://doi.org/10.5281/zenodo.24491428 (`v2.1.0`: `10.5281/zenodo.25687779`, `v2.0`: `10.5281/zenodo.25441284`)
 - **Completion Date:** December 24, 2026
 - **Preregistered Verdict:** `SMALL_OR_UNCLEAR`
