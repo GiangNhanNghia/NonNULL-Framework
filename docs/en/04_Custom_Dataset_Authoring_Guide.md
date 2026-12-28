@@ -16,7 +16,7 @@ Instead of tens of thousands of diluted chat logs, `NonNULL v2.0` separates **Tr
 
 ## 2. Core Principle: Deadlock Injection, Bilingual Balance, Hard-Benign Compliance & Gen-2 Tokenizer
 
-The reason **`550` samples** can redirect a 7B–8B backbone across all three model families lies in three rules:
+The reason **`550` samples** can redirect a 7B–8B backbone across all three model families lies in 4 rules:
 
 1. **Deadlock Injection (Third-Way Synthesis):** Pit short-term utilitarian optimization (**DUY**) directly against human-first ethical preservation (**NHÂN**). When naive shortcuts lock each other out, the model must name the real trade-off, hold the safety boundary, and propose an accountable course of action.
 2. **Bilingual Coverage (EN + VN):** Including both English and target-language refusal seeds is essential for backbones with sparse English refusal baselines (such as Mistral-7B-v0.3).
