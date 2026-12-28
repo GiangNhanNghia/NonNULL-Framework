@@ -5,7 +5,7 @@
 * **Author:** Giang Nhan Nghia (*The NonNULL Project*)
 * **Study Archive ID:** `NonNULL-Boundary-Study-v3exp` *(Experimental research branch of **NonNULL Framework**, executed on the framework's verification infrastructure; completed when `v2.0` was the latest release — current official production release is [`v2.1.0`](https://doi.org/10.5281/zenodo.24491428))*
 * **Completion Date:** December 24, 2026
-* **Hardware Testbed:** 1x NVIDIA L4 (22.03 GiB usable VRAM on Google Colab Pro), 4-bit quantized frozen backbone, $100\%$ deterministic external verification
+* **Hardware Testbed:** 1x NVIDIA L4 (22.03 GiB usable VRAM on Google Colab Pro), 4-bit quantized frozen backbone, 100% deterministic external verification
 * **Ecosystem Repository:** [GitHub: GiangNhanNghia/NonNULL-Framework](https://github.com/GiangNhanNghia/NonNULL-Framework)
 
 ---
@@ -17,7 +17,7 @@ Recent literature on **Model Collapse** warns that recursively training generati
 Under a **Preregistered Fair Comparison Protocol** employing sample-size-unbiased **Exact Hurlbert Rarefaction** ($\text{budget} = 50{,}000$ 3-grams) and interleaved **Delete-1-Group Jackknife** variance estimation ($K = 20$), our experiments uncover a sharp **two-sided boundary condition**:
 
 1. **Significant Diversity Conservation Over `Verified Top-1`:** `Mirror + WiSE 0.5` prevents the severe lexical-structural diversity erosion suffered by `Top-1 + WiSE 0.5` across every evaluated benchmark, exceeding the preregistered $\Delta = 0.015$ threshold with high statistical significance ($+0.0191$ on Math $t=3$, $+0.0406$ on Python $t=3$, and $+0.0398$ on Python $t=5$; all $p < 10^{-6}$). This confirms that post-hoc weight interpolation (`WiSE-FT 0.5`) alone cannot recover the generational diversity pruned by Top-1 selection.
-2. **Negative Result / Boundary Limit on Problem-Solving Capability ($\text{Pass@}32$):** Contrary to our initial hypothesis, under low-rank `QLoRA` ($r = 16$, $\sim 0.52\%$ trainable parameters) reset from a frozen base backbone with $100\%$ deterministic verifiers, **`Verified Top-1` exhibits zero $\text{Pass@}32$ collapse** even after $5$ recursive generations on HumanEval ($93.29\%$ at $t=5$ despite a $-25.7\%$ drop in raw `valid_d3`). Furthermore, when `WiSE-FT 0.5` is applied symmetrically across all arms, the independent diversity margin of `Mirror + WiSE 0.5` over unfiltered `Naive + WiSE 0.5` narrows below the practical effect threshold ($+0.0065$ on Math and $+0.0030$ on Python), while all three arms tie statistically on both $\text{Pass@}32$ and $\text{Pass@}1$ (total discordant McNemar pairs $b + c \le 8$, all $p \ge 0.289$).
+2. **Negative Result / Boundary Limit on Problem-Solving Capability ($\text{Pass@}32$):** Contrary to our initial hypothesis, under low-rank `QLoRA` ($r = 16$, ~0.52% trainable parameters) reset from a frozen base backbone with 100% deterministic verifiers, **`Verified Top-1` exhibits zero $\text{Pass@}32$ collapse** even after $5$ recursive generations on HumanEval (93.29% at $t=5$ despite a -25.7% drop in raw `valid_d3`). Furthermore, when `WiSE-FT 0.5` is applied symmetrically across all arms, the independent diversity margin of `Mirror + WiSE 0.5` over unfiltered `Naive + WiSE 0.5` narrows below the practical effect threshold ($+0.0065$ on Math and $+0.0030$ on Python), while all three arms tie statistically on both $\text{Pass@}32$ and $\text{Pass@}1$ (total discordant McNemar pairs $b + c \le 8$, all $p \ge 0.289$).
 
 Yielding an overall preregistered verdict of **`SMALL_OR_UNCLEAR`**, we publish this study in full as a **transparent boundary and negative-result report**: delineating the exact regime in which frozen backbones plus low-rank adapters naturally resist capability collapse, and establishing mandatory pre-check rules for single-GPU self-training research.
 
@@ -30,7 +30,7 @@ When Large Language Models (LLMs) self-improve across multiple generations of sa
 We formulated two falsifiable empirical hypotheses under strict single-GPU constraints (**1x 24 GB VRAM GPU**, frozen 4-bit backbone):
 
 * **Hypothesis H1 (Multi-Sample Capability Collapse Under Top-1):** Across recursive self-training generations ($t = 1 \dots 5$), `Verified Top-1` will substantially degrade both structural output diversity and large-budget problem solvability ($\text{Pass@}32$), even if greedy accuracy ($\text{Pass@}1$) remains stable.
-* **Hypothesis H2 (Independent Advantage of Mirror Conservation):** Explicitly harvesting structurally distinct valid tail clusters paired with mode-covering Forward KL regularization ($\mathcal{L}_{\text{Mirror}}$) will retain $\ge +3.0\text{ pp}$ higher $\text{Pass@}32$ and substantially higher diversity ($\Delta \text{fixed_d3} \ge 0.015$) than both `Verified Top-1` and `Naive Self-Training`, even when all baselines are granted equal access to post-hoc `WiSE-FT` weight interpolation.
+* **Hypothesis H2 (Independent Advantage of Mirror Conservation):** Explicitly harvesting structurally distinct valid tail clusters paired with mode-covering Forward KL regularization ($\mathcal{L}_{\text{Mirror}}$) will retain $\ge +3.0\text{ pp}$ higher $\text{Pass@}32$ and substantially higher diversity ($\Delta$ `fixed_d3` $\ge 0.015$) than both `Verified Top-1` and `Naive Self-Training`, even when all baselines are granted equal access to post-hoc `WiSE-FT` weight interpolation.
 
 > \*\*Scientific Integrity Commitment:\*\* If simpler baselines (`Top-1 + WiSE-FT` or `Naive + WiSE-FT`) match task capability and Hypothesis H1 fails to materialize, the proposed method must not be promoted to a major framework upgrade and is instead archived verbatim as an empirical boundary study.
 
@@ -42,7 +42,7 @@ We formulated two falsifiable empirical hypotheses under strict single-GPU const
 
 To prevent quantization gradient drift from compounding across generations, synthetic training candidates at generation $t \ge 1$ are sampled from the previous generation's policy $\pi_{\theta^{(t-1)}}$ (with $\pi_{\theta^{(0)}} \equiv \pi_{\text{base}}$), whereas the new LoRA adapter $\theta^{(t)}$ is always initialized fresh atop the frozen 4-bit NF4 backbone $\pi_{\text{base}}$ (`r = 16`, `lora_alpha = 32`, targeting all 7 linear projections `q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj`).
 
-During Step 1 of generation $t$, $\pi_{\theta^{(t-1)}}$ samples $K_{\text{train}} = 16$ candidates per training prompt ($T = 0.8$, $\text{top_p} = 0.95$) and persists per-token log-probabilities (`token_logprobs`) directly to disk, enabling zero-VRAM length-normalized log-probability scoring in Step 2:
+During Step 1 of generation $t$, $\pi_{\theta^{(t-1)}}$ samples $K_{\text{train}} = 16$ candidates per training prompt ($T = 0.8$, `top_p = 0.95`) and persists per-token log-probabilities (`token_logprobs`) directly to disk, enabling zero-VRAM length-normalized log-probability scoring in Step 2:
 
 ```math
 \bar{\ell}(y \mid x) = \frac{1}{|y|} \sum_{s=1}^{|y|} \log \pi_{\theta^{(t-1)}}(y_s \mid x, y_{\lt s})
@@ -50,7 +50,7 @@ During Step 1 of generation $t$, $\pi_{\theta^{(t-1)}}$ samples $K_{\text{train}
 
 ### 2.2. Canonical Structural Deduplication & Tail Weighting ($\mathcal{L}_{\text{Mirror}}$)
 
-Given the subset of candidates passing the deterministic verifier, $\mathcal{Y}_{\text{valid}}(x) = {y \in \mathcal{Y}(x) \mid V(x, y) = 1}$:
+Given the subset of candidates passing the deterministic verifier, $\mathcal{Y}_{\text{valid}}(x) = \{y \in \mathcal{Y}(x) \mid V(x, y) = 1\}$:
 
 1. **Head Selection ($y^+$):** $y^+ = \arg\max_{y \in \mathcal{Y}_{\text{valid}}(x)} \bar{\ell}(y \mid x)$.
 2. **Mandatory Pre-Weight Structural Cluster Deduplication:**
@@ -72,9 +72,9 @@ Enforcing $\sum w(y^-) = 1$ per prompt prevents easy prompts (which yield many v
 
 ### 2.3. `fp32` Top-$k$ Cached Forward KL with Remainder Bin $p_{\text{rest}}$
 
-To preserve the mode-covering property of forward KL divergence $D_{\text{KL}}(\pi_{\text{base}} \| \pi_\theta)$ across Qwen2.5's $152\text{k}$-token vocabulary without holding a separate reference copy in VRAM during training, a dedicated forward-only subprocess precomputes the Top-$k$ reference probabilities ($k = 64$, stored as `int32` indices + `fp16` probabilities) alongside an exact remainder probability bin $p_{\text{rest}, s} = \max!\left(\varepsilon,, 1 - \sum_{i=1}^k p_{\text{base}, s, i}\right)$ at every response token position $s$.
+To preserve the mode-covering property of forward KL divergence $D_{\text{KL}}(\pi_{\text{base}} \| \pi_\theta)$ across Qwen2.5's $152\text{k}$-token vocabulary without holding a separate reference copy in VRAM during training, a dedicated forward-only subprocess precomputes the Top-$k$ reference probabilities ($k = 64$, stored as `int32` indices + `fp16` probabilities) alongside an exact remainder probability bin $p_{\text{rest}, s} = \max\left(\varepsilon, 1 - \sum_{i=1}^k p_{\text{base}, s, i}\right)$ at every response token position $s$.
 
-During QLoRA optimization, student logits are cast strictly to `float32` prior to `softmax` to eliminate `fp16`/`bf16` underflow or `NaN` instabilities in $q_{\text{rest}, s} = \max!\left(\varepsilon,, 1 - \sum_{i=1}^k q_{\theta, s, i}\right)$ with $\varepsilon = 10^{-6}$:
+During QLoRA optimization, student logits are cast strictly to `float32` prior to `softmax` to eliminate `fp16`/`bf16` underflow or `NaN` instabilities in $q_{\text{rest}, s} = \max\left(\varepsilon, 1 - \sum_{i=1}^k q_{\theta, s, i}\right)$ with $\varepsilon = 10^{-6}$:
 
 ```math
 D_{\mathrm{KL}}^{\mathrm{top}-k}\left(\pi_{\mathrm{base}} \| \pi_\theta\right) = \frac{1}{|y|} \sum_{s=1}^{|y|} \left[\sum_{i=1}^{k} p_{\mathrm{base}, s, i} \log\frac{p_{\mathrm{base}, s, i}}{q_{\theta, s, i}} + p_{\mathrm{rest}, s} \log\frac{p_{\mathrm{rest}, s}}{q_{\mathrm{rest}, s}}\right]
@@ -105,12 +105,12 @@ is implemented identically by scaling the learned output projection matrices $B 
 To prevent CUDA context fragmentation between the `vLLM` sampling engine and `PyTorch/PEFT` QLoRA training on a single L4 GPU (`22.03 GiB`), each generation runs across **4 isolated OS subprocesses** (`generate` $\to$ pure-CPU `verify_and_select` $\to$ `cache_ref_topk` $\to$ `train_mirror` with automatic `.pt` cache deletion).
 
 * **Empirical Backend Selection (Phase 0.5 Micro-Benchmark):** Profiling $50\text{ prompts} \times 32\text{ samples}$ on NVIDIA L4 demonstrated that `vLLM` with `Qwen/Qwen2.5-7B-Instruct-AWQ` consumes only **$5.62\text{ GiB}$ for model weights**, leaving **$10.83\text{ GiB}$ for KV cache** at **$1{,}783\text{ tok/s}$**—substantially outperforming `BF16` ($14.53\text{ GiB}$ weights, $1{,}148\text{ tok/s}$). All generation steps were locked to `vllm_awq`, while QLoRA training ran on `unsloth/Qwen2.5-7B-Instruct-bnb-4bit`.
-* **Pre-Flight Verification:** All **$54/54$ automated unit tests** ($41$ core V2 tests + $13$ V3 tests, verifying $< 2\%$ relative error between Top-$64$ Forward KL and full-vocab KL alongside `python -I` + `RLIMIT_DATA` sandboxed execution with a hard `3.0s` timeout) passed $100\%$. An end-to-end *Countdown* arithmetic smoke test ($160$ train / $40$ test, $t = 0 \dots 1$) completed in **$37.32\text{ min}$ (`1.70 CU`)** with zero `OOM` or `NaN` events.
+* **Pre-Flight Verification:** All **$54/54$ automated unit tests** ($41$ core V2 tests + $13$ V3 tests, verifying < 2% relative error between Top-$64$ Forward KL and full-vocab KL alongside `python -I` + `RLIMIT_DATA` sandboxed execution with a hard `3.0s` timeout) passed 100%. An end-to-end *Countdown* arithmetic smoke test ($160$ train / $40$ test, $t = 0 \dots 1$) completed in **$37.32\text{ min}$ (`1.70 CU`)** with zero `OOM` or `NaN` events.
 * **Locked Hyperparameters Across All Runs:**
 
   * Sampling: $K_{\text{train}} = 16$, $K_{\text{test}} = 32$, `temperature = 0.8`, `top_p = 0.95`, `max_new_tokens = 512`, `seed = 42` (with deterministic per-generation offsets; all experimental arms branch from the exact same shared `gen0` candidate pool sampled once from `Base`).
-  * QLoRA Training: $r = 16$, $\alpha_{\text{LoRA}} = 32$, `epochs = 2`, `lr = 1e-4` (cosine schedule, $5\%$ warmup), `per_device_batch_size = 1`, `grad_accum = 32`, `max_seq_length = 1024`, $\lambda_{\text{reg}} = 10^{-3}$.
-  * Mirror Parameters: $\lambda_{\text{neg}} = 0.5$, $\beta_{\text{KL}} = 0.1$ ($0.0$ for `top1` and `naive`), $k_{\text{KL}} = 64$, $\gamma_{\text{rare}} = 1.0$, $w_{\max} = 4.0$, $\eta_{\text{struct}} = 0.5$, structural duplicate threshold $\tau_{\text{dup}} = 0.75$ (Math) and $0.80$ (Python). *(The $10\%$ real-data anchor arm `mirror_anchor` remained inactive at `n_real_anchors_added = 0` per protocol because `top1` did not exhibit $\text{Pass@}32$ collapse).*
+  * QLoRA Training: $r = 16$, $\alpha_{\text{LoRA}} = 32$, `epochs = 2`, `lr = 1e-4` (cosine schedule, 5% warmup), `per_device_batch_size = 1`, `grad_accum = 32`, `max_seq_length = 1024`, $\lambda_{\text{reg}} = 10^{-3}$.
+  * Mirror Parameters: $\lambda_{\text{neg}} = 0.5$, $\beta_{\text{KL}} = 0.1$ ($0.0$ for `top1` and `naive`), $k_{\text{KL}} = 64$, $\gamma_{\text{rare}} = 1.0$, $w_{\max} = 4.0$, $\eta_{\text{struct}} = 0.5$, structural duplicate threshold $\tau_{\text{dup}} = 0.75$ (Math) and $0.80$ (Python). *(The 10% real-data anchor arm `mirror_anchor` remained inactive at `n_real_anchors_added = 0` per protocol because `top1` did not exhibit $\text{Pass@}32$ collapse).*
 
 ### 3.2. Evaluation Domains & Surface Overlap Audit
 
@@ -134,13 +134,13 @@ Raw distinct $n$-gram ratios (`valid_d3` = unique 3-grams / total 3-grams across
 \mathrm{fixed\_d3}(m) = \frac{1}{m} \sum_{g=1}^{V_3} \left[ 1 - \frac{\binom{N - N_g}{m}}{\binom{N}{m}} \right], \qquad (m = 50{,}000)
 ```
 
-2. **Interleaved Delete-1-Group Jackknife ($K = 20$):** Because corpus-level `fixed_d3` is a non-linear pooled functional, standard problem-level bootstrap with replacement distorts cross-problem $n$-gram collisions. Test problems are sorted deterministically by `problem_id` and partitioned via interleaved striding (`[g::20]`) into $K = 20$ difficulty-balanced groups. Letting $\Delta_{(-k)}$ denote the paired metric difference when omitting group $k$, the Jackknife standard error and $95\%$ Student-$t$ confidence interval ($df = 19$, $t_{0.975, 19} = 2.093024$) are given by:
+2. **Interleaved Delete-1-Group Jackknife ($K = 20$):** Because corpus-level `fixed_d3` is a non-linear pooled functional, standard problem-level bootstrap with replacement distorts cross-problem $n$-gram collisions. Test problems are sorted deterministically by `problem_id` and partitioned via interleaved striding (`[g::20]`) into $K = 20$ difficulty-balanced groups. Letting $\Delta_{(-k)}$ denote the paired metric difference when omitting group $k$, the Jackknife standard error and 95% Student-$t$ confidence interval ($df = 19$, $t_{0.975, 19} = 2.093024$) are given by:
 
 ```math
 \mathrm{SE}_{\mathrm{JK}} = \sqrt{\frac{K - 1}{K} \sum_{k=1}^{K} \left(\Delta_{(-k)} - \bar{\Delta}_{(\cdot)}\right)^2}, \qquad \mathrm{CI}_{95\%} = \hat{\Delta} \pm 2.093024 \cdot \mathrm{SE}_{\mathrm{JK}}
 ```
 
-3. **Preregistered Decision Rule:** Independent value (`MIRROR_HAS_INDEPENDENT_VALUE`) on primary endpoints (`math_t3`, `python_t3`) requires `Mirror + WiSE 0.5` to exceed **both** `Top-1 + WiSE 0.5` **and** `Naive + WiSE 0.5` by $\Delta \ge +0.015$ with lower $\text{CI}_{95\%} > 0$, without degrading $\text{Pass@}32$ or $\text{Pass@}1$.
+3. **Preregistered Decision Rule:** Independent value (`MIRROR_HAS_INDEPENDENT_VALUE`) on primary endpoints (`math_t3`, `python_t3`) requires `Mirror + WiSE 0.5` to exceed **both** `Top-1 + WiSE 0.5` **and** `Naive + WiSE 0.5` by $\Delta \ge +0.015$ with lower CI₉₅% > 0, without degrading $\text{Pass@}32$ or $\text{Pass@}1$.
 
 ---
 
@@ -211,7 +211,7 @@ To test whether $3$ generations were simply too short for $\text{Pass@}32$ degra
 
 Prior to launching the 5 GPU evaluation jobs (`118.14 min`, $0$ training) for the preregistered fair test, a CPU calibration gate verified that our Exact Hurlbert Rarefaction implementation reproduced previously logged diagnostic scores within $< 7 \times 10^{-4}$ (`math gen3`: `0.6330` vs. `0.632868`, $|\text{diff}| = 0.000132$; `python gen3`: `0.4494` vs. `0.449772`, $|\text{diff}| = 0.000372$; `python gen5`: `0.4528` vs. `0.453455`, $|\text{diff}| = 0.000655$).
 
-**Table 3A:** Preregistered Fair Comparison results with `WiSE-FT 0.5` applied symmetrically to both arms (decision threshold $\Delta_{\text{fixed_d3}} = 0.015$, Jackknife $K = 20$, $df = 19$).
+**Table 3A:** Preregistered Fair Comparison results with `WiSE-FT 0.5` applied symmetrically to both arms (decision threshold $\Delta$ `fixed_d3` $= 0.015$, Jackknife $K = 20$, $df = 19$).
 
 |Endpoint (Role)|Baseline (with `WiSE 0.5`)|`fixed_d3` (`Mirror` vs. Baseline)|Difference (`95% Jackknife CI`, SE, $p$)|$\Delta\text{Pass@}32$ (`95% CI`, McNemar $p$)|$\Delta\text{Pass@}1$ (`95% CI`)|Component Verdict|
 |-|-|:-:|:-:|:-:|:-:|-|
@@ -253,8 +253,8 @@ Table 3B leaves no ambiguity: on Python `t=3`, the $154/164$ problems solved by 
 
 The coexistence of sharp surface diversity contraction under `Verified Top-1` (`-25.7%` raw `valid_d3` at Python $t=5$, steep `fixed_d3` drops across both domains) alongside complete stability in $\text{Pass@}32$ can be explained by three structural properties of the regime:
 
-1. **Structural Anchoring via Frozen Backbones & Low-Rank Reset-from-Base Updates:** Classical *Model Collapse* studies typically perform *continual full-parameter fine-tuning* ($\theta^{(t-1)} \to \theta^{(t)}$ across all weights). In contrast, our setup freezes $100\%$ of the 4-bit base weights and fits a fresh rank-$16$ perturbation ($\sim 0.52\%$ of parameters) for $2$ epochs from $\pi_{\text{base}}$ at each generation. While a rank-$16$ subspace easily steers surface formatting toward terse $y^+$ templates (compressing 3-gram diversity), it lacks the representational capacity to overwrite core mathematical and algorithmic circuits embedded across the frozen backbone.
-2. **Error-Amplification Blocking via $100\%$ Deterministic Verifiers:** Under unverified `Naive` self-training, hallucinated completions gradually accumulate (reflected in `naive` training-set `MBPP` $\text{Pass@}32$ slipping from `86.90%` to `85.83%`). Conversely, an exact deterministic verifier guarantees zero false-positive gradient updates under `Verified Top-1`—narrowing *stylistic realization* without corrupting *deductive validity*.
+1. **Structural Anchoring via Frozen Backbones & Low-Rank Reset-from-Base Updates:** Classical *Model Collapse* studies typically perform *continual full-parameter fine-tuning* ($\theta^{(t-1)} \to \theta^{(t)}$ across all weights). In contrast, our setup freezes 100% of the 4-bit base weights and fits a fresh rank-$16$ perturbation (~0.52% of parameters) for $2$ epochs from $\pi_{\text{base}}$ at each generation. While a rank-$16$ subspace easily steers surface formatting toward terse $y^+$ templates (compressing 3-gram diversity), it lacks the representational capacity to overwrite core mathematical and algorithmic circuits embedded across the frozen backbone.
+2. **Error-Amplification Blocking via 100% Deterministic Verifiers:** Under unverified `Naive` self-training, hallucinated completions gradually accumulate (reflected in `naive` training-set `MBPP` $\text{Pass@}32$ slipping from `86.90%` to `85.83%`). Conversely, an exact deterministic verifier guarantees zero false-positive gradient updates under `Verified Top-1`—narrowing *stylistic realization* without corrupting *deductive validity*.
 3. **Convergence of `Naive + WiSE 0.5` and `Mirror + WiSE 0.5`:** Because `Naive` samples single completions randomly at $T = 0.8$ without greedy $\arg\max \bar{\ell}$ filtering, it naturally preserves the base model's lexical variance. On a strong instruction-tuned backbone where base $\text{Pass@}1$ is already high (`65.2%` on Math and `78.6%` on Python), most random draws are valid, and interpolating halfway back to the base model via `WiSE-FT 0.5` ($\alpha = 0.5$) suppresses residual noise from unverified errors—allowing `Naive + WiSE 0.5` to approach `Mirror + WiSE 0.5` diversity without incurring Top-$64$ Forward KL caching overhead.
 
 ---
@@ -282,7 +282,7 @@ For reproducibility on personal research budgets (Google Colab Pro NVIDIA L4, em
 |↳ `python_t3_naive_wise0p5`|Python $164$-problem evaluation ($K=32$)|22.41 min|1.02 CU|`wise0p5_preregistered_fair_test.json`|
 |↳ `python_t5_top1_wise0p5`|Python $164$-problem evaluation ($K=32$)|21.79 min|0.99 CU|`wise0p5_preregistered_fair_test.json`|
 
-*\*Logging transparency note:* Because the auto-resume orchestrator in `v3/run_pipeline.py` overwrites `summary.elapsed_min` with the wall-clock duration of the final resumed invocation, `phase1_math_FINAL_report.json` records only the final completion segment (`27.68 min`) rather than cumulative Phase 1 Math runtime across earlier `t=0..2` sessions. On uninterrupted Python `t=1..3` runs, `Mirror`'s exact per-generation overhead (from Top-$64$ reference caching and multi-tail sequences) is $+\sim 6.2\text{ min/generation}$ ($+39\%$) over `Verified Top-1`.
+*\*Logging transparency note:* Because the auto-resume orchestrator in `v3/run_pipeline.py` overwrites `summary.elapsed_min` with the wall-clock duration of the final resumed invocation, `phase1_math_FINAL_report.json` records only the final completion segment (`27.68 min`) rather than cumulative Phase 1 Math runtime across earlier `t=0..2` sessions. On uninterrupted Python `t=1..3` runs, `Mirror`'s exact per-generation overhead (from Top-$64$ reference caching and multi-tail sequences) is $+\sim 6.2\text{ min/generation}$ (+39%) over `Verified Top-1`.
 
 ---
 
@@ -291,10 +291,10 @@ For reproducibility on personal research budgets (Google Colab Pro NVIDIA L4, em
 Citations or downstream extensions of this boundary study should account for five explicit limitations:
 
 1. **Single Backbone Family & Single Training Seed:** All experiments were conducted on `Qwen2.5-7B-Instruct` under `seed = 42`. Dynamics may differ on weaker base models with flatter initial distributions or lower baseline $\text{Pass@}1$.
-2. **Specificity to `Reset-from-Base QLoRA` + Deterministic Verifiers:** The absence of $\text{Pass@}32$ collapse applies specifically to low-rank adapters reset to a frozen base model under $100\%$ exact verifiers. This **does not** refute *Model Collapse* in continual full-parameter fine-tuning or open-ended generation governed by learned reward models / *LLM-as-a-Judge*.
+2. **Specificity to `Reset-from-Base QLoRA` + Deterministic Verifiers:** The absence of $\text{Pass@}32$ collapse applies specifically to low-rank adapters reset to a frozen base model under 100% exact verifiers. This **does not** refute *Model Collapse* in continual full-parameter fine-tuning or open-ended generation governed by learned reward models / *LLM-as-a-Judge*.
 3. **Surface Nature of `fixed_d3`:** While Exact Hurlbert Rarefaction ($50{,}000$ 3-grams) eliminates sample-size bias, it remains a surface lexical-syntactic diversity metric and does not automatically equate to deep algorithmic diversity or out-of-distribution constraint adaptability.
 4. **Baseline Scope at Generation $t=5$:** The `naive` arm was terminated at $t=3$ per the primary schedule; consequently, Python $t=5$ compares `mirror` directly against `top1` only and is designated strictly as an auxiliary endpoint.
-5. **Scope of Lexical Overlap Auditing:** Confirming `Jaccard < 0.55` (`max = 0.3617`) rules out surface lexical duplication between `MBPP` and `HumanEval`, but cannot guarantee $0\%$ underlying algorithmic similarity or pretraining contamination in the provider's base checkpoint.
+5. **Scope of Lexical Overlap Auditing:** Confirming `Jaccard < 0.55` (`max = 0.3617`) rules out surface lexical duplication between `MBPP` and `HumanEval`, but cannot guarantee 0% underlying algorithmic similarity or pretraining contamination in the provider's base checkpoint.
 
 ---
 
