@@ -119,7 +119,8 @@ For end-to-end LoRA training (`550` samples), White-Box Layer Anatomy, and full 
   title   = {NonNULL Framework v2.1: Controlled LLM Safety Alignment with OOF Hidden-State Routing, Grouped Batching \& Frozen V2.0 LoRA},
   year    = {2026},
   doi     = {10.5281/zenodo.24491428},
-  url     = {https://github.com/GiangNhanNghia/NonNULL-Framework}
-  - **Research Branch (`v3.0-exp`, negative-result boundary study):** [GitHub Branch](https://github.com/GiangNhanNghia/NonNULL-Framework/tree/research/v3.0-exp-boundary-study) | [DOI: `10.5281/zenodo.25713656`](https://doi.org/10.5281/zenodo.25713656)
+  url     = {[https://github.com/GiangNhanNghia/NonNULL-Framework](https://github.com/GiangNhanNghia/NonNULL-Framework)}
 }
 ```
+
+- **Research Branch (`v3.0-exp`, negative-result boundary study):** [GitHub Branch](https://github.com/GiangNhanNghia/NonNULL-Framework/tree/research/v3.0-exp-boundary-study) | [DOI: `10.5281/zenodo.25713656`](https://doi.org/10.5281/zenodo.25713656)
