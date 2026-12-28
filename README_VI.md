@@ -6,6 +6,7 @@
 
 - **Tác giả:** Giang Nhân Nghĩa (*The NonNULL Project*)
 - **Kho mã nguồn hệ sinh thái:** https://github.com/GiangNhanNghia/NonNULL-Framework
+- **DOI Nghiên cứu (`v3.0-exp`):** https://doi.org/10.5281/zenodo.25713656
 - **Phiên bản sản xuất (Concept DOI):** https://doi.org/10.5281/zenodo.24491428 (`v2.1.0`: `10.5281/zenodo.25687779`, `v2.0`: `10.5281/zenodo.25441284`)
 - **Ngày hoàn tất kiểm định:** 24/12/2026
 - **Phán quyết khóa trước:** `SMALL_OR_UNCLEAR`
